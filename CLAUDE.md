@@ -58,7 +58,7 @@ Static site served by GitHub Pages from `main`. Plain HTML, CSS and JS: no build
 ## Photography (`photography.html`, `photography/`)
 
 - **Only web-size, watermarked copies are ever committed.** This repository is public: never add an original
-  or full-resolution photograph, not even temporarily.
+  or full-resolution photograph, not even temporarily. The same goes for the film and the clips it is cut from.
 - Make the copies with `python3 tools/prepare-photos.py --start <next number> <originals...>` (needs Pillow).
   It drops all camera data (including location) and writes three files per photo: `NN-s.webp` (720 px wide),
   `NN-l.webp` (1600 px on the long side; nothing larger is published), both stamped `@bb.style` at the bottom
@@ -88,6 +88,15 @@ Static site served by GitHub Pages from `main`. Plain HTML, CSS and JS: no build
   `python3 tools/prepare-photos.py --share 01` if the first photograph changes.
 - Only the current photograph and its neighbours are rendered, so the rest are not downloaded until needed.
   Without JavaScript the page is one full-height photograph after another.
+- **The film** (`photography/film.mp4`) is the photographs as one moving take: it rests on each photograph while
+  only its weather moves, then travels to the next. It opens from the Film link (bottom left; beside the kicker
+  where the title sits above the photograph) and plays in a sheet of its own. It never plays by itself and
+  nothing of it is fetched before the click. Without JavaScript the link opens the file.
+- The film is generated from the published photographs, and the sheet says so; keep that line. To remake it:
+  crop the watermark off each photograph (generators smear it); make one clip per photograph with it as the
+  first frame and a locked camera, and one clip per pair with one photograph as the first frame and the next as
+  the last; then `python3 tools/prepare-photos.py --film <clips in playing order>` (needs ffmpeg) cross-fades
+  them together, makes the result web-size (1280 px on the long side), stamps it and drops any sound.
 
 ## Cooking (`cooking.html`, `cooking/`)
 
