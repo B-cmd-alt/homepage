@@ -55,21 +55,34 @@ Static site served by GitHub Pages from `main`. Plain HTML, CSS and JS: no build
   phone. A chart shows real numbers taken from the evidence, with the same numbers readable as text beside the bars.
 - No em dashes, as on the rest of the site.
 
-## Photography (`photography.html`, `photography/`)
+## Video & Photography (`photography.html`, `photography/`)
 
 - **Only web-size, watermarked copies are ever committed.** This repository is public: never add an original
-  or full-resolution photograph, not even temporarily.
+  or full-resolution photograph, not even temporarily. The same goes for the film and the clips it is cut from.
 - Make the copies with `python3 tools/prepare-photos.py --start <next number> <originals...>` (needs Pillow).
   It drops all camera data (including location) and writes three files per photo: `NN-s.webp` (720 px wide),
   `NN-l.webp` (1600 px on the long side; nothing larger is published), both stamped `@bb.style` at the bottom
   centre from `tools/watermark.png` and carrying author and copyright, and `NN-a.webp` (96 px, colours only).
-- The page is a full-screen reel, made to impress at first sight: one photograph per screen, shown whole
+- **The first screen is the film** *Catch.* (`photography/story.mp4`, with its still `story.webp`): an animated
+  short generated with AI from the five photographs. It is as wide as a photograph, so the title keeps its margin
+  on the left; the margin on the right says what it is (kicker, title, two short paragraphs, one link to the
+  generator's repository). Where the title goes above, this text goes below the film. It has to tell a reader who
+  has never heard of it three things in plain words: the film is AI-generated, the photographs are mine and left
+  as they are, and which tool made it. The film starts by itself when its screen is showing, without sound
+  (browsers allow nothing else); "Sound on" beside the link turns the music on. It stops once the visitor scrolls
+  on, goes on when they come back, and returns to its still at the end. Readers who ask for reduced motion, and
+  those without JavaScript, start it themselves, and until then only its still is fetched.
+  One push moves from it to the first photograph. The page is named for both: "Video & Photography".
+  To publish a new cut: `python3 tools/prepare-photos.py --story <finished film> --poster <seconds>` (needs
+  ffmpeg), which makes it web-size, stamps it and keeps its music. The cut itself is made outside this repository.
+- Below it the page is a full-screen reel, made to impress at first sight: one photograph per screen, shown whole
   (never cropped), with the entire background taking on that photograph's colours from its `-a` copy.
   While a photograph is showing, the colours of the next one glow along the bottom of the background.
   Scrolling slides the next photograph up over the current one as its colours rise to fill the screen;
   the pointer makes photo and backdrop lean slightly. The title sits in the margin to the left of the photograph;
   where the window is too tall or narrow to leave that margin, it goes above the photograph, never over it.
-- **Nothing moves until the visitor does.** No previews, no nudges, no edge of the next photograph showing:
+- **Among the photographs nothing moves until the visitor does** (the film above them is the one thing that plays
+  by itself). No previews, no nudges, no edge of the next photograph showing:
   moving pictures made the page look messy. The only cue is the scroll sign in the band the photograph leaves
   free at the bottom of the first screen: a small mouse with a moving wheel and "Scroll" ("Swipe up" on touch
   screens). A rail of ticks on the right shows how many photographs there are and jumps to any of them.
@@ -88,6 +101,15 @@ Static site served by GitHub Pages from `main`. Plain HTML, CSS and JS: no build
   `python3 tools/prepare-photos.py --share 01` if the first photograph changes.
 - Only the current photograph and its neighbours are rendered, so the rest are not downloaded until needed.
   Without JavaScript the page is one full-height photograph after another.
+- **One take** (`photography/film.mp4`) is the photographs as one moving take: it rests on each photograph while
+  only its weather moves, then travels to the next. It opens from the One take link (bottom left; beside the kicker
+  where the title sits above the photograph) and plays in a sheet of its own. It never plays by itself and
+  nothing of it is fetched before the click. Without JavaScript the link opens the file.
+- One take is generated from the published photographs, and the sheet says so; keep that line. To remake it:
+  crop the watermark off each photograph (generators smear it); make one clip per photograph with it as the
+  first frame and a locked camera, and one clip per pair with one photograph as the first frame and the next as
+  the last; then `python3 tools/prepare-photos.py --film <clips in playing order>` (needs ffmpeg) cross-fades
+  them together, makes the result web-size (1280 px on the long side), stamps it and drops any sound.
 
 ## Cooking (`cooking.html`, `cooking/`)
 
