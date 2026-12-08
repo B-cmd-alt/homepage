@@ -6,15 +6,15 @@
   <meta name="color-scheme" content="light dark">
   <script src="theme.js"></script>
 
-  <title>Photography | BB.STYLE</title>
-  <meta name="description" content="Photographs by Bihan Qian (BB), and Catch, a short animated film generated with AI from them.">
+  <title>Video &amp; Photography | BB.STYLE</title>
+  <meta name="description" content="Catch, a short animated film generated with AI from my own photographs, and the photographs themselves. By Bihan Qian (BB).">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://bb.style/photography.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bb.style/photography.html">
-  <meta property="og:title" content="Photography | BB.STYLE">
+  <meta property="og:title" content="Video &amp; Photography | BB.STYLE">
   <meta property="og:description" content="Capturing moments, chasing light, and finding beauty in the everyday.">
   <meta property="og:site_name" content="BB.STYLE">
   <meta property="og:image" content="https://bb.style/photography/share.jpg">
@@ -60,7 +60,8 @@
     .lede { font-size: 0.9rem; max-width: none; margin-bottom: 0; }
 
     /* The film: the first screen. It is as wide as a photograph, so the title keeps its margin on the left;
-       what the film is and how it was made sits in the same margin on the right. It plays only when asked. */
+       what the film is and how it was made sits in the same margin on the right. It plays by itself, without sound,
+       while its screen is showing; "Sound on" beside the link turns the music on. */
     .lead { position: relative; z-index: 2; height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; display: grid; place-items: center; }
     .story {
       display: block; height: calc((100svh - 7.5rem) * 8 / 9); width: auto; max-width: 92vw; aspect-ratio: 3 / 4;
@@ -145,7 +146,8 @@
                   linear-gradient(currentColor, currentColor) 0 100% / 4px 4px no-repeat, linear-gradient(currentColor, currentColor) 100% 100% / 4px 4px no-repeat;
     }
     .count:hover, .film:hover { color: var(--accent-ink); border-bottom-color: var(--accent-ink); }
-    @media (pointer: coarse) { .count::after, .film::after { content: ''; position: absolute; inset: -0.7rem -0.6rem; } }
+    .sound { position: relative; }
+    @media (pointer: coarse) { .count::after, .film::after, .sound::after { content: ''; position: absolute; inset: -0.7rem -0.6rem; } }
 
     /* Overview: every photograph at once, shown whole. Opened from the count; nothing is fetched for it until then. */
     .sheet {
@@ -155,11 +157,11 @@
     .sheet[hidden] { display: none; }
     .sheet-head { display: flex; align-items: baseline; justify-content: space-between; max-width: 1100px; margin: 0 auto 1.6rem; }
     .sheet-head h2 { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); }
-    .sheet-close {
+    .sheet-close, .sound {
       font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); background: none; border: 0;
       border-bottom: 1px solid transparent; padding: 0.25rem 0; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease;
     }
-    .sheet-close:hover { color: var(--accent-ink); border-bottom-color: var(--accent-ink); }
+    .sheet-close:hover, .sound:hover { color: var(--accent-ink); border-bottom-color: var(--accent-ink); }
     .tiles { list-style: none; display: flex; flex-wrap: wrap; gap: 1.4rem 1rem; max-width: 1100px; margin: 0 auto; }
     .tiles button { display: block; padding: 0 0 0.45rem; border: 0; border-bottom: 2px solid transparent; background: none; cursor: pointer; text-align: left; }
     .tiles img { display: block; height: 230px; width: auto; }
@@ -186,7 +188,8 @@
        tall windows, and squarish ones that are also short), the title goes above the photograph instead */
     @media (max-aspect-ratio: 5/4), (max-aspect-ratio: 3/2) and (max-height: 620px), (max-aspect-ratio: 16/9) and (max-height: 420px) {
       .intro { width: 100%; justify-content: flex-start; padding: 3.9rem 1.5rem 0; }
-      .page-title { font-size: 2.1rem; margin-bottom: 0; }
+      .page-title { font-size: 1.7rem; margin-bottom: 0; }
+      .page-title br { display: none; }                           /* above the photograph the title is one line */
       .lede { display: none; }
       .shot { max-height: 66svh; }
       .pin { padding-top: 5.6rem; }
@@ -236,20 +239,20 @@
   <main class="reel">
     <header class="intro">
       <div class="kicker">Off work</div>
-      <h1 class="page-title">Photography<span class="accent">.</span></h1>
+      <h1 class="page-title">Video &amp; <br>Photography<span class="accent">.</span></h1>
       <p class="lede">Capturing moments, chasing light, and finding beauty in the everyday.</p>
     </header>
 
-    <!-- The film comes first: an animated short generated from the photographs below. Until it is played only its
-         still is fetched. Made with: python3 tools/prepare-photos.py --story <film.mp4>. Web-size and watermarked. -->
+    <!-- The film comes first: an animated short generated from the photographs below. The script at the foot of the
+         page starts it, muted, when this screen is showing; without it the film plays when asked. Made with: python3 tools/prepare-photos.py --story <film.mp4>. Web-size and watermarked. -->
     <section class="lead" aria-labelledby="story-title">
-      <video class="story" src="photography/story.mp4" poster="photography/story.webp" width="720" height="960" controls playsinline preload="none"></video>
+      <video class="story" src="photography/story.mp4" poster="photography/story.webp" width="720" height="960" controls playsinline muted preload="none"></video>
       <div class="about">
         <div class="kicker">AI-generated film · 3 min</div>
         <h2 id="story-title">Catch<span class="accent">.</span></h2>
         <p>A short animated film, generated with AI from the five photographs below. I took the photographs; they are the scenery, left as they are. The persimmon and the little stone roof guardian are ink-wash drawings, animated over them shot by shot.</p>
         <p class="how">Made with Mini studio, an AI video generator I wrote: it plans the shots, checks every clip, and joins the film. Drawing, motion and music are generated; the photographs are mine.</p>
-        <nav class="cta" aria-label="How it was made"><a href="https://github.com/B-cmd-alt/video_generator" target="_blank" rel="noopener">Mini studio on GitHub</a></nav>
+        <nav class="cta" aria-label="How it was made"><a href="https://github.com/B-cmd-alt/video_generator" target="_blank" rel="noopener">Mini studio on GitHub</a><button class="sound" type="button" hidden>Sound on</button></nav>
       </div>
     </section>
 
@@ -329,7 +332,8 @@
       var rail = document.querySelector('.rail'), ticks = [], marked = -1;
       var sheet = document.querySelector('.sheet'), tiles = sheet.querySelector('.tiles'), built = false;
       var film = document.querySelector('.film'), screening = document.querySelector('.screening'), take = screening.querySelector('video');
-      var story = document.querySelector('.story');                     // the film on the screen before the first photograph
+      var story = document.querySelector('.story'), sound = document.querySelector('.sound');   // the film on the screen before the first photograph
+      var resume = false;                                               // the film is waiting for its screen to show again
       var shown = null, opener = null;                                  // the sheet that is open, and what opened it
       if (!frames.length) return;
       var pins = frames.map(function (f) { return f.querySelector('.pin'); });
@@ -382,7 +386,9 @@
         }
         count.style.opacity = film.style.opacity = rail.style.opacity = Math.min(clamp(1 + pos * 2), clamp(1 - (pos - (n - 1)) * 2)).toFixed(2);   // not on the film's screen, nor the last
         count.style.visibility = film.style.visibility = rail.style.visibility = pos < -0.5 || pos > n - 0.5 ? 'hidden' : 'visible';
-        if (pos > -0.5 && !story.paused) story.pause();                 // the film stops once it has been left
+        // The film plays while its screen is showing: it stops once it has been left and goes on when it is come back to.
+        if (pos > -0.5) { if (!story.paused) { story.pause(); resume = true; } }
+        else if (resume) { resume = false; story.play().catch(function () {}); }
         if (cur !== marked) {
           // Each photograph has its own address, so one can be linked to. The first is the page itself.
           if (marked !== -1) history.replaceState(null, '', cur === 0 ? location.pathname + location.search : '#' + frames[cur].id);
@@ -522,6 +528,15 @@
         take.play().catch(function () {});                              // closed again before it could start
       });
       [].forEach.call(document.querySelectorAll('.sheet-close'), function (b) { b.addEventListener('click', hide); });
+
+      // The film starts by itself, as browsers allow it: without sound. "Sound on" turns the music on.
+      // At its end it goes back to its still. Readers who ask for less motion start it themselves.
+      resume = !calm;
+      sound.hidden = false;
+      sound.addEventListener('click', function () { story.muted = !story.muted; if (!story.muted) story.play().catch(function () {}); });
+      function label() { sound.textContent = story.muted ? 'Sound on' : 'Sound off'; }
+      story.addEventListener('volumechange', label);
+      story.addEventListener('ended', function () { story.load(); label(); });
 
       window.addEventListener('scroll', queue, { passive: true });
       window.addEventListener('resize', queue);
