@@ -7,7 +7,7 @@
   <script src="theme.js"></script>
 
   <title>Photography | BB.STYLE</title>
-  <meta name="description" content="Photographs by Bihan Qian (BB): mountains in cloud, temple roofs, and small things growing where they can.">
+  <meta name="description" content="Photographs by Bihan Qian (BB), and Catch, a short animated film generated with AI from them.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://bb.style/photography.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -25,8 +25,8 @@
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('reel-on');</script>
   <style>
-    /* ───────── Photography: one photograph at a time, filling the screen ─────────
-       Behind each photograph the whole background takes on its colours (a tiny blurred copy).
+    /* ───────── Photography: a film, then one photograph at a time, filling the screen ─────────
+       The first screen is the film generated from the photographs. Behind each photograph the whole background takes on its colours (a tiny blurred copy).
        Scrolling slides the next photograph up over the last. Without JavaScript the page is
        simply one full-height photograph after another. */
     html { scroll-snap-type: y mandatory; }
@@ -58,6 +58,21 @@
     }
     .page-title { font-size: clamp(1.4rem, calc((50vw - 33.4vh - 4vw) / 6.5), 4.5rem); }
     .lede { font-size: 0.9rem; max-width: none; margin-bottom: 0; }
+
+    /* The film: the first screen. It is as wide as a photograph, so the title keeps its margin on the left;
+       what the film is and how it was made sits in the same margin on the right. It plays only when asked. */
+    .lead { position: relative; z-index: 2; height: 100svh; scroll-snap-align: start; scroll-snap-stop: always; display: grid; place-items: center; }
+    .story {
+      display: block; height: calc((100svh - 7.5rem) * 8 / 9); width: auto; max-width: 92vw; aspect-ratio: 3 / 4;
+      box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.45);
+    }
+    .about {
+      position: absolute; right: 0; bottom: 0; width: calc(50vw - 33.4vh + 2.5rem); padding: 0 4vw 11vh 1.5rem;
+      font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.75; color: var(--text-muted);
+    }
+    .about h2 { font-family: var(--font-display); font-size: clamp(1.4rem, calc((50vw - 33.4vh - 4vw) / 8), 2.6rem); font-weight: 700; line-height: 1; color: var(--text); margin-bottom: 0.8rem; }
+    .about p + p { margin-top: 0.7rem; }
+    .about .cta { margin-top: 0.9rem; }
 
     /* One screen per photograph */
     .reel { position: relative; z-index: 1; }
@@ -178,8 +193,15 @@
       .rail { display: none; }
       .sign { bottom: 1.3rem; }
       .film { left: auto; right: 1.5rem; bottom: auto; top: 3.55rem; }   /* beside the kicker: the year sits where it was */
+      .lead { display: flex; flex-direction: column; align-items: center; padding: 8.4rem 1.5rem 3.2rem; }   /* clear of the title above */
+      .story { height: auto; width: min(92vw, 27svh); }
+      .about { position: static; width: 100%; max-width: 30rem; padding: 0.9rem 0 0; font-size: 0.75rem; line-height: 1.65; }
+      .about h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+      .about .kicker { margin-bottom: 0.35rem; }
+      @media (max-height: 700px) { .about .how { display: none; } }   /* a short window keeps what the film is, and the link */
     }
     @media (max-height: 480px) { .lede { display: none; } }
+    @media (max-height: 560px) { .about .how { display: none; } }
     /* A short, squarish window with the title above: keep the title small enough to clear the photograph */
     @media (min-aspect-ratio: 5/4) and (max-aspect-ratio: 3/2) and (max-height: 480px), (min-aspect-ratio: 3/2) and (max-aspect-ratio: 16/9) and (max-height: 420px) {
       .page-title { font-size: 1.4rem; }
@@ -217,6 +239,19 @@
       <h1 class="page-title">Photography<span class="accent">.</span></h1>
       <p class="lede">Capturing moments, chasing light, and finding beauty in the everyday.</p>
     </header>
+
+    <!-- The film comes first: an animated short generated from the photographs below. Until it is played only its
+         still is fetched. Made with: python3 tools/prepare-photos.py --story <film.mp4>. Web-size and watermarked. -->
+    <section class="lead" aria-labelledby="story-title">
+      <video class="story" src="photography/story.mp4" poster="photography/story.webp" width="720" height="960" controls playsinline preload="none"></video>
+      <div class="about">
+        <div class="kicker">AI-generated film · 3 min</div>
+        <h2 id="story-title">Catch<span class="accent">.</span></h2>
+        <p>A short animated film, generated with AI from the five photographs below. I took the photographs; they are the scenery, left as they are. The persimmon and the little stone roof guardian are ink-wash drawings, animated over them shot by shot.</p>
+        <p class="how">Made with Mini studio, an AI video generator I wrote: it plans the shots, checks every clip, and joins the film. Drawing, motion and music are generated; the photographs are mine.</p>
+        <nav class="cta" aria-label="How it was made"><a href="https://github.com/B-cmd-alt/video_generator" target="_blank" rel="noopener">Mini studio on GitHub</a></nav>
+      </div>
+    </section>
 
     <!-- Only web-size, watermarked copies live in this repository. Make them with tools/prepare-photos.py.
          Each frame has an address (photography.html#photo-03 opens on that photograph) and the year it was taken. -->
@@ -267,7 +302,7 @@
   </main>
 
   <button class="count" type="button" aria-haspopup="dialog" title="All photographs"></button>
-  <a class="film" href="photography/film.mp4" aria-haspopup="dialog" title="The photographs as one moving take">Film</a>
+  <a class="film" href="photography/film.mp4" aria-haspopup="dialog" title="The photographs as one moving take">One take</a>
   <p class="sign" aria-hidden="true"><span class="by-wheel"><i class="mouse"></i>Scroll</span><span class="by-touch"><i class="swipe"></i>Swipe up</span></p>
   <nav class="rail" aria-label="Photographs"></nav>
   <div class="sheet" role="dialog" aria-modal="true" aria-label="All photographs" hidden>
@@ -275,15 +310,15 @@
     <ol class="tiles"></ol>
   </div>
   <!-- Made with: python3 tools/prepare-photos.py --film <clips>. Web-size and watermarked, like the photographs. -->
-  <div class="sheet screening" role="dialog" aria-modal="true" aria-label="Film" hidden>
-    <div class="sheet-head"><h2>Film</h2><button class="sheet-close" type="button">Close</button></div>
+  <div class="sheet screening" role="dialog" aria-modal="true" aria-label="One take" hidden>
+    <div class="sheet-head"><h2>One take</h2><button class="sheet-close" type="button">Close</button></div>
     <video src="photography/film.mp4" width="960" height="1280" controls playsinline preload="none"></video>
     <p class="rights">One take through the five photographs. The movement is generated from the stills.</p>
   </div>
 
   <script src="script.js"></script>
   <script>
-    /* The reel: pin each photograph to the screen and place it from the scroll position.
+    /* The reel: the film's screen, then each photograph pinned to the screen and placed from the scroll position.
        The next photograph rises over the current one, which steps back and fades.
        Nothing moves until the visitor does. */
     (function () {
@@ -294,6 +329,7 @@
       var rail = document.querySelector('.rail'), ticks = [], marked = -1;
       var sheet = document.querySelector('.sheet'), tiles = sheet.querySelector('.tiles'), built = false;
       var film = document.querySelector('.film'), screening = document.querySelector('.screening'), take = screening.querySelector('video');
+      var story = document.querySelector('.story');                     // the film on the screen before the first photograph
       var shown = null, opener = null;                                  // the sheet that is open, and what opened it
       if (!frames.length) return;
       var pins = frames.map(function (f) { return f.querySelector('.pin'); });
@@ -307,7 +343,7 @@
       function place() {
         queued = false;
         var h = frames[0].offsetHeight || window.innerHeight;
-        var pos = (window.scrollY - frames[0].offsetTop) / h;           // 0 = first photograph, n = the last screen
+        var pos = (window.scrollY - frames[0].offsetTop) / h;           // -1 = the film, 0 = first photograph, n = the last screen
         var cur = Math.max(0, Math.min(n - 1, Math.round(pos)));
         for (var j = 0; j < n; j++) pins[j].classList.toggle('near', Math.abs(pos - j) <= 1.6);   // only the current photograph and its neighbours exist
 
@@ -344,8 +380,9 @@
             a.style.opacity = '1';
           }
         }
-        count.style.opacity = film.style.opacity = rail.style.opacity = clamp(1 - (pos - (n - 1)) * 2).toFixed(2);
-        count.style.visibility = film.style.visibility = rail.style.visibility = pos > n - 0.5 ? 'hidden' : 'visible';
+        count.style.opacity = film.style.opacity = rail.style.opacity = Math.min(clamp(1 + pos * 2), clamp(1 - (pos - (n - 1)) * 2)).toFixed(2);   // not on the film's screen, nor the last
+        count.style.visibility = film.style.visibility = rail.style.visibility = pos < -0.5 || pos > n - 0.5 ? 'hidden' : 'visible';
+        if (pos > -0.5 && !story.paused) story.pause();                 // the film stops once it has been left
         if (cur !== marked) {
           // Each photograph has its own address, so one can be linked to. The first is the page itself.
           if (marked !== -1) history.replaceState(null, '', cur === 0 ? location.pathname + location.search : '#' + frames[cur].id);
@@ -379,7 +416,7 @@
         })(began);
       }
       function goTo(index) {
-        target = Math.max(0, Math.min(n, index));
+        target = Math.max(-1, Math.min(n, index));                      // -1 is the film's screen
         glide(frames[0].offsetTop + target * frames[0].offsetHeight);
       }
       function go(step) {
@@ -493,7 +530,7 @@
       pins.forEach(function (pin) { pin.addEventListener('click', function () { go(1); }); });
       document.addEventListener('keydown', function (e) {
         if (shown) { if (e.key === 'Escape') hide(); return; }
-        if (e.target.closest('button, a')) return;
+        if (e.target.closest('button, a, video')) return;
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
         if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
       });

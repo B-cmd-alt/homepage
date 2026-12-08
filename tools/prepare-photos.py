@@ -18,6 +18,11 @@ published copies (so it is watermarked and needs no original).
 writes photography/film.mp4 from the clips, in that order: each one cross-fades into the next, the
 picture is made web-size and stamped like the photographs, and any sound is dropped. Needs ffmpeg.
 
+    python3 tools/prepare-photos.py --story ~/Movies/catch.mp4 --poster 207
+
+writes photography/story.mp4 from one finished film, web-size and stamped, keeping its music, and
+photography/story.webp, the still shown before it plays (the frame at that many seconds).
+
 What it does to each photo:
   - turns it upright and drops all camera data (including any location);
   - makes two sizes: small (720 px wide, phones) and large (1600 px on the long side, bigger screens);
@@ -115,8 +120,8 @@ def share(name):
     back.save(os.path.join(OUT, 'share.jpg'), 'JPEG', quality=84, optimize=True, progressive=True, exif=credit())
 
 
-def film(clips):
-    """photography/film.mp4: the clips in order, each cross-fading into the next, web-size, stamped, silent."""
+def film(clips, name='film.mp4', sound=False):
+    """photography/<name>: the clips in order, each cross-fading into the next, web-size, stamped; silent unless sound is kept."""
     def probe(clip):
         out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries',
                               'stream=width,height,r_frame_rate,nb_read_packets', '-of', 'csv=p=0', clip],
@@ -141,11 +146,21 @@ def film(clips):
         mark = os.path.join(tmp, 'mark.png')
         mark_layer(w, h).save(mark)
         subprocess.run(['ffmpeg', '-v', 'error', '-y', *[a for c in clips for a in ('-i', c)], '-i', mark,
-                        '-filter_complex', ';'.join(graph), '-map', '[out]', '-an', '-c:v', 'libx264', '-preset', 'slow',
+                        '-filter_complex', ';'.join(graph), '-map', '[out]',
+                        *(['-map', '0:a', '-c:a', 'aac', '-b:a', '160k'] if sound else ['-an']), '-c:v', 'libx264', '-preset', 'slow',
                         '-crf', str(FILM_CRF), '-movflags', '+faststart', '-map_metadata', '-1',
                         '-metadata', f'artist={AUTHOR}', '-metadata', f'copyright={COPYRIGHT}',
-                        os.path.join(OUT, 'film.mp4')], check=True)
+                        os.path.join(OUT, name)], check=True)
     return at, w, h
+
+
+def poster(name, seconds):
+    """photography/<name>.webp: one frame of the published film, for the page to show before it plays."""
+    with tempfile.TemporaryDirectory() as tmp:
+        still = os.path.join(tmp, 'still.png')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(seconds), '-i', os.path.join(OUT, f'{name}.mp4'),
+                        '-frames:v', '1', still], check=True)
+        Image.open(still).convert('RGB').save(os.path.join(OUT, f'{name}.webp'), 'WEBP', quality=QUALITY['l'], method=6, exif=credit())
 
 
 if __name__ == '__main__':
@@ -155,8 +170,17 @@ if __name__ == '__main__':
     ap.add_argument('--year', default=str(datetime.date.today().year), help='year the photos were taken, shown under each (default: this year)')
     ap.add_argument('--share', metavar='NN', help='make photography/share.jpg from the published copies of photo NN, e.g. 01')
     ap.add_argument('--film', action='store_true', help='the files are video clips: join them into photography/film.mp4')
+    ap.add_argument('--story', action='store_true', help='the file is one finished film with its music: write photography/story.mp4 and its poster')
+    ap.add_argument('--poster', type=float, default=0, metavar='SECONDS', help='with --story: where in the film the poster frame is (default 0)')
     args = ap.parse_args()
     os.makedirs(OUT, exist_ok=True)
+    if args.story:
+        if len(args.photos) != 1:
+            raise SystemExit('Give the one finished film.')
+        seconds, w, h = film(args.photos, 'story.mp4', sound=True)
+        poster('story', args.poster)
+        print(f'Wrote photography/story.mp4 and story.webp: {seconds:.1f} s, {w} x {h}')
+        raise SystemExit(0)
     if args.film:
         if not args.photos:
             raise SystemExit('Give the clips, in the order they should play.')
