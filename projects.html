@@ -7,14 +7,14 @@
   <script src="theme.js"></script>
 
   <title>Projects | BB.STYLE</title>
-  <meta name="description" content="Things Bihan Qian (BB) builds to answer questions he actually had: a memory-system evaluator for AI agents, and an autonomous detection-and-repair agent for data pipelines. Each ships with its evidence.">
+  <meta name="description" content="Things Bihan Qian (BB) builds to answer questions he actually had: a memory-system evaluator for AI agents, an autonomous detection-and-repair agent for data pipelines, and a small AI video studio. Each ships with its evidence.">
   <link rel="canonical" href="https://bb.style/projects.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bb.style/projects.html">
   <meta property="og:title" content="Projects | BB.STYLE">
-  <meta property="og:description" content="A memory-system evaluator for AI agents and a self-repairing data-pipeline agent, each with its evidence.">
+  <meta property="og:description" content="A memory-system evaluator for AI agents, a self-repairing data-pipeline agent and a small AI video studio, each with its evidence.">
   <meta property="og:site_name" content="BB.STYLE">
   <meta property="og:image" content="https://bb.style/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -58,8 +58,8 @@
     .track { display: flex; gap: 2px; height: 10px; border-radius: 0 4px 4px 0; background: var(--hairline); }
     .track i { flex: 0 1 calc(var(--v) * 1%); }
     .track i:last-child { border-radius: 0 4px 4px 0; }
-    .cur { background: var(--accent); }
-    .old { background: var(--text); }
+    .cur, .hit { background: var(--accent); }
+    .old, .miss { background: var(--text); }
 
     /* Diagram: the repair loop, left to right; top to bottom on a phone */
     .loop { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.6rem; }
@@ -107,6 +107,7 @@
     <nav class="cta pick" aria-label="Projects">
       <a href="#memory-evaluator">Memory System Evaluator</a>
       <a href="#pipelineagent">PipelineAgent</a>
+      <a href="#mini-studio">Mini studio</a>
     </nav>
 
     <!-- Each project, in this order: what it is, where to go, one picture, four numbers, a short story.
@@ -226,7 +227,61 @@
       <p class="note">The dashboard is re-rendered by the hourly job itself. It turns amber, then red, if the loop stops.</p>
     </section>
 
-    <p class="coda">Both projects run on one rule: the thing being evaluated never grades itself.</p>
+    <!-- ───────────────────────── Mini studio ───────────────────────── -->
+    <section class="project" id="mini-studio">
+      <div class="kicker">Generative video · agent tooling · 2026</div>
+      <h2>Mini studio</h2>
+      <p class="tagline">A small AI video studio you talk to. It plans the film, quotes the cost, and measures every clip before a person looks at it.</p>
+
+      <div class="cta">
+        <a href="photography.html">Watch the film it made →</a>
+        <a class="quiet" href="https://github.com/B-cmd-alt/mini-studio/blob/main/evals/photo-bench.md" target="_blank" rel="noopener">The photo bench</a>
+        <a class="quiet" href="https://github.com/B-cmd-alt/mini-studio#readme" target="_blank" rel="noopener">Full write-up and code on GitHub</a>
+      </div>
+
+      <figure class="figure">
+        <figcaption class="figure-title">Told to end on a photograph, how far from it does each model land?</figcaption>
+        <table class="served">
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col" aria-label="The larger of the two misses"></th><th scope="col">Clouds to roof</th><th scope="col">Tree to rock</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Kling 4.0<small>OpenArt</small></th><td class="bar" aria-hidden="true"><span class="track"><i class="hit" style="--v:11"></i></span></td><td class="n">0.6%</td><td class="n">1.1%</td></tr>
+            <tr><th scope="row">Cinema Studio 3.0<small>Higgsfield</small></th><td class="bar" aria-hidden="true"><span class="track"><i class="hit" style="--v:14"></i></span></td><td class="n">0.8%</td><td class="n">1.4%</td></tr>
+            <tr><th scope="row">MAGI-2<small>Higgsfield</small></th><td class="bar" aria-hidden="true"><span class="track"><i class="hit" style="--v:18"></i></span></td><td class="n">1.8%</td><td class="n">1.5%</td></tr>
+            <tr><th scope="row">Seedance 2.5<small>Mini studio</small></th><td class="bar" aria-hidden="true"><span class="track"><i class="hit" style="--v:27"></i></span></td><td class="n">1.1%</td><td class="n">2.7%</td></tr>
+            <tr><th scope="row">Veo 3.1 Lite<small>OpenArt</small></th><td class="bar" aria-hidden="true"><span class="track"><i class="miss" style="--v:41"></i></span></td><td class="n">4.1%</td><td class="n">0.9%</td></tr>
+            <tr><th scope="row">Veo 3.1 Lite<small>Mini studio</small></th><td class="bar" aria-hidden="true"><span class="track"><i class="miss" style="--v:82"></i></span></td><td class="n">5.0%</td><td class="n">8.2%</td></tr>
+          </tbody>
+        </table>
+        <p class="figure-note">Two camera moves, each given one photograph to start on and another to end on, on five models; beside
+          each is the platform it ran on. The number is how far
+          the clip's last frame is from that second photograph; the bar is the larger of the two, on a scale of 10%.
+          <i class="key hit"></i>Within the 4% limit. <i class="key miss"></i>Over it: the join shows as a jump, and the check says so.</p>
+      </figure>
+
+      <div class="facts">
+        <div class="fact"><b>3:30</b><span>the film Catch, made with it from five of my photographs</span></div>
+        <div class="fact"><b>24</b><span>clips measured to set the limits: four tasks, five models, three platforms</span></div>
+        <div class="fact"><b>4%</b><span>how far a clip may start or end from its picture before the check reports it</span></div>
+        <div class="fact"><b>$0.80</b><span>a three-shot, 22 second film: planned, rendered and reviewed</span></div>
+      </div>
+
+      <p>
+        <strong>The question.</strong> A film is dozens of generated clips that have to join. I wanted one made from my
+        own photographs, where every shot starts and ends on a given picture, and I wanted to know which models can do
+        that without watching every take.
+      </p>
+      <p>
+        <strong>What it shows so far.</strong> Ending on the given picture is what separates the models: four land close
+        enough to cut on, one arrives at the right composition but not the right picture. That can be read off the
+        pixels for free, so the studio measures each clip first, and the planning model can never approve its own spending.
+      </p>
+      <p class="note">Catch is ink-wash characters over five untouched photographs, every shot composed, checked and joined
+        with the studio. The design decisions, the bench and the evals are written up in the GitHub README.</p>
+    </section>
+
+    <p class="coda">All three run on one rule: the thing being evaluated never grades itself.</p>
 
     <nav class="links nav-foot" aria-label="Pages">
       <a href="index.html">Home</a>
