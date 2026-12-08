@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare photographs for the Photography page.
+"""Prepare photographs and films for the Video & Photography page.
 
 Only web-size, watermarked copies ever go into this repository. The originals stay outside it.
 
