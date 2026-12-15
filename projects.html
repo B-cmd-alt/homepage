@@ -108,6 +108,7 @@
       <a href="#memory-evaluator">Memory System Evaluator</a>
       <a href="#pipelineagent">PipelineAgent</a>
       <a href="#mini-studio">Mini studio</a>
+      <a href="#job-index">Data Center Job Index</a>
     </nav>
 
     <!-- Each project, in this order: what it is, where to go, one picture, four numbers, a short story.
@@ -281,7 +282,58 @@
         with the studio. The design decisions, the bench and the evals are written up in the GitHub README.</p>
     </section>
 
-    <p class="coda">All three run on one rule: the thing being evaluated never grades itself.</p>
+    <!-- ───────────────────────── Data Center Job Index ───────────────────────── -->
+    <section class="project" id="job-index">
+      <div class="kicker">Open data · labor market · 2026</div>
+      <h2>Data Center Job Index</h2>
+      <p class="tagline">Every open job at US data center builders, operators and suppliers, read each day from the employers' own career pages, with the company and the deals behind it.</p>
+
+      <div class="cta">
+        <a href="https://storage.googleapis.com/dcjobs-121e61db/index.html" target="_blank" rel="noopener">Open the site →</a>
+        <a class="quiet" href="https://storage.googleapis.com/dcjobs-121e61db/about.html" target="_blank" rel="noopener">How it works and how often it is wrong</a>
+        <a class="quiet" href="https://storage.googleapis.com/dcjobs-121e61db/markets.html" target="_blank" rel="noopener">Jobs by market</a>
+      </div>
+
+      <figure class="figure">
+        <figcaption class="figure-title">What kind of work is the data center build-out hiring for?</figcaption>
+        <table class="served">
+          <thead>
+            <tr><th scope="col">Kind of work</th><th scope="col" aria-label="Share of openings"></th><th scope="col">Openings</th><th scope="col">Share</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Site operations and technicians</th><td class="bar" aria-hidden="true"><span class="track"><i class="hit" style="--v:96"></i></span></td><td class="n">2,331</td><td class="n">24%</td></tr>
+            <tr><th scope="row">Facilities, electrical and mechanical</th><td class="bar" aria-hidden="true"><span class="track"><i class="hit" style="--v:64"></i></span></td><td class="n">1,512</td><td class="n">16%</td></tr>
+            <tr><th scope="row">Business and office</th><td class="bar" aria-hidden="true"><span class="track"><i class="hit" style="--v:60"></i></span></td><td class="n">1,480</td><td class="n">15%</td></tr>
+            <tr><th scope="row">Software, data and AI</th><td class="bar" aria-hidden="true"><span class="track"><i class="hit" style="--v:44"></i></span></td><td class="n">1,091</td><td class="n">11%</td></tr>
+            <tr><th scope="row">Construction and commissioning</th><td class="bar" aria-hidden="true"><span class="track"><i class="hit" style="--v:40"></i></span></td><td class="n">961</td><td class="n">10%</td></tr>
+            <tr><th scope="row">Hardware and manufacturing</th><td class="bar" aria-hidden="true"><span class="track"><i class="hit" style="--v:36"></i></span></td><td class="n">858</td><td class="n">9%</td></tr>
+          </tbody>
+        </table>
+        <p class="figure-note">9,650 openings at 168 employers on December 15, 2026. The four smaller kinds (supply chain, program
+          management, network, safety) make up the remaining 15%. The site shows today's numbers.</p>
+      </figure>
+
+      <div class="facts">
+        <div class="fact"><b>9,650</b><span>open US jobs listed, each linking to the employer's own page</span></div>
+        <div class="fact"><b><span class="sym">~</span> 300</b><span>job boards read every day by scripts, no model in the loop</span></div>
+        <div class="fact"><b>23 / 40</b><span>postings with a wrong label in the last check, printed on the site</span></div>
+        <div class="fact"><b>$0.21</b><span>for a day's run: boards, labels and 474 rebuilt pages</span></div>
+      </div>
+
+      <p>
+        <strong>The question.</strong> Everyone reports the gigawatts. I wanted to know who is hiring for them, where,
+        and for what work, and the only honest source is each employer's own careers page. There are hundreds.
+      </p>
+      <p>
+        <strong>What it shows so far.</strong> Half of the openings are technicians, electrical and mechanical trades
+        and construction; software is one in nine. Fixed rules label every posting, a separate reviewer checks them,
+        and the site prints how often they were wrong and shows the sentence behind each label.
+      </p>
+      <p class="note">Not a job board: nobody applies there and no employer pays to appear. A board that refuses the
+        reader is named as unread rather than worked around.</p>
+    </section>
+
+    <p class="coda">All four run on one rule: the thing being evaluated never grades itself.</p>
 
     <nav class="links nav-foot" aria-label="Pages">
       <a href="index.html">Home</a>

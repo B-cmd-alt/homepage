@@ -137,14 +137,11 @@ drawings, then add one row to the list in `cooking.html`.
 
 ## Data center jobs (`datacenter-jobs.html`)
 
-- One page with four views picked by the hash: Jobs, Companies (and one company, `#company/<id>`), Markets, What
-  this is. Its script is inline, above `script.js`; it builds every element with `textContent`, never `innerHTML`,
-  and lets only `http(s)` links out, because the data comes from employers' pages.
-- The data is not in this repository. The page fetches `meta.json`, `jobs.json`, `companies.json`, and on demand
-  `deals.json` and `evidence.json`, from the bucket named at the top of the script; the Jobpilot repository's
-  `dcwatch/export.py` writes them once a day. On `localhost` it reads `data/` instead (copy an export there;
-  the folder is not committed).
-- It shows facts and a link to the employer, never a posting's text. The page opens on data center work only;
-  a tick adds the office and software jobs of the same companies. "What this is" carries the wording about what
-  the data is and is not, and the result of the last check of the labels: keep both when the page changes.
-- Filters are the browser's own controls in the site's colours. No pills, no filled buttons, no em dashes.
+- The job site is not part of this site. It is the Data Center Job Index, built every day by the Jobpilot
+  repository (`dcwatch/pages.py`) into a storage bucket and served from there: `https://storage.googleapis.com/dcjobs-121e61db/index.html`.
+- `datacenter-jobs.html` only forwards to it, so `bb.style/datacenter-jobs` is a short address to share. It is not
+  in the sitemap and asks not to be indexed. If the job site moves, change the address here and in the project's
+  links on `projects.html`.
+- The project's numbers on `projects.html` are a dated snapshot (the date is in the figure note); the live numbers
+  are on the job site.
+
