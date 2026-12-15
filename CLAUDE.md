@@ -134,3 +134,14 @@ Design principles. These always hold:
 
 To add a dish: copy an existing page in `cooking/` (they share one structure), write the steps and their
 drawings, then add one row to the list in `cooking.html`.
+
+## Data center jobs (`datacenter-jobs.html`)
+
+- The job site is not part of this site. It is the Data Center Job Index, built every day by the Jobpilot
+  repository (`dcwatch/pages.py`) into a storage bucket and served from there: `https://storage.googleapis.com/dcjobs-121e61db/index.html`.
+- `datacenter-jobs.html` only forwards to it, so `bb.style/datacenter-jobs` is a short address to share. It is not
+  in the sitemap and asks not to be indexed. If the job site moves, change the address here and in the project's
+  links on `projects.html`.
+- The project's numbers on `projects.html` are a dated snapshot (the date is in the figure note); the live numbers
+  are on the job site.
+
