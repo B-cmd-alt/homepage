@@ -66,8 +66,25 @@
     .loop li { position: relative; font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.6; color: var(--text-muted); }
     .loop li + li::before { content: '→'; position: absolute; left: -1.25rem; top: 0.5rem; color: var(--accent-ink); }
     .loop svg { display: block; width: 34px; height: 34px; margin-bottom: 0.55rem; fill: none; stroke: var(--text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .loop b { display: block; font-family: var(--font-display); font-variation-settings: 'opsz' 14; font-size: 1.05rem; font-weight: 700; line-height: 1.25; color: var(--text); margin-bottom: 0.2rem; }
+    .loop b, .sys > div > b, .ways b { display: block; font-family: var(--font-display); font-variation-settings: 'opsz' 14; font-size: 1.05rem; font-weight: 700; line-height: 1.25; color: var(--text); margin-bottom: 0.2rem; }
     .loop .gate svg { stroke: var(--accent); }
+
+    /* Diagram: the studio in layers, top to bottom, with the database beside them. Orange is where spending waits for a person. */
+    .sys { display: grid; grid-template-columns: repeat(3, 1fr) 9.5rem; gap: 1.4rem 0.7rem; }
+    .sys, .ways { list-style: none; font-family: var(--font-mono); font-size: 0.76rem; line-height: 1.6; color: var(--text-muted); }
+    .ways { display: grid; grid-template-columns: subgrid; grid-column: 1 / 4; }
+    .ways li, .sys > div { position: relative; padding: 0.7rem 0.8rem 0.75rem; border: 1px solid var(--rule); border-radius: 8px; }
+    .sys .span2 { grid-column: span 2; }
+    .sys .span3 { grid-column: 1 / 4; }
+    .sys .state { grid-area: 2 / 4 / 5 / 5; }
+    .sys .legend { grid-area: 1 / 4; align-self: center; margin: 0; font-size: inherit; line-height: inherit; }
+    .sys .gate { display: block; margin-top: 0.55rem; padding: 0.35rem 0.55rem; border: 1px solid var(--accent); border-radius: 6px; color: var(--accent-ink); }
+    .fed::before, .fed2::after { content: '↓'; position: absolute; top: -1.3rem; left: var(--at, 50%); translate: -50%; color: var(--accent-ink); }
+    .fed2::after { left: var(--at2); }
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; margin-top: 0.5rem; }
+    .steps li { position: relative; }
+    .steps li + li::before { content: '→'; position: absolute; left: -1.05rem; color: var(--accent-ink); }
+    .steps b { display: block; font-weight: 500; color: var(--text); }
 
     @media (max-width: 640px) {
       .figure { padding: 1.05rem 0.95rem 1rem; }
@@ -83,6 +100,15 @@
       .loop li { display: grid; grid-template-columns: 34px 1fr; column-gap: 0.9rem; align-items: start; }
       .loop svg { grid-row: span 2; margin: 0; }
       .loop li + li::before { content: '↓'; left: 0.75rem; top: -1.45rem; }
+      /* On a phone the layers stack in reading order, the three ways in share one box's width, and the database comes last */
+      .sys { grid-template-columns: 1fr; }
+      .ways { grid-template-columns: 1fr; gap: 0.5rem; }
+      .ways, .sys .span2, .sys .span3, .sys .state, .sys .legend { grid-area: auto; }
+      .fed::before { left: 1.2rem; }
+      .fed2::after { content: none; }
+      .sys .alt::before { content: 'or'; }
+      .steps { grid-template-columns: 1fr 1fr; gap: 0.6rem 1rem; }
+      .steps li + li::before { content: none; }
     }
   </style>
 </head>
@@ -239,6 +265,48 @@
         <a class="quiet" href="https://github.com/B-cmd-alt/mini-studio/blob/main/evals/photo-bench.md" target="_blank" rel="noopener">The photo bench</a>
         <a class="quiet" href="https://github.com/B-cmd-alt/mini-studio#readme" target="_blank" rel="noopener">Full write-up and code on GitHub</a>
       </div>
+
+      <figure class="figure">
+        <figcaption class="figure-title">How it is put together, and where the model has to stop</figcaption>
+        <div class="sys">
+          <ul class="ways">
+            <li><b>Web app</b>Chat beside the film it makes.</li>
+            <li><b>Command line</b>Chat, or run one step.</li>
+            <li><b>Claude Code</b>Or any agent that speaks MCP.</li>
+          </ul>
+          <div class="span2 fed fed2" style="--at:25%;--at2:75%">
+            <b>Director agent</b>A model in a loop: call a tool, read the result, call again. Sub-agents plan the film and review every shot.
+            <span class="gate">The quote ends its turn. You decide.</span>
+          </div>
+          <div class="fed alt">
+            <b>MCP server</b>The same functions, as tools.
+            <span class="gate">Needs the amount you agreed to.</span>
+          </div>
+          <div class="span3 fed fed2" style="--at:33.3%;--at2:83.3%">
+            <b>Workflows</b>The one set of functions every way in calls.
+            <ol class="steps">
+              <li><b>Plan</b>idea, script, storyboard</li>
+              <li><b>Render</b>only what has changed</li>
+              <li><b>Measure</b>each clip against its pictures</li>
+              <li><b>Join</b>cuts and fades into one film</li>
+            </ol>
+          </div>
+          <div class="fed">
+            <b>Jobs</b>Each picture and clip is a row with a status. A crash loses nothing.
+          </div>
+          <div class="span2">
+            <b>Credits</b>Its price is held first, then charged or refunded.
+            <span class="gate">No job can exceed the approved budget.</span>
+          </div>
+          <div class="span3 fed" style="--at:16.7%">
+            <b>Vendors</b>Mock: free and offline. OpenRouter: Seedream, Veo, Claude Haiku. WaveSpeed: Kling 4.0, MAGI-2.
+          </div>
+          <div class="state">
+            <b>One database</b>SQLite holds the plan, every job, the credit ledger and the chats. Media files are named by what is in them. Any process can pick up where another stopped.
+          </div>
+          <p class="legend"><i class="key hit"></i>Orange: where spending waits for your yes.</p>
+        </div>
+      </figure>
 
       <figure class="figure">
         <figcaption class="figure-title">Told to end on a photograph, how far from it does each model land?</figcaption>

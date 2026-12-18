@@ -53,6 +53,9 @@ Static site served by GitHub Pages from `main`. Plain HTML, CSS and JS: no build
 - The long write-up is not on this page. It lives in the project's GitHub README, which the page links to.
 - The picture is drawn in HTML, CSS and inline SVG from the site tokens, so it follows the theme and reflows on a
   phone. A chart shows real numbers taken from the evidence, with the same numbers readable as text beside the bars.
+- Mini studio carries a second picture above its chart: the system diagram (`.sys`), because how it is put together
+  is what a visitor asks first. It is the same diagram as `docs/system.svg` in the mini-studio repository, in fewer
+  words; change the two together. On a phone its layers stack in reading order and the database comes last.
 - No em dashes, as on the rest of the site.
 
 ## Video & Photography (`photography.html`, `photography/`)
