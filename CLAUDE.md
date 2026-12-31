@@ -72,6 +72,9 @@ Static site served by GitHub Pages from `main`. Plain HTML, CSS and JS: no build
   print are JetBrains Mono.
 - Charts are HTML and CSS from the site tokens, with every number readable beside its bar. What a test does not show
   is always visible in the fine print; only the data tables fold away.
+- A post should be fun: one small drawing that tells the story, something to play with, charts that grow when they
+  come on screen. Motion explains, it never decorates; readers who ask for reduced motion get the finished picture,
+  and without JavaScript every chart is simply there. A made-up line in an agent's mouth is labelled as such.
 - `writing/the-reason.html` only forwards to the first post, which was published there first.
 
 ## Video & Photography (`photography.html`, `photography/`)
