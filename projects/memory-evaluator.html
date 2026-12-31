@@ -23,7 +23,7 @@ footer{color:var(--muted);font-size:13px;margin-top:48px;border-top:1px solid va
      Values mirror style.css — keep them equal. ═══ -->
 <meta name="color-scheme" content="light dark">
 <script src="../theme.js"></script>
-<meta name="description" content="Evidence for the Memory System Evaluator: ten agent-memory systems on one model, one embedder and one calibrated judge, with every score linked to the question, the retrieved context, the answer and the judge's reasoning.">
+<meta name="description" content="Evidence for the Memory System Evaluator: ten agent-memory systems on one model, one embedder and one calibrated judge, every score linked to its case.">
 <link rel="canonical" href="https://bb.style/projects/memory-evaluator.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bb.style/projects/memory-evaluator.html">
@@ -96,6 +96,13 @@ html{scroll-behavior:smooth}
 @media(max-width:480px){.to-top{right:1rem}}
 /* wide tables scroll inside themselves on small screens, so the page itself never scrolls sideways */
 @media(max-width:1100px){table{display:block;max-width:100%;overflow-x:auto}}
+/* a long unbroken string in an answer wraps instead of widening the page */
+.q,.card,.node{overflow-wrap:anywhere}
+/* nothing a visitor has to read is under 12px, as on every page */
+small,.tag,.bar b{font-size:.75rem}
+.bar b{top:3px;line-height:20px}
+/* on a phone one question's answers sit side by side and swipe sideways, instead of stacking a dozen deep */
+@media(max-width:700px){.cols{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.4rem}.sys{flex:0 0 86%;min-width:0;scroll-snap-align:start}}
 </style>
 <!-- ═══ bb.style site chrome (end) ═══ -->
 </head><body>

@@ -43,6 +43,12 @@ Static site served by GitHub Pages from `main`. Plain HTML, CSS and JS: no build
   `projects/memory-evaluator.html` is a generated report: its site look lives in the marked
   "site chrome" blocks in that file (head tags and analytics, palette, background, back link, the "On this page"
   jump links and the Top link, foot and contact line) and has to be re-applied if the report is regenerated.
+  The same block keeps the report readable on a phone: long strings wrap, small print is 12px, and one question's
+  answers swipe sideways instead of stacking.
+- **Found by search**: a page's description is at most 155 characters, the length a search result shows.
+  `sitemap.xml` lists only the pages that may be indexed; when one of them changes, set its `lastmod` to that day.
+- **`404.html`** is what GitHub Pages shows for any address that does not exist, at any depth, so its links and
+  files start with `/`. It is never shared or indexed: no canonical, no `og:` tags, not in the sitemap.
 
 ## Projects (`projects.html`)
 

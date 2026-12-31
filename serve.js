@@ -13,7 +13,7 @@ http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   const file = path.join(__dirname, url === '/' ? 'index.html' : url);
   fs.readFile(file, (err, content) => {
-    if (err) { res.writeHead(404); res.end('404 Not Found'); return; }
+    if (err) { res.writeHead(404, { 'Content-Type': 'text/html' }); res.end(fs.readFileSync(path.join(__dirname, '404.html'))); return; }
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' });
     res.end(content);
   });
