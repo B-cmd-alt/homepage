@@ -60,21 +60,17 @@ Static site served by GitHub Pages from `main`. Plain HTML, CSS and JS: no build
 
 ## Blog (`blog.html`, `blog/`)
 
-- The blog is casual and useful: what I tried, what happened, what to do with it. Talk to the reader, use everyday
-  words, open with the short version, end with something to take away. It is not the place for papers; those get a
-  section of their own.
-- `blog.html` only lists posts (one `<li>` each, newest first). A post lives in `blog/` with its share image
-  (1200 x 630) beside it, and its back link goes to the blog.
-- **A post uses the width of the screen** (up to 1440px): words on the left, at a readable line length, and the
-  picture they talk about beside them on the right, staying in view while its section scrolls. Under 900px it is one
-  column. The sparks stay in the margins.
-- Titles are Bodoni; running text is the reader's system face, so nothing extra is downloaded; charts and small
-  print are JetBrains Mono.
-- Charts are HTML and CSS from the site tokens, with every number readable beside its bar. What a test does not show
-  is always visible in the fine print; only the data tables fold away.
-- A post should be fun: one small drawing that tells the story, something to play with, charts that grow when they
-  come on screen. Motion explains, it never decorates; readers who ask for reduced motion get the finished picture,
-  and without JavaScript every chart is simply there. A made-up line in an agent's mouth is labelled as such.
+- `blog.html` is a numbered list, like the cooking index. A post lives in `blog/` with its share image (1200 x 630)
+  beside it, and its back link goes to the blog. Papers are not blog posts; they get a section of their own.
+- **One idea per screen, across the width** (up to 1440px): an orange number, one statement in Bodoni with the orange
+  full stop, a few short lines in JetBrains Mono with only the key words in full colour, and one picture. Under 900px
+  it is one column.
+- **No boxes, no mascots, no jokes in the margin.** Hairlines and open space do the separating. The sparks run through
+  a post as on every page, and its pictures are made of them: one spark per run, a spark per agent, a spark for a point.
+- Say it short and plainly. Something to play with beats another paragraph.
+- Motion explains. Readers who ask for reduced motion get the finished picture, and without JavaScript every chart is
+  simply there. Every number is readable as text. Words put in a model's mouth are labelled as mine.
+- What a test does not show is always visible in the fine print; only the data tables fold away.
 - `writing/the-reason.html` only forwards to the first post, which was published there first.
 
 ## Video & Photography (`photography.html`, `photography/`)
