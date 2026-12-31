@@ -21,7 +21,7 @@ Static site served by GitHub Pages from `main`. Plain HTML, CSS and JS: no build
   - The two link looks, the switch look and the focus ring are each defined once in `style.css`; a new link or
     button joins the existing selector instead of repeating the declarations.
   - No fallbacks for browsers from before 2023, no unused tokens or classes, no console output.
-- **Homepage**: Projects and Experience are the two main links. Everything else sits on the small line below them.
+- **Homepage**: Projects, Experience, Blog, Cooking and Video & Photography are links of the same level, in one row.
   A page with nothing on it yet is not linked from the homepage (Research, for now); it says "Coming soon" in the
   shared `.soon` line, never in a pill.
 - **Consistency**: every page is built from the same parts as the homepage. A new or changed page must have:
@@ -39,7 +39,7 @@ Static site served by GitHub Pages from `main`. Plain HTML, CSS and JS: no build
   switch answers to a finger-sized area (the `pointer: coarse` block in `style.css`); going from page to page is
   a short cross-fade (`@view-transition`), switched off for readers who ask for reduced motion.
   Links are underlined text in one of the homepage's two styles (`.links a` / `.cta a` for main links,
-  `.also a` / `.cta a.quiet` for quiet ones). No pill buttons, no filled buttons.
+  `.cta a.quiet` for quiet ones). No pill buttons, no filled buttons.
   `projects/memory-evaluator.html` is a generated report: its site look lives in the marked
   "site chrome" blocks in that file (head tags and analytics, palette, background, back link, the "On this page"
   jump links and the Top link, foot and contact line) and has to be re-applied if the report is regenerated.

@@ -325,9 +325,8 @@ body > .switch {
   transform: translateY(0);
 }
 
-/* Quiet links: the back link, the homepage's small line, the contact line, a project's other links */
+/* Quiet links: the back link, the contact line, a project's other links */
 .back-link,
-.also a,
 .contact a,
 .cta a.quiet {
   color: var(--text-muted);
@@ -336,7 +335,6 @@ body > .switch {
 }
 
 .back-link:hover,
-.also a:hover,
 .contact a:hover,
 .cta a.quiet:hover {
   color: var(--accent-ink);
@@ -344,7 +342,6 @@ body > .switch {
   transform: none;
 }
 
-.also a,
 .cta a.quiet {
   font-size: 0.8rem;
   font-weight: 400;
@@ -516,22 +513,15 @@ body > .switch {
   color: var(--text);
 }
 
-/* Secondary links: everything else, one quiet line */
-.also {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.2rem 1.6rem;
-  margin-top: 1.9rem;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-}
-
 /* Contact section */
 .contact {
   margin-top: 0.9rem;
   font-family: var(--font-mono);
   font-size: 0.9rem;
+}
+
+.content > .contact {
+  margin-top: 1.7rem;
 }
 
 /* ============================================
@@ -547,7 +537,6 @@ body > .switch {
 
 /* On touch screens the small links keep their look but answer to a finger-sized area around them */
 @media (pointer: coarse) {
-  .also a,
   .contact a,
   .cta a,
   .switch button,
@@ -556,7 +545,6 @@ body > .switch {
   }
 
   .back-link::after,
-  .also a::after,
   .contact a::after,
   .cta a::after,
   .switch button::after,
