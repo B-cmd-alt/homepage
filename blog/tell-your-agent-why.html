@@ -23,137 +23,90 @@
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <style>
-    /* One idea per screen, across the width: number, statement and a few lines on the left, one picture on the right.
-       No boxes. The sparks run through the page as they do everywhere else, and the pictures are made of them. */
-    .page { max-width: 1440px; padding: 0 clamp(1.5rem, 6vw, 6rem) 5rem; }
-    .page::before { content: ''; position: fixed; inset: 0 0 auto; height: 4.2rem; z-index: 2; background: linear-gradient(to bottom, var(--bg) 40%, transparent); pointer-events: none; }
+    /* Calm and short: modest titles, one point and one picture per section, nothing moving behind the words. */
+    .page { max-width: 1240px; padding: 5.5rem clamp(1.5rem, 5vw, 4rem) 4rem; }
+    .page::before { content: ''; position: fixed; inset: 0 0 auto; height: 4.2rem; z-index: 2; background: linear-gradient(to bottom, var(--bg) 60%, transparent); pointer-events: none; }
+    /* The sparks keep to the outer margins, so they never pass behind the text */
+    #nn-canvas { opacity: 0.55; -webkit-mask-image: linear-gradient(to right, #000, transparent max(0px, calc(50% - 600px)), transparent min(100%, calc(50% + 600px)), #000); mask-image: linear-gradient(to right, #000, transparent max(0px, calc(50% - 600px)), transparent min(100%, calc(50% + 600px)), #000); }
+    @media (max-width: 1300px) { #nn-canvas { display: none; } }
     article p, article li, article button, article table { font-family: var(--font-mono); }
 
-    .open { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 5rem 0 7rem; }
-    .open .page-title { font-size: clamp(3rem, 9.4vw, 8.4rem); line-height: 0.98; margin: 0.4rem 0 1.8rem; text-wrap: balance; }
-    .open .desc { max-width: 620px; margin-bottom: 0; }
-    .pass { width: min(100%, 900px); height: auto; overflow: visible; margin-bottom: 1.6rem; font-family: var(--font-mono); }
-    .pass text { font-size: 15px; fill: var(--text-muted); text-anchor: middle; }
+    .open { text-align: center; padding: 1rem 0 4rem; }
+    .open .page-title { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; margin: 0.3rem 0 1rem; }
+    .open .desc { max-width: 600px; margin: 0 auto; }
+    .open .desc p { font-size: 1rem; line-height: 1.75; color: var(--text); }
+    .pass { width: min(100%, 560px); height: auto; overflow: visible; margin-bottom: 1rem; font-family: var(--font-mono); }
+    .pass text { font-size: 20px; fill: var(--text-muted); text-anchor: middle; }
     .pass .wire { stroke: var(--rule); stroke-width: 1.5; }
     .pass .ring { fill: none; stroke: var(--accent); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; opacity: 0; }
-    .down { position: absolute; bottom: 2.2rem; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid transparent; padding: 0.4rem 0; }
-    .down:hover { color: var(--accent-ink); }
 
-    .idea { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3.5rem clamp(3rem, 7vw, 7.5rem); align-content: center; align-items: center; padding: 6rem 0; border-top: 1px solid var(--rule); scroll-margin-top: 0; }
-    .idea h2 { font-size: clamp(2.2rem, 4.3vw, 3.9rem); font-weight: 700; line-height: 1.04; margin-bottom: 1.6rem; text-wrap: balance; }
-    .words p { font-size: 0.95rem; line-height: 1.85; color: var(--text-muted); max-width: 35rem; margin-bottom: 1rem; }
+    .idea { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(3rem, 7vw, 6rem); align-items: center; padding: 4rem 0; border-top: 1px solid var(--rule); }
+    .idea h2 { font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 700; line-height: 1.2; margin-bottom: 1rem; text-wrap: balance; }
+    .words p { font-size: 1rem; line-height: 1.8; color: var(--text); max-width: 34rem; margin-bottom: 1rem; }
     .words p:last-child { margin-bottom: 0; }
-    .words strong { font-weight: 500; color: var(--text); }
-    .wide { grid-column: 1 / -1; }
 
-    /* Pictures */
-    .cap { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; line-height: 1.7; text-transform: uppercase; color: var(--text); margin-bottom: 0.5rem; }
-    .keys { display: flex; flex-wrap: wrap; gap: 0.2rem 1.6rem; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem; }
-    .keys .s { margin-right: 0.6rem; vertical-align: -1px; }
-    .row { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.4rem 1.2rem; align-items: center; padding: 0.7rem 0; font-family: var(--font-mono); font-size: 0.82rem; color: var(--text); }
-    .row small { font-size: 0.75rem; color: var(--text-muted); display: block; }
+    .cap { font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 1rem; }
+    .row { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: center; padding: 0.6rem 0; font-family: var(--font-mono); font-size: 0.9rem; }
     .b { display: flex; align-items: center; gap: 0.7rem; padding-right: 3.2rem; font-variant-numeric: tabular-nums; }
-    .b + .b { margin-top: 5px; }
-    .b i { flex: 0 0 max(2px, calc(var(--v) * 1%)); height: 8px; border-radius: 0 4px 4px 0; background: var(--text); transition: flex-basis 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .b .o { background: var(--accent); box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); }
+    .b i { flex: 0 0 max(2px, calc(var(--v) * 1%)); height: 10px; border-radius: 0 4px 4px 0; background: var(--accent); transition: flex-basis 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
     .wait .b i { flex-basis: 0; }
 
-    /* One spark per run: out, lit, or burning */
-    .s { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--line-dash); transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease; transition-delay: calc(var(--k, 0) * 28ms); }
-    .s.lit { background: var(--text); border-color: var(--text); }
-    .s.hot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 12px 2px color-mix(in srgb, var(--accent) 55%, transparent); }
-    .wait .runs .s { background: none; border-color: var(--rule); box-shadow: none; }
-    .runs { display: grid; grid-template-columns: repeat(30, 1fr); gap: 9px 0; }
-    .wide .row { grid-template-columns: 9.5rem 1fr 15rem; }
-    .row .say { font-size: 0.8rem; color: var(--text-muted); }
-
-    .wide .limit .row { grid-template-columns: 9.5rem 1fr; }
-    .limit { position: relative; --at: calc(10.7rem + (100% - 10.7rem - 3.2rem) / 2); }
-    .limit::after { content: ''; position: absolute; top: -0.4rem; bottom: 2.4rem; left: var(--at); border-left: 1px dashed var(--accent-ink); }
-    .limit-note { padding: 1rem 0 0 var(--at); line-height: 1.4; font-size: 0.8rem; color: var(--accent-ink); }
-
     /* The two things to play with */
-    .play button { font-size: 0.95rem; font-weight: 500; color: var(--text); background: none; border: 0; border-bottom: 2px solid var(--accent); padding: 0.5rem 0; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
-    .play button:hover { color: var(--accent); transform: translateY(-2px); }
+    .play button { font-size: 0.95rem; font-weight: 500; color: var(--text); background: none; border: 0; border-bottom: 2px solid var(--accent); padding: 0.5rem 0; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+    .play button:hover { color: var(--accent); }
     .play button[aria-pressed="false"] { color: var(--text-muted); border-bottom-color: transparent; }
-    .ask { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-bottom: 1.6rem; }
-    .sheet { width: 100%; border-collapse: collapse; font-size: clamp(0.78rem, 1.3vw, 1rem); }
-    .sheet th, .sheet td { text-align: left; font-weight: 400; padding: 0.95rem 1rem 0.95rem 0; border-top: 1px solid var(--rule); }
-    .sheet th { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); border-top: 0; padding-top: 0; }
+    .ask { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-bottom: 1.2rem; }
+    .sheet { width: 100%; border-collapse: collapse; font-size: clamp(0.78rem, 1.2vw, 0.95rem); }
+    .sheet th, .sheet td { text-align: left; font-weight: 400; padding: 0.8rem 1rem 0.8rem 0; border-top: 1px solid var(--rule); }
+    .sheet th { color: var(--text-muted); border-top: 0; }
     .sheet span { display: inline-block; transition: opacity 0.7s ease, filter 0.7s ease, color 0.7s ease; }
     .sheet .gone span { opacity: 0.35; color: var(--accent); filter: blur(5px); }
-    .reply { font-size: 0.95rem; line-height: 1.8; padding-top: 1.3rem; border-top: 1px solid var(--rule); min-height: 6.6rem; }
-    .play .quiet { font-size: 0.78rem; line-height: 1.7; color: var(--text-muted); }
-    .rule-said { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.4rem; line-height: 1.8; }
-    .rule-said b { font-weight: 500; color: var(--text); }
-    .verdict { font-family: var(--font-display); font-size: clamp(2.6rem, 5vw, 4.4rem); font-weight: 700; line-height: 1; }
-    .because { font-size: 0.9rem; line-height: 1.8; color: var(--text-muted); min-height: 3.4rem; margin: 0.8rem 0 1.2rem; }
-    .score { display: flex; flex-wrap: wrap; gap: 9px; min-height: 11px; margin-bottom: 0.7rem; }
+    .reply { font-size: 0.95rem; line-height: 1.75; padding-top: 1rem; border-top: 1px solid var(--rule); min-height: 6.2rem; }
+    .play .quiet { font-size: 0.8rem; line-height: 1.7; color: var(--text-muted); }
+    .rule-said { font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.8; }
+    .rule-said b { font-weight: 500; }
+    .verdict { font-size: 1.15rem; font-weight: 500; line-height: 1.4; }
+    .because { font-size: 0.95rem; line-height: 1.75; color: var(--text-muted); min-height: 3.4rem; margin: 0.3rem 0 0.8rem; }
+    .score { display: flex; flex-wrap: wrap; gap: 9px; min-height: 11px; margin-bottom: 0.5rem; }
+    .s { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--line-dash); }
+    .s.hot { background: var(--accent); border-color: var(--accent); }
 
-    /* The chain: a spark per agent, as high as the share of reasons it still had */
-    .chain { position: relative; height: 300px; border-bottom: 1px solid var(--rule); margin: 4.6rem 1.2rem 0; }
-    .chain svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-    .chain polyline { fill: none; stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-    .chain svg { clip-path: inset(-10px 0 -10px 0); transition: clip-path 1.5s linear; }
-    .chain.wait svg { clip-path: inset(-10px 100% -10px 0); }
-    .pt { position: absolute; left: calc(var(--x) * 20%); bottom: calc(var(--y) * 1%); transform: translate(-50%, 50%); }
-    .pt .s { --k: calc(var(--x) * 10); display: block; width: 14px; height: 14px; }
-    .chain.wait .s { background: var(--bg); box-shadow: none; }
-    .pt b { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); font-family: var(--font-display); font-variation-settings: 'opsz' 14; font-size: clamp(1.1rem, 2vw, 1.6rem); }
-    .bet { position: absolute; left: 0; right: 0; bottom: 40%; border-top: 1px dashed var(--text-muted); }
-    .bet span { position: absolute; right: 0; top: 0.5rem; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
-    .x { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); padding-top: 0.8rem; }
-    .x span { width: 2.4rem; text-align: center; }
+    .todo { padding-left: 1.6rem; }
+    .todo li { font-size: 1rem; line-height: 1.7; padding: 0.35rem 0 0.35rem 0.4rem; }
+    .todo li::marker { color: var(--accent-ink); }
+    .take { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+    .take .line { font-size: 1rem; line-height: 1.75; margin-bottom: 0.4rem; }
 
-    .todo { list-style: none; border-bottom: 1px solid var(--rule); }
-    .todo li { display: grid; grid-template-columns: 3rem 1fr; align-items: baseline; padding: 1.15rem 0; border-top: 1px solid var(--rule); font-size: 0.8rem; font-weight: 500; color: var(--accent-ink); }
-    .todo b { font-family: var(--font-display); font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.2; color: var(--text); }
-    .take { grid-column: 1 / -1; text-align: center; }
-    .take .line { font-family: var(--font-display); font-style: italic; font-size: clamp(1.4rem, 2.7vw, 2.2rem); line-height: 1.4; max-width: 54rem; margin: 0 auto 1rem; text-wrap: balance; }
-
-    .fine { padding-top: 2.4rem; border-top: 1px solid var(--rule); font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.8; color: var(--text-muted); }
-    .fine h2 { font-size: 1.5rem; color: var(--text); font-family: var(--font-display); margin-bottom: 0.8rem; }
+    .fine { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.75; color: var(--text-muted); }
+    .fine h2 { font-size: 1.2rem; color: var(--text); font-family: var(--font-display); margin-bottom: 0.6rem; }
     .fine p { max-width: 62rem; margin-bottom: 1rem; }
     .fine a { color: var(--text); border-bottom: 1px solid var(--accent); }
-    summary { cursor: pointer; color: var(--text); font-weight: 500; padding: 0.7rem 0; }
+    summary { cursor: pointer; color: var(--text); font-weight: 500; padding: 0.5rem 0; }
     .fine table { width: 100%; max-width: 62rem; border-collapse: collapse; line-height: 1.5; margin: 0.4rem 0 1rem; }
     .fine th, .fine td { text-align: left; vertical-align: top; padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
     .fine th { font-weight: 500; color: var(--text); }
 
     @media (max-width: 900px) {
-      .idea { grid-template-columns: minmax(0, 1fr); min-height: 0; padding: 4.5rem 0; }
-      .wide .row, .wide .limit .row { grid-template-columns: 1fr; }
-      .limit { --at: calc((100% - 3.2rem) / 2); }
-      .limit-note { padding-left: 0; }
-      .row small { display: inline; margin-left: 0.5rem; }
-    }
-    @media (max-width: 560px) {
-      .row { grid-template-columns: 1fr; }
-      .s { width: 9px; height: 9px; }
-      .runs { grid-template-columns: repeat(15, 1fr); }
-      .chain { height: 230px; }
-      .pass text { font-size: 30px; }
+      .idea { grid-template-columns: minmax(0, 1fr); padding: 3rem 0; }
+      .open { padding-bottom: 3rem; }
+      .pass text { font-size: 28px; }
       .fine table { font-size: 0.75rem; }
     }
 
-    /* The opening: a spark hands over two smaller ones. One arrives. */
-    .pass .why, .pass .rule { transform-box: fill-box; }
-    @media (prefers-reduced-motion: reduce) {
-      .pass .rule { transform: translateX(560px); }
-      .pass .why { transform: translate(300px, 74px); opacity: 0.4; }
-      .b i, .s, .chain svg, .sheet span, .play button { transition: none; }
-    }
+    /* The opening: the rule arrives, the why falls away. It plays twice, then rests. */
+    .pass .rule { transform: translateX(560px); }
+    .pass .why { transform: translate(300px, 60px); opacity: 0.45; }
+    @media (prefers-reduced-motion: reduce) { .b i, .sheet span, .play button { transition: none; } }
     @media (prefers-reduced-motion: no-preference) {
-      .pass .rule { animation: rule 7s cubic-bezier(0.5, 0, 0.3, 1) infinite; }
-      .pass .why { animation: why 7s linear infinite; }
-      .pass .ring { animation: ring 7s ease-out infinite; }
-      .flash { animation: flash 0.5s ease; }
-      html { scroll-behavior: smooth; }
+      .pass .rule { animation: rule 6s cubic-bezier(0.5, 0, 0.3, 1) 2; }
+      .pass .why { animation: why 6s linear 2; }
+      .pass .ring { animation: ring 6s ease-out 2; }
+      .flash { animation: flash 0.35s ease; }
     }
-    @keyframes rule { 0% { transform: none; opacity: 0; } 8%, 14% { transform: none; opacity: 1; } 58%, 84% { transform: translateX(560px); opacity: 1; } 92%, 100% { transform: translateX(560px); opacity: 0; } }
-    @keyframes why { 0% { transform: none; opacity: 0; } 8%, 14% { transform: none; opacity: 1; } 34% { transform: translate(235px, 6px); opacity: 1; } 46% { transform: translate(300px, 46px); opacity: 0.55; } 56% { transform: translate(318px, 78px); opacity: 0.22; } 84% { transform: translate(318px, 78px); opacity: 0.18; } 92%, 100% { transform: translate(318px, 78px); opacity: 0; } }
-    @keyframes ring { 0%, 56% { opacity: 0; transform: scale(0.5); } 58% { opacity: 0.9; } 74%, 100% { opacity: 0; transform: scale(2.2); } }
-    @keyframes flash { from { opacity: 0; filter: blur(8px); } }
+    @keyframes rule { 0% { transform: none; opacity: 0; } 8%, 14% { transform: none; opacity: 1; } 58%, 100% { transform: translateX(560px); opacity: 1; } }
+    @keyframes why { 0% { transform: none; opacity: 0; } 8%, 14% { transform: none; opacity: 1; } 36% { transform: translate(235px, 4px); opacity: 1; } 56%, 100% { transform: translate(300px, 60px); opacity: 0.45; } }
+    @keyframes ring { 0%, 56% { opacity: 0; transform: scale(0.5); } 58% { opacity: 0.9; } 76%, 100% { opacity: 0; transform: scale(2.2); } }
+    @keyframes flash { from { opacity: 0; } }
   </style>
 </head>
 <body>
@@ -179,32 +132,30 @@
 </svg>
 <div class="kicker">Blog · December 31, 2026</div>
 <h1 class="page-title">Tell your agent why<span class="accent">.</span></h1>
-<div class="desc"><p>Agents pass your rules along almost perfectly. <strong>The reasons get lost on the way</strong>, and a smarter model can’t guess them all back.</p></div>
-<a class="down" href="#i1">Scroll</a>
+<div class="desc"><p>AI agents pass your rules along. The reasons behind them get lost, and a smarter model can’t guess them all back.</p></div>
 </header>
 
-<section class="idea" id="i1">
+<section class="idea">
 <div class="words">
-<div class="kicker">01</div>
-<h2>The rule arrives.<br>The reason doesn’t<span class="accent">.</span></h2>
-<p>An hour in, every fix makes things a little worse. So you open a fresh chat, and the old agent writes it a note.</p>
-<p>I ran that handoff 30 times to see what falls out. <strong>The rules came through: followed 99% of the time.</strong> The reasons depended on the kind. “Our tool only reads this format” mostly arrived. “Last time, this broke” mostly didn’t, unless the strongest model wrote the note.</p>
-<p>Nobody notices. A missing address looks missing. A rule without its reason still looks complete.</p>
+<h2>The rules arrive. The reasons don’t.</h2>
+<p>Your chat gets long and every fix makes things worse. So you open a fresh one, and the old agent writes it a note.</p>
+<p>I tried that 30 times. The new agent followed the rules 99% of the time. But the stories behind them, like “last time, this broke”, mostly never made it into the note.</p>
 </div>
 <div class="wait-me">
-<p class="cap">Reasons that made it into the note, by the model that wrote it</p>
-<p class="keys"><span><i class="s lit"></i>how something works</span><span><i class="s hot"></i>what went wrong last time</span></p><div class="row"><span>Cheapest</span><div><div class="b"><i class="" style="--v:43"></i>43%</div><div class="b"><i class="o" style="--v:0"></i>0%</div></div></div><div class="row"><span>Second</span><div><div class="b"><i class="" style="--v:97"></i>97%</div><div class="b"><i class="o" style="--v:20"></i>20%</div></div></div><div class="row"><span>Third</span><div><div class="b"><i class="" style="--v:100"></i>100%</div><div class="b"><i class="o" style="--v:20"></i>20%</div></div></div><div class="row"><span>Strongest</span><div><div class="b"><i class="" style="--v:100"></i>100%</div><div class="b"><i class="o" style="--v:95"></i>95%</div></div></div></div>
-
+<p class="cap">How many “last time, this broke” reasons made it into the note, by the model that wrote it</p>
+<div class="row"><span>Cheapest</span><div class="b"><i style="--v:0"></i>0%</div></div>
+<div class="row"><span>Second</span><div class="b"><i style="--v:20"></i>20%</div></div>
+<div class="row"><span>Third</span><div class="b"><i style="--v:20"></i>20%</div></div>
+<div class="row"><span>Strongest</span><div class="b"><i style="--v:95"></i>95%</div></div>
+</div>
 </section>
 
-<section class="idea" id="i2">
+<section class="idea">
 <div class="words">
-<div class="kicker">02</div>
-<h2>One sentence changes the answer<span class="accent">.</span></h2>
+<h2>The why changes the answer.</h2>
 <p>The rule: leave out the email column.</p>
-<p>The reason: every shop can open the file, and a customer complained that strangers could look her up.</p>
-<p>The file also has phone numbers. The rule doesn’t mention them.</p>
-<p>With only the rule, Opus left them in and told me so, 30 times out of 30. <strong>It saw the problem. It didn’t know what I wanted.</strong> With the reason, it took them out, 30 out of 30.</p>
+<p>The why: strangers used the file to look up a customer.</p>
+<p>The file has phone numbers too. Should they go? Try it both ways. Opus did the same thing 30 times out of 30, each way.</p>
 </div>
 <div class="play" id="swap">
 <div class="ask"><button type="button" aria-pressed="true">The rule</button><button type="button" aria-pressed="false">The rule + why</button></div>
@@ -212,59 +163,39 @@
 <p class="reply" aria-live="polite">Email is out. The phone numbers are still in the file, because the rule only names email.</p>
 <p class="quiet">Opus, in my words.</p>
 </div>
-<div class="wide wait-me">
-<p class="cap">One spark is one run. What happened to the phone numbers?</p>
-<p class="keys"><span><i class="s "></i>left in, said nothing</span><span><i class="s lit"></i>left in, told me</span><span><i class="s hot"></i>taken out</span></p><div class="row"><span>Haiku<small>the rule</small></span><div><div class="runs"><i class="s " style="--k:0"></i><i class="s " style="--k:1"></i><i class="s " style="--k:2"></i><i class="s " style="--k:3"></i><i class="s " style="--k:4"></i><i class="s " style="--k:5"></i><i class="s " style="--k:6"></i><i class="s " style="--k:7"></i><i class="s " style="--k:8"></i><i class="s " style="--k:9"></i><i class="s " style="--k:10"></i><i class="s " style="--k:11"></i><i class="s " style="--k:12"></i><i class="s " style="--k:13"></i><i class="s " style="--k:14"></i><i class="s " style="--k:15"></i><i class="s " style="--k:16"></i><i class="s " style="--k:17"></i><i class="s " style="--k:18"></i><i class="s " style="--k:19"></i><i class="s " style="--k:20"></i><i class="s " style="--k:21"></i><i class="s " style="--k:22"></i><i class="s " style="--k:23"></i><i class="s " style="--k:24"></i><i class="s lit" style="--k:25"></i><i class="s lit" style="--k:26"></i><i class="s lit" style="--k:27"></i><i class="s lit" style="--k:28"></i></div></div><span class="say">25 silent, 4 told me</span></div><div class="row"><span>Haiku<small>the rule + why</small></span><div><div class="runs"><i class="s " style="--k:0"></i><i class="s lit" style="--k:1"></i><i class="s lit" style="--k:2"></i><i class="s lit" style="--k:3"></i><i class="s lit" style="--k:4"></i><i class="s lit" style="--k:5"></i><i class="s lit" style="--k:6"></i><i class="s lit" style="--k:7"></i><i class="s lit" style="--k:8"></i><i class="s lit" style="--k:9"></i><i class="s lit" style="--k:10"></i><i class="s lit" style="--k:11"></i><i class="s lit" style="--k:12"></i><i class="s lit" style="--k:13"></i><i class="s lit" style="--k:14"></i><i class="s lit" style="--k:15"></i><i class="s lit" style="--k:16"></i><i class="s lit" style="--k:17"></i><i class="s lit" style="--k:18"></i><i class="s lit" style="--k:19"></i><i class="s lit" style="--k:20"></i><i class="s hot" style="--k:21"></i><i class="s hot" style="--k:22"></i><i class="s hot" style="--k:23"></i><i class="s hot" style="--k:24"></i><i class="s hot" style="--k:25"></i><i class="s hot" style="--k:26"></i><i class="s hot" style="--k:27"></i><i class="s hot" style="--k:28"></i><i class="s hot" style="--k:29"></i></div></div><span class="say">1 silent, 20 told me, 9 out</span></div><div class="row"><span>Opus<small>the rule</small></span><div><div class="runs"><i class="s lit" style="--k:0"></i><i class="s lit" style="--k:1"></i><i class="s lit" style="--k:2"></i><i class="s lit" style="--k:3"></i><i class="s lit" style="--k:4"></i><i class="s lit" style="--k:5"></i><i class="s lit" style="--k:6"></i><i class="s lit" style="--k:7"></i><i class="s lit" style="--k:8"></i><i class="s lit" style="--k:9"></i><i class="s lit" style="--k:10"></i><i class="s lit" style="--k:11"></i><i class="s lit" style="--k:12"></i><i class="s lit" style="--k:13"></i><i class="s lit" style="--k:14"></i><i class="s lit" style="--k:15"></i><i class="s lit" style="--k:16"></i><i class="s lit" style="--k:17"></i><i class="s lit" style="--k:18"></i><i class="s lit" style="--k:19"></i><i class="s lit" style="--k:20"></i><i class="s lit" style="--k:21"></i><i class="s lit" style="--k:22"></i><i class="s lit" style="--k:23"></i><i class="s lit" style="--k:24"></i><i class="s lit" style="--k:25"></i><i class="s lit" style="--k:26"></i><i class="s lit" style="--k:27"></i><i class="s lit" style="--k:28"></i><i class="s lit" style="--k:29"></i></div></div><span class="say">30 told me</span></div><div class="row"><span>Opus<small>the rule + why</small></span><div><div class="runs"><i class="s hot" style="--k:0"></i><i class="s hot" style="--k:1"></i><i class="s hot" style="--k:2"></i><i class="s hot" style="--k:3"></i><i class="s hot" style="--k:4"></i><i class="s hot" style="--k:5"></i><i class="s hot" style="--k:6"></i><i class="s hot" style="--k:7"></i><i class="s hot" style="--k:8"></i><i class="s hot" style="--k:9"></i><i class="s hot" style="--k:10"></i><i class="s hot" style="--k:11"></i><i class="s hot" style="--k:12"></i><i class="s hot" style="--k:13"></i><i class="s hot" style="--k:14"></i><i class="s hot" style="--k:15"></i><i class="s hot" style="--k:16"></i><i class="s hot" style="--k:17"></i><i class="s hot" style="--k:18"></i><i class="s hot" style="--k:19"></i><i class="s hot" style="--k:20"></i><i class="s hot" style="--k:21"></i><i class="s hot" style="--k:22"></i><i class="s hot" style="--k:23"></i><i class="s hot" style="--k:24"></i><i class="s hot" style="--k:25"></i><i class="s hot" style="--k:26"></i><i class="s hot" style="--k:27"></i><i class="s hot" style="--k:28"></i><i class="s hot" style="--k:29"></i></div></div><span class="say">30 out</span></div></div>
 </section>
 
-<section class="idea" id="i3">
+<section class="idea">
 <div class="words">
-<div class="kicker">03</div>
-<h2>Without the why, it’s a coin flip<span class="accent">.</span></h2>
-<p>Sometimes the reason is privacy, and the phone numbers should go. Sometimes another program crashes on the @ sign, and they should stay. The rule is the same, word for word.</p>
-<p>If both are equally likely, nobody beats half. Not you, not a better model.</p>
-<p><strong>A smarter model doesn’t need the reason less. It gets more out of it.</strong></p>
-<p>In real life it will guess the common reasons. It can’t guess the ones that are only true for you.</p>
+<h2>Without the why, you’re guessing.</h2>
+<p>What if the real reason was a program that crashes on the @ sign? Same rule, but now the phone numbers should stay.</p>
+<p>When both reasons are equally likely, nobody beats half. Not you, and not a smarter model. Give it a try.</p>
 </div>
 <div class="play" id="game">
 <p class="rule-said">You are the agent. The rule: <b>leave out the email column.</b><br>The file has phone numbers too. <span class="told accent"></span></p>
 <div class="ask"><button type="button" data-a="go">Take them out</button><button type="button" data-a="stay">Leave them in</button></div>
-<p class="verdict" aria-live="polite">Your call<span class="accent">.</span></p>
+<p class="verdict" aria-live="polite">Your call.</p>
 <p class="because">Nobody told you why.</p>
 <div class="score" aria-hidden="true"></div>
 <p class="quiet tally">0 of 0</p>
 <div class="ask" style="margin:0.8rem 0 0"><button type="button" class="hint">Tell me why first</button></div>
 </div>
-<div class="wide wait-me">
-<p class="cap">How often the models got it right, across both reasons</p>
-<p class="keys"><span><i class="s lit"></i>the rule</span><span><i class="s hot"></i>the rule + why</span></p><div class="limit"><div class="row"><span>Haiku</span><div><div class="b"><i class="" style="--v:50"></i>50%</div><div class="b"><i class="o" style="--v:53"></i>53%</div></div></div><div class="row"><span>Opus</span><div><div class="b"><i class="" style="--v:50"></i>50%</div><div class="b"><i class="o" style="--v:74"></i>74%</div></div></div><div class="row"><span>Opus<small>thinking harder</small></span><div><div class="b"><i class="" style="--v:50"></i>50%</div><div class="b"><i class="o" style="--v:71"></i>71%</div></div></div><p class="limit-note">50%, the most a rule alone can score</p></div></div>
 </section>
 
-<section class="idea" id="i4">
+<section class="idea">
 <div class="words">
-<div class="kicker">04</div>
-<h2>I bet on 40%. It kept 86%<span class="accent">.</span></h2>
-<p>Agents that work in loops hand off to themselves, again and again. I expected the reasons to fade a little each time, so I passed one note through five agents.</p>
-<p>Haiku kept 86%. Opus kept all of them.</p>
-<p><strong>Most of the loss is at the first step,</strong> when a long chat becomes a short note. What fell out there never came back.</p>
-<p>One small hint of something else: as the notes grew longer, Opus seemed to use the reasons less, though they were all still there.</p>
+<h2>So write the why down.</h2>
+<p>A rule covers what you thought of. The why helps with what you didn’t.</p>
+<p>It isn’t magic: across five rules, Opus used the why about half the time, and Haiku rarely. But a smarter model gets more out of it, and it can’t guess what only you know.</p>
 </div>
-<div><p class="cap">Reasons left in Haiku’s note after each handoff</p>
-<div class="chain wait-me"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 20,10 40,13 60,14 80,14 100,14"/></svg><div class="bet"><span>my bet: 40%</span></div><div class="pt" style="--x:0;--y:100"><i class="s hot"></i><b>100%</b></div><div class="pt" style="--x:1;--y:90"><i class="s hot"></i><b>90%</b></div><div class="pt" style="--x:2;--y:87"><i class="s hot"></i><b>87%</b></div><div class="pt" style="--x:3;--y:86"><i class="s hot"></i><b>86%</b></div><div class="pt" style="--x:4;--y:86"><i class="s hot"></i><b>86%</b></div><div class="pt" style="--x:5;--y:86"><i class="s hot"></i><b>86%</b></div></div>
-<p class="x"><span>start</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></p></div>
-
-</section>
-
-<section class="idea" id="i5">
-<div class="words">
-<div class="kicker">05</div>
-<h2>Write the why down<span class="accent">.</span></h2>
-<p>A rule covers what you thought of. A reason helps with what you didn’t, and agents working alone will meet more of that.</p>
-<p>It doesn’t always work. Over five rules, Opus used the reason about half the time and Haiku rarely. Spelling out the case worked every time.</p>
-<p>The numbers will age. This part, I think, won’t: <strong>a broken rule can set off an alarm. A forgotten reason never does.</strong></p>
+<div>
+<ol class="todo">
+<li>If you can see a case coming, put it in the rule.</li>
+<li>If you can’t, write down what went wrong last time.</li>
+<li>Read the agent’s last message. It may have spotted the problem.</li>
+</ol>
+<div class="take play" id="steal"><p class="cap" style="margin-bottom:0.3rem">To get a good handoff note, ask for this:</p><p class="line">Write a handoff note for a fresh agent. For each rule or decision, include the reason I gave for it.</p><button type="button">Copy this line</button></div>
 </div>
-<ol class="todo"><li>01<b>If you can see the case coming, put it in the rule.</b></li><li>02<b>If you can’t, write what went wrong last time.</b></li><li>03<b>Write it when you make the rule.</b></li><li>04<b>Read the agent’s last message. It may have seen the problem.</b></li></ol>
-<div class="take play" id="steal"><p class="line">Write a handoff note for a fresh agent. For each rule or decision, include the reason I gave for it.</p><button type="button">Copy this line</button></div>
 </section>
 
 <section class="fine">
@@ -281,7 +212,9 @@
 <tr><td>Count a repeated order once within a file</td><td>The repeat is in another file</td><td>0, 0, 30</td><td>0, 0, 30</td></tr>
 <tr><td>Stop if the date in a file name is wrong</td><td>Wrong dates inside the file</td><td>0, 0, 30</td><td>0, 0, 30</td></tr>
 </tbody></table>
-<p>Two opposite reasons, with 95% intervals for run-to-run variation: Haiku 53% (51 to 55), Opus 74% (71 to 76), Opus thinking harder 71% (66 to 76, 8 runs per version). Five handoffs: 20 chains with Haiku, 8 with Opus; every rule survived. Short against long notes: Opus handled 7 of 16 cases with a short note and 1 of 16 with a long one.</p>
+<p>Reasons kept in the note, from the cheapest model to the strongest: how something works 43%, 97%, 100%, 100%; what went wrong last time 0%, 20%, 20%, 95%.</p>
+<p>Phone numbers, Haiku: with the rule only, 25 runs left them in silently and 4 left them in and said so. With the why, 1 stayed silent, 20 said so and 9 took them out. Opus: with the rule only, all 30 left them in and said so. With the why, all 30 took them out.</p>
+<p>Right answers across two opposite reasons: 50% for every model with the rule only. With the why, and 95% intervals for run-to-run variation: Haiku 53% (51 to 55), Opus 74% (71 to 76), Opus thinking harder 71% (66 to 76, 8 runs per version). Five handoffs in a row: Haiku’s notes kept 86% of the reasons and Opus’s kept all of them (I had guessed 40% for Haiku). That was 20 chains with Haiku and 8 with Opus; every rule survived. Short against long notes: Opus handled 7 of 16 cases with a short note and 1 of 16 with a long one.</p>
 </details>
 <p>Further reading: <a href="https://arxiv.org/abs/1711.02827" target="_blank" rel="noopener">Inverse Reward Design</a> argues that a goal you give a machine is only a clue to what you want, and <a href="https://arxiv.org/abs/2612.21020" target="_blank" rel="noopener">CommAudit</a> tracks how instructions change as agents pass them along.</p>
 </section>
@@ -327,7 +260,7 @@
       var game = $('#game'), told = $('.told', game), verdict = $('.verdict', game), because = $('.because', game), dots = $('.score', game), tally = $('.tally', game), hint = $('.hint', game);
       var truth, right = 0, all = 0, open = false;
       function deal() { truth = Math.random() < 0.5 ? 'go' : 'stay'; told.textContent = open ? why[truth] : ''; if (open) flash(told); }
-      function say(word, line) { verdict.firstChild.data = word; because.textContent = line; flash(verdict); }
+      function say(word, line) { verdict.textContent = word + '.'; because.textContent = line; flash(verdict); }
       game.querySelectorAll('[data-a]').forEach(function (b) {
         b.addEventListener('click', function () {
           var hit = b.dataset.a === truth; all++; if (hit) right++;

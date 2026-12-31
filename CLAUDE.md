@@ -62,11 +62,12 @@ Static site served by GitHub Pages from `main`. Plain HTML, CSS and JS: no build
 
 - `blog.html` is a numbered list, like the cooking index. A post lives in `blog/` with its share image (1200 x 630)
   beside it, and its back link goes to the blog. Papers are not blog posts; they get a section of their own.
-- **One idea per screen, across the width** (up to 1440px): an orange number, one statement in Bodoni with the orange
-  full stop, a few short lines in JetBrains Mono with only the key words in full colour, and one picture. Under 900px
-  it is one column.
-- **No boxes, no mascots, no jokes in the margin.** Hairlines and open space do the separating. The sparks run through
-  a post as on every page, and its pictures are made of them: one spark per run, a spark per agent, a spark for a point.
+- **Calm and easy to read.** The post title tops out at 3rem and section titles at 2rem. Text is 1rem JetBrains Mono in
+  the full text colour. Each section makes one point in two or three short paragraphs, with one picture or one thing to
+  play with beside it (up to 1240px wide; one column under 900px). Extra charts and results go in the fine print.
+- **Nothing moves behind the words.** In a post the sparks keep to the outer margins, and are off under 1300px. An
+  opening animation plays twice, then rests.
+- **No boxes, no mascots, no jokes in the margin.** Hairlines and open space do the separating.
 - Say it short and plainly. Something to play with beats another paragraph.
 - Motion explains. Readers who ask for reduced motion get the finished picture, and without JavaScript every chart is
   simply there. Every number is readable as text. Words put in a model's mouth are labelled as mine.
