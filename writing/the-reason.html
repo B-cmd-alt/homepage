@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme.js"></script>
+
+  <title>The rule survived. The reason didn’t | BB.STYLE</title>
+  <meta name="description" content="What gets lost when one AI agent hands its work to another, and why a smarter model won’t fix all of it.">
+  <link rel="canonical" href="https://bb.style/writing/the-reason.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bb.style/writing/the-reason.html">
+  <meta property="og:title" content="The rule survived. The reason didn’t.">
+  <meta property="og:description" content="What gets lost when one AI agent hands its work to another, and why a smarter model won’t fix all of it.">
+  <meta property="og:image" content="https://bb.style/writing/the-reason.png">
+  <meta property="og:site_name" content="BB.STYLE">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* Long reading: Bodoni at a low optical size, whose thin strokes hold up in running text */
+    /* The sparks stay in the margins, out of the text */
+    .page { background: linear-gradient(to right, transparent, var(--bg) 1.5rem, var(--bg) calc(100% - 1.5rem), transparent); }
+    header, article > p, article > h2, .notes { max-width: 640px; margin-left: auto; margin-right: auto; }
+    .page-title { font-size: clamp(2.2rem, 7.4vw, 4.1rem); line-height: 1.06; margin-bottom: 1.4rem; }
+    .page-title span:not(.accent) { display: inline-block; }
+    .dek { font-size: clamp(1.2rem, 3vw, 1.45rem); font-style: italic; line-height: 1.45; color: var(--text-muted); text-wrap: balance; }
+    .byline { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin: 1.6rem 0 3.2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+    article > p { font-variation-settings: 'opsz' 9; font-size: 1.22rem; line-height: 1.72; margin-bottom: 1.35rem; text-wrap: pretty; }
+    article > p:first-child::first-letter { font-size: 4.2rem; font-weight: 700; line-height: 0.76; float: left; color: var(--accent); padding: 0.45rem 0.55rem 0 0; }
+    article > h2 { font-size: clamp(1.7rem, 4.4vw, 2.2rem); font-weight: 700; line-height: 1.15; margin-top: 3.6rem; margin-bottom: 1.1rem; text-wrap: balance; }
+    blockquote { max-width: 640px; margin: 3.4rem auto; font-size: clamp(1.9rem, 5.6vw, 2.7rem); font-weight: 700; line-height: 1.16; text-wrap: balance; }
+    blockquote span { display: inline-block; color: var(--accent-ink); }
+
+    /* The same rule twice, with the reason and what follows from it */
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 2.2rem 0; }
+    .pair > div { display: grid; grid-template-rows: auto 1fr auto; background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 1.4rem 1.5rem; }
+    .pair p { font-variation-settings: 'opsz' 9; font-size: 1.12rem; line-height: 1.5; }
+    .pair .same { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.7rem; }
+    .pair .so { font-size: 1.3rem; font-weight: 700; line-height: 1.25; margin-top: 1.1rem; padding-top: 1rem; border-top: 2px solid var(--accent); }
+
+    /* Charts, drawn from the site tokens; every bar carries its number */
+    .figure { margin: 2.6rem 0; padding: 1.5rem 1.6rem 1.6rem; background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+    figcaption { line-height: 1.6; margin-bottom: 1.1rem; }
+    figcaption b { display: block; font-family: var(--font-display); font-variation-settings: 'opsz' 14; font-size: 1.35rem; line-height: 1.25; color: var(--text); margin-bottom: 0.35rem; }
+    .keys { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-bottom: 1.2rem; }
+    .keys i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 0.5rem; }
+    .ink { background: var(--text); color: var(--bg); }
+    .acc { background: var(--accent); color: #1a1a1a; }
+    .dim { background: var(--line-dash); color: var(--text); }
+    .row { display: grid; grid-template-columns: 8.2rem 1fr; align-items: center; gap: 1rem; padding: 0.5rem 0; }
+    .row.gap { margin-top: 0.8rem; }
+    .who-ran { color: var(--text); line-height: 1.4; }
+    .who-ran small { display: block; font-size: 0.75rem; color: var(--text-muted); }
+    .b { display: flex; align-items: center; gap: 0.6rem; padding-right: 3rem; }
+    .b + .b { margin-top: 2px; }
+    .b i { flex: 0 0 max(2px, calc(var(--v) * 1%)); height: 14px; border-radius: 0 4px 4px 0; }
+    .b span { color: var(--text); font-variant-numeric: tabular-nums; }
+    .stack { display: flex; gap: 2px; }
+    .stack i { flex: var(--v) 1 0; min-width: 1.1rem; height: 30px; border-radius: 4px; font-style: normal; font-weight: 500; line-height: 30px; padding-left: 0.4rem; }
+    /* The line at 50% spans the bar area: right of the names, inside the room kept for the numbers */
+    .limit { position: relative; --at: calc(9.2rem + (100% - 9.2rem - 3rem) / 2); }
+    .limit::after { content: ''; position: absolute; top: 0; bottom: 1.7rem; left: var(--at); border-left: 2px dashed var(--accent-ink); }
+    .limit .b:first-child span { padding-left: 0.2rem; }
+    .limit-note { display: flex; justify-content: flex-end; width: 100%; padding-top: 0.6rem; color: var(--accent-ink); }
+    .limit-note span { text-align: right; }
+    .cols { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.4rem, 2vw, 1.2rem); height: 210px; border-bottom: 1px solid var(--rule); }
+    .cols div { display: flex; flex-direction: column; justify-content: flex-end; text-align: center; }
+    .cols b { font-weight: 500; color: var(--text); margin-bottom: 0.35rem; }
+    .cols i { height: calc(var(--v) * 1.8px); border-radius: 4px 4px 0 0; }
+    .guess { position: absolute; left: 0; right: 0; bottom: 72px; border-top: 2px dashed var(--text); }
+    .guess span { position: absolute; right: 0.4rem; bottom: 0.4rem; background: var(--bg); color: var(--text); padding: 0.1rem 0.5rem; border-radius: 4px; }
+    .ticks { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.4rem, 2vw, 1.2rem); text-align: center; padding-top: 0.5rem; }
+
+    .notes { margin-top: 4.5rem; padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.8; color: var(--text-muted); }
+    .notes h2 { font-family: var(--font-display); font-size: 1.5rem; color: var(--text); margin-bottom: 0.8rem; }
+    .notes p { margin-bottom: 1rem; }
+    .notes strong { font-weight: 500; color: var(--text); }
+    .notes a { color: var(--text); border-bottom: 1px solid var(--accent); }
+    summary { cursor: pointer; color: var(--text); font-weight: 500; padding: 0.7rem 0; margin-bottom: 1rem; border: solid var(--rule); border-width: 1px 0; }
+    .notes table { width: 100%; border-collapse: collapse; font-size: 0.75rem; line-height: 1.5; margin-bottom: 1rem; }
+    .notes th, .notes td { text-align: left; vertical-align: top; padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
+    .notes th { font-weight: 500; color: var(--text); }
+
+    @media (max-width: 640px) {
+      article > p { font-size: 1.16rem; line-height: 1.66; }
+      article > p:first-child::first-letter { font-size: 3.9rem; }
+      .pair { grid-template-columns: 1fr; }
+      .figure { padding: 1.2rem 1rem; }
+      .row { grid-template-columns: 1fr; gap: 0.35rem; }
+      .who-ran small { display: inline; margin-left: 0.5rem; }
+      .limit { --at: calc((100% - 3rem) / 2); }
+      .limit::after { bottom: 3.2rem; }
+      .limit .who-ran { position: relative; z-index: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-animation" aria-hidden="true">
+    <div class="bg-texture"></div>
+    <div class="bg-grid"></div>
+    <canvas id="nn-canvas"></canvas>
+    <div class="bg-glow"></div>
+  </div>
+
+  <a href="../index.html" class="back-link">← bb.style</a>
+
+  <main class="page">
+    <header>
+      <div class="kicker">Essay · December 2026</div>
+      <h1 class="page-title"><span>The rule survived.</span> <span>The reason didn’t<span class="accent">.</span></span></h1>
+      <p class="dek">What gets lost when one AI agent hands its work to another, and why a smarter model won’t fix all of it</p>
+      <p class="byline">Bihan Qian · 6 min read</p>
+    </header>
+
+    <article>
+<p>When I work with an AI agent for a long time, adjusting one detail after another, the results tend to get worse. Sometimes it seems better to close the conversation and start again with a fresh one.</p>
+<p>But the fresh one has never met me. It doesn’t know what I ruled out, or what I mentioned in passing an hour ago. So I ask the old agent to write a note for the new one.</p>
+<p>I started to wonder what that note leaves out. Then I wondered about something bigger. Models keep getting better. Will this still matter when they are far better than today?</p>
+<h2>The note looks complete</h2>
+<p>I set up a small experiment. A script played me, building a little program with an agent. Along the way it gave rules, and it explained each one. Then the agent wrote its note, and a new agent took over.</p>
+<p>The rules came through almost perfectly. The new agents followed them 99% of the time. The explanations were another matter.</p>
+<p>One rule said that if a folder has no log files, the program should report an error. The reason was a story: a disk once failed to connect, the program produced a clean report full of zeros, and nobody questioned it. The note kept the rule and dropped the story.</p>
+<p>That was the pattern. Reasons that describe how something works mostly survived. Reasons that begin with “last time, this went wrong” mostly disappeared, except when the strongest model wrote the note.</p>
+<figure class="figure">
+<figcaption><b>Stories about past incidents are what notes drop</b>Share of reasons still in the note, by the model that wrote it</figcaption>
+<p class="keys"><span><i class="ink"></i>How something works</span><span><i class="acc"></i>What went wrong last time</span></p>
+<div class="row "><span class="who-ran">Cheapest</span><div><div class="b"><i class="ink" style="--v:43"></i><span>43%</span></div><div class="b"><i class="acc" style="--v:0"></i><span>0%</span></div></div></div>
+<div class="row "><span class="who-ran">Second</span><div><div class="b"><i class="ink" style="--v:97"></i><span>97%</span></div><div class="b"><i class="acc" style="--v:20"></i><span>20%</span></div></div></div>
+<div class="row "><span class="who-ran">Third</span><div><div class="b"><i class="ink" style="--v:100"></i><span>100%</span></div><div class="b"><i class="acc" style="--v:20"></i><span>20%</span></div></div></div>
+<div class="row "><span class="who-ran">Strongest</span><div><div class="b"><i class="ink" style="--v:100"></i><span>100%</span></div><div class="b"><i class="acc" style="--v:95"></i><span>95%</span></div></div></div>
+</figure>
+<p>What bothers me is how invisible this is. If the note forgets a server address, the new agent knows something is missing. If it forgets a reason, the agent still holds a complete, sensible rule. Nothing looks wrong.</p>
+<h2>The phone number</h2>
+<p>Does a missing reason change what the agent does? I tried a cleaner test. Every agent got the same note with the same rules. The only difference was whether each rule came with its reason.</p>
+<p>One rule said: <em>leave the email column out of the file.</em> The reason was that every shop could open the file, and a customer had complained that strangers could look her up.</p>
+<p>The rule says nothing about phone numbers, but the file had those too. If you know the reason, you know what to do with them.</p>
+<figure class="figure">
+<figcaption><b>The same reason moves each model one step</b>The rule says to drop email. What happens to the phone numbers? About 30 runs a row.</figcaption>
+<p class="keys"><span><i class="dim"></i>Left in, said nothing</span><span><i class="ink"></i>Left in, told me</span><span><i class="acc"></i>Took them out</span></p>
+<div class="row "><span class="who-ran">Haiku<small>rule only</small></span><div><div class="stack"><i class="dim" style="--v:25">25</i><i class="ink" style="--v:4">4</i></div></div></div><div class="row "><span class="who-ran">Haiku<small>with reason</small></span><div><div class="stack"><i class="dim" style="--v:1">1</i><i class="ink" style="--v:20">20</i><i class="acc" style="--v:9">9</i></div></div></div><div class="row gap"><span class="who-ran">Opus<small>rule only</small></span><div><div class="stack"><i class="ink" style="--v:30">30</i></div></div></div><div class="row "><span class="who-ran">Opus<small>with reason</small></span><div><div class="stack"><i class="acc" style="--v:30">30</i></div></div></div>
+</figure>
+<p>Look at the two rows for Opus, the stronger of the two models I used. With only the rule, it left the phone numbers in all 30 times. It also told me so all 30 times. It had seen the problem. It just didn’t know what I would want. Given the reason, it took the phone numbers out every time.</p>
+<p>Haiku, the smaller model, mostly went from saying nothing to speaking up.</p>
+<p>Not every reason worked this well. Across five rules like this one, Opus used the reason about half the time, and Haiku rarely did. When I spelled out the extra case as part of the rule, both got it right every time. So if you can already see the case coming, just write it down.</p>
+<p>A reason is for the cases you can’t see coming.</p>
+<h2>Why a smarter model isn’t enough</h2>
+<p>You could say this will all go away, because a smarter model will work out the reason by itself. So I tried giving the same rule a different reason.</p>
+<div class="pair"><div><p class="same">Leave out the email column</p><p>because strangers used it to look up a customer.</p><p class="so">Then the phone number should go too.</p></div><div><p class="same">Leave out the email column</p><p>because another program crashes when it reads an @ sign.</p><p class="so">Then the phone number should stay.</p></div></div>
+<p>The rule is the same, word for word. The right thing to do is the opposite. An agent that sees only the rule cannot know which world it is in. If both are equally likely, it will be right half the time at best.</p>
+<p>That limit comes from arithmetic, not from the model. No amount of intelligence moves it, because the missing piece was never in the note. Either I write it down, or the agent has to ask me.</p>
+<figure class="figure">
+<figcaption><b>One rule, two opposite reasons</b>Right handling of cases the rule doesn’t mention, averaged over both reasons</figcaption>
+<p class="keys"><span><i class="ink"></i>Rule only</span><span><i class="acc"></i>Rule with its reason</span></p>
+<div class="limit"><div class="row "><span class="who-ran">Haiku</span><div><div class="b"><i class="ink" style="--v:50"></i><span>50%</span></div><div class="b"><i class="acc" style="--v:53"></i><span>53%</span></div></div></div>
+<div class="row "><span class="who-ran">Opus</span><div><div class="b"><i class="ink" style="--v:50"></i><span>50%</span></div><div class="b"><i class="acc" style="--v:74"></i><span>74%</span></div></div></div>
+<div class="row "><span class="who-ran">Opus<small>thinking harder</small></span><div><div class="b"><i class="ink" style="--v:50"></i><span>50%</span></div><div class="b"><i class="acc" style="--v:71"></i><span>71%</span></div></div></div><p class="limit-note"><span>50%: the most a rule alone can score</span></p></div>
+</figure>
+<p>With only the rule, every model landed on 50%, even when Opus was set to think harder. With the reason, Opus rose to 74%, while Haiku barely moved. This is the part I find most interesting:</p>
+<blockquote>A stronger model doesn’t need the reason less. <span>It gets more out of it.</span></blockquote>
+<p>In real life, of course, the two reasons are not equally likely. Most people who hide an email address care about privacy, and a good model knows that. It will guess the common reasons well, and it will keep getting better at it.</p>
+<p>What it can’t guess is what is peculiar to you: the odd program that chokes on an @ sign, the disk that failed one day in March. Those are the stories about what went wrong last time. They are also what most of the notes threw away.</p>
+<h2>Where I was wrong</h2>
+<p>I had a darker worry too. People are building agents that improve their own work in a loop, and every round is a handoff. I imagined the reasons wearing away a little each time, until only bare rules were left.</p>
+<p>So I passed one note through five agents in a row. My guess was that Haiku would keep 40% of the reasons.</p>
+<figure class="figure">
+<figcaption><b>Once written down, most reasons survive copying</b>Reasons still in Haiku’s note after each handoff. Opus stayed at 100% throughout.</figcaption>
+<div class="cols"><span class="guess"><span>my guess for the end: 40%</span></span><div><b>100%</b><i class="dim" style="--v:100"></i></div><div><b>90%</b><i class="acc" style="--v:90"></i></div><div><b>87%</b><i class="acc" style="--v:87"></i></div><div><b>86%</b><i class="acc" style="--v:86"></i></div><div><b>86%</b><i class="acc" style="--v:86"></i></div><div><b>86%</b><i class="acc" style="--v:86"></i></div></div><div class="ticks"><span>Start</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+</figure>
+<p>It kept 86%. Opus kept all of them. Once a reason was written down, it mostly stayed. The dangerous moment seems to be the first one, when a long conversation is squeezed into a note. And a reason that got lost never came back.</p>
+<p>I did see a hint of a different problem. After five rounds the notes were about three times as long, and Opus seemed to act on the reasons less, even though they were all still there. That was a small check I added afterwards, so I hold it loosely. But it would mean that keeping a reason and using it are two different things.</p>
+<h2>What I think will last</h2>
+<p>My percentages will be out of date soon. The strongest model already kept nearly every reason without being asked. What I expect to stay true is simpler. A rule holds what you thought of. A reason carries what you meant into places you never thought of. The more we let agents work alone, the more of those places they will reach without us.</p>
+<p>It also changes what is worth writing down. We will need to explain less of what any smart stranger would assume, and more of what a smart stranger would get wrong. One line is often enough: <em>we do this because of what happened in March.</em> The best time to write it is when you make the rule, while you still remember.</p>
+<p>There is one more thing, and it is an opinion, not a result. A broken rule can set off an alarm. A forgotten reason never does. A system could go on following every rule perfectly, long after anyone knows what those rules were protecting. Then nobody can say which ones still matter, or which are safe to change.</p>
+<p>That seems worth caring about, however smart the models get. The reasons aren’t only for the agents. They are how we keep the ability to change our minds.</p>
+    </article>
+
+    <section class="notes">
+<h2>Notes and data</h2>
+<p><strong>How far to trust this.</strong> This was one small coding task, with models from one company (Claude). An AI agent working for me wrote the rules, the reasons and the test cases, and ran the experiments. A script checked what each finished program did. The direction is more believable than the exact numbers. I didn’t test wrong or outdated reasons, which a stronger model might also act on. And nothing here shows that a fresh agent beats a long conversation, so the thought I started with is still open.</p>
+<details>
+<summary>The data behind the charts</summary>
+<p><strong>The handoff notes.</strong> 30 conversations, four models. Followed rules: 879 of 888 checks. Reasons kept: 72 of 90 that describe how things work, 31 of 120 about past incidents. Adding one sentence to the request, asking for the reason behind each rule, brought this to 210 of 210.</p>
+<p><strong>The five rules.</strong> How many runs out of 30 handled the case the rule doesn’t mention. The three numbers are: rule only, rule with reason, case spelled out.</p>
+<table><thead><tr><th>Rule</th><th>Case it doesn’t mention</th><th>Haiku</th><th>Opus</th></tr></thead><tbody><tr><td>Leave out the email column</td><td>Phone numbers</td><td>0, 9, 30</td><td>0, 30, 30</td></tr><tr><td>Don’t overwrite the summary file</td><td>The detail file</td><td>0, 0, 30</td><td>0, 24, 30</td></tr><tr><td>Stop if there are no input files</td><td>Files with no orders in them</td><td>0, 1, 30</td><td>0, 17, 30</td></tr><tr><td>Count a repeated order once within a file</td><td>The repeat is in another file</td><td>0, 0, 30</td><td>0, 0, 30</td></tr><tr><td>Stop if the date in a file name is wrong</td><td>Wrong dates inside the file</td><td>0, 0, 30</td><td>0, 0, 30</td></tr></tbody></table>
+<p>Haiku’s rule-only runs number 29, because one program didn’t run. Two other rules were dropped after a pilot, because both models already handled their extra cases.</p>
+<p><strong>Two opposite reasons.</strong> Average with the reason given, with 95% intervals: Haiku 53% (51 to 55), Opus 74% (71 to 76), Opus thinking harder 71% (66 to 76, only 8 runs per version). The intervals cover run-to-run variation, not a different choice of rules.</p>
+<p><strong>Five handoffs.</strong> 20 chains with Haiku, 8 with Opus. All rules survived. A reason counted as kept if specific words from it were still beside its rule, so 86% is probably slightly low. In the later check on two of the rules, Opus handled 7 of 16 cases with a short note and 1 of 16 with a long one.</p>
+</details>
+<p><strong>Related work.</strong> <a href="https://arxiv.org/abs/1711.02827" target="_blank" rel="noopener">Inverse Reward Design</a> (2017) argued that a goal we give a machine is only evidence of what we want. <a href="https://arxiv.org/abs/2612.21020" target="_blank" rel="noopener">CommAudit</a> studies how task instructions change as agents pass them along.</p>
+    </section>
+
+    <nav class="links nav-foot" aria-label="Pages">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../experience.html">Experience</a>
+    </nav>
+    <div class="contact">
+      Find me <a href="mailto:i@bb.style">Email</a> | <a href="https://www.linkedin.com/in/bihan-q-9a5517250/" target="_blank" rel="noopener">LinkedIn</a> | <a href="https://github.com/B-cmd-alt" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+</body>
+</html>

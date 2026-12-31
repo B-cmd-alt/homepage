@@ -58,6 +58,17 @@ Static site served by GitHub Pages from `main`. Plain HTML, CSS and JS: no build
   words; change the two together. On a phone its layers stack in reading order and the database comes last.
 - No em dashes, as on the rest of the site.
 
+## Writing (`writing/`)
+
+- One page per essay, made for reading: Bodoni for the running text at a low optical size, JetBrains Mono for
+  charts, notes and the byline. The sparks stay in the margins.
+- The text comes first and its charts sit between the paragraphs that discuss them, drawn in HTML and CSS from the
+  site tokens, with every number readable beside its bar. How far to trust the result is always visible in the
+  notes; only the data tables fold away.
+- The homepage's "Writing" link opens the one essay there is. With a second essay, add `writing.html` as a plain
+  list, point the homepage link at it, and give each essay a back link and a foot link to it.
+- `writing/the-reason.png` is the essay's share image (1200 x 630).
+
 ## Video & Photography (`photography.html`, `photography/`)
 
 - **Only web-size, watermarked copies are ever committed.** This repository is public: never add an original
