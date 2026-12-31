@@ -111,6 +111,87 @@
       .limit .who-ran { position: relative; z-index: 1; justify-self: start; background: var(--bg); }
       .fine table { font-size: 0.75rem; }
     }
+
+    /* ───────── Things that move or can be played with ───────── */
+    .hero { padding-bottom: 2.2rem; align-items: center; }
+    .short { margin-bottom: clamp(2.6rem, 5vw, 4.2rem); }
+    .short li { font-family: system-ui, -apple-system, sans-serif; }
+    .short ol { grid-template-columns: repeat(3, 1fr); gap: 1.2rem 2.4rem; }
+    .handoff { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-mono); }
+    .handoff .l { fill: var(--bg); stroke: var(--text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .handoff .f { fill: var(--text); }
+    .handoff .o { fill: var(--accent); }
+    .handoff text { font-size: 15px; font-weight: 500; fill: var(--text); }
+    .handoff .why text { fill: #1a1a1a; }
+    .handoff g, .handoff .eyes { transform-box: fill-box; transform-origin: center; }
+    .handoff .late { opacity: 0; }
+    .switcher { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-bottom: 1.2rem; }
+    .play button { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 500; color: var(--text); background: none; border: 0; border-bottom: 2px solid var(--accent); padding: 0.5rem 0; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+    .play button:hover { color: var(--accent-ink); transform: translateY(-2px); }
+    .play button[aria-pressed="false"] { color: var(--text-muted); border-bottom-color: transparent; }
+    .sheet { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.85rem; }
+    .sheet th, .sheet td { text-align: left; padding: 0.5rem 0.8rem 0.5rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
+    .sheet th { color: var(--text-muted); }
+    .sheet span { display: inline-block; transition: opacity 0.5s ease, transform 0.5s ease, filter 0.5s ease; }
+    .sheet .gone span { opacity: 0.12; filter: blur(3px); text-decoration: line-through; transform: translateY(6px) rotate(-2deg); }
+    .play .bubble { position: relative; margin-top: 1.3rem; padding: 0.9rem 1.1rem; border: 2px solid var(--text); border-radius: 14px; font-size: 1rem; line-height: 1.5; min-height: 5.2rem; }
+    .bubble::before { content: ''; position: absolute; left: 1.6rem; top: -9px; width: 14px; height: 14px; background: var(--bg); border: solid var(--text); border-width: 2px 0 0 2px; transform: rotate(45deg); }
+    .play .tiny { font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.6; color: var(--text-muted); margin-top: 0.8rem; }
+    .ask { display: flex; flex-wrap: wrap; gap: 0.4rem 1.8rem; margin: 0.9rem 0; }
+    .play .rule { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1.25; margin-bottom: 0.5rem; }
+    .play .told { color: var(--accent-ink); }
+    .play .verdict { min-height: 6.6rem; }
+    .verdict b { display: block; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.3; }
+    .score { display: flex; flex-wrap: wrap; gap: 4px; min-height: 14px; }
+    .score i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line-dash); }
+    .score .hit { background: var(--accent); border-color: var(--accent); }
+    .tail { font-size: 1.1rem; }
+
+    /* Charts wait at zero until they are on screen (the class is set by the script, so without it they are simply there) */
+    .b i { transition: flex-basis 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .stack { transition: clip-path 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); clip-path: inset(0); }
+    .row:nth-of-type(2) .stack { transition-delay: 0.15s; }
+    .row:nth-of-type(3) .stack { transition-delay: 0.3s; }
+    .row:nth-of-type(4) .stack { transition-delay: 0.45s; }
+    .cols i { transition: height 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--n) * 0.22s); }
+    .wait .b i { flex-basis: 0; }
+    .wait .stack { clip-path: inset(0 100% 0 0); }
+    .wait .cols i { height: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .handoff .late { opacity: 1; }
+      .handoff .note { transform: translateX(262px); }
+      .handoff .why { transform: translate(-125px, 47px) rotate(-12deg); }
+      .b i, .stack, .cols i, .sheet span, .play button { transition: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .handoff .note { animation: carry 8s ease-in-out infinite; }
+      .handoff .why { animation: drop 8s ease-in infinite; }
+      .handoff .late { animation: happy 8s ease infinite; }
+      .handoff .eyes { animation: blink 4s infinite; }
+      .handoff .b2 .eyes { animation-delay: -1.7s; }
+      .handoff .bob { animation: bob 2s ease-in-out infinite alternate; }
+      .handoff .b2 .bob { animation-delay: -1s; }
+      .pop { animation: pop 0.35s cubic-bezier(0.3, 1.6, 0.6, 1); }
+    }
+    @keyframes carry { 0%, 14% { transform: none; opacity: 1; } 50%, 92% { transform: translateX(262px); opacity: 1; } 97% { transform: translateX(262px); opacity: 0; } 98% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
+    /* The reason rides on the note, slips off half way and stays on the floor */
+    @keyframes drop { 0%, 27% { transform: none; opacity: 1; } 33% { transform: translate(-40px, 14px) rotate(-14deg); } 50% { transform: translate(-125px, 47px) rotate(-10deg); opacity: 1; } 92% { transform: translate(-125px, 47px) rotate(-10deg); opacity: 1; } 97%, 98% { transform: translate(-125px, 47px) rotate(-10deg); opacity: 0; } 98.1% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
+    @keyframes happy { 0%, 54% { opacity: 0; transform: scale(0.6); } 59%, 92% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+    @keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }
+    @keyframes bob { to { transform: translateY(-5px); } }
+    @keyframes pop { from { transform: scale(0.9); opacity: 0; } }
+
+    @media (max-width: 900px) {
+      .short ol { grid-template-columns: 1fr; }
+      /* In one column a toy comes right after the words that introduce it, and its chart after the rest */
+      .split:has(.sheet), .split:has(.verdict) { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
+      .split:has(.sheet) > div, .split:has(.verdict) > div { display: contents; }
+      .split .play:has(.sheet), .split .play:has(.verdict) { order: 1; margin: 0.8rem 0 1.8rem; }
+      .split:has(.sheet) .words > :nth-child(n+5), .split:has(.verdict) .words > :nth-child(n+3) { order: 2; }
+      .split:has(.sheet) .figure, .split:has(.verdict) .figure { order: 3; margin-top: 1.4rem; }
+    }
+    @media (max-width: 560px) { .sheet { font-size: 0.75rem; } }
   </style>
 </head>
 <body>
@@ -133,18 +214,24 @@
 <p class="dek">Agents pass your rules along just fine. The reasons get lost, and a smarter model can’t guess them all back.</p>
 <p class="byline">BB · December 31, 2026 · 5 min read</p>
 </div>
-<div class="side"><div class="card"><h3>The short version</h3><ol><li>Agents hand over your rules almost perfectly. They drop the reasons, mostly the “last time this broke” kind.</li><li>A stronger model makes better use of a reason, but it can’t guess the ones only you know.</li><li>So put one line of why next to each rule. It’s cheap, and it lasts.</li></ol></div></div>
+<div class="side"><svg class="handoff" viewBox="0 0 640 250" role="img" aria-label="One robot passes a note to another. The strip that says why falls off on the way, and the second robot says: got it, all clear.">
+<path class="l" d="M10 206H630" opacity=".25"/>
+<g transform="translate(30 62)"><g class="b1"><g class="bob"><path class="l" d="M50 0V-20"/><circle class="o" cx="50" cy="-25" r="7"/><rect class="l" width="100" height="74" rx="20"/><g class="eyes"><circle class="f" cx="33" cy="33" r="6"/><circle class="f" cx="67" cy="33" r="6"/></g><path class="l" d="M36 51q14 10 28 0"/><rect class="l" x="18" y="82" width="64" height="50" rx="14"/></g></g></g><g transform="translate(510 62)"><g class="b2"><g class="bob"><path class="l" d="M50 0V-20"/><circle class="o" cx="50" cy="-25" r="7"/><rect class="l" width="100" height="74" rx="20"/><g class="eyes"><circle class="f" cx="33" cy="33" r="6"/><circle class="f" cx="67" cy="33" r="6"/></g><path class="l" d="M36 51q14 10 28 0"/><rect class="l" x="18" y="82" width="64" height="50" rx="14"/></g></g></g>
+<g class="late"><rect class="l" x="440" y="-24" width="190" height="34" rx="12"/><text x="535" y="-2" text-anchor="middle">Got it, all clear!</text></g>
+<g class="note"><rect class="l" x="146" y="84" width="96" height="84" rx="6"/><text x="194" y="112" text-anchor="middle">the rule</text><g class="why"><rect class="o" x="154" y="126" width="80" height="28" rx="4"/><text x="194" y="145" text-anchor="middle">the why</text></g></g>
+</svg></div>
 </header>
+<div class="card short"><h3>The short version</h3><ol><li>Agents pass your rules along almost perfectly. The reasons fall off on the way.</li><li>A smarter model does more with a reason, but it can’t guess the ones only you know.</li><li>So write one line of why next to each rule. It’s cheap, and it lasts.</li></ol></div>
 
 <section class="split">
 <div class="words">
 <h2>The handoff note</h2>
 <p>You know the moment. You’ve been going back and forth with an agent for an hour, and every fix makes things a little worse. So you give up and open a fresh chat.</p>
 <p>Except the fresh one knows nothing. So you ask the old one: “write a note for whoever takes over.” Then you paste it in and hope.</p>
-<p>I got curious about what goes missing in that note. So I ran the handoff 30 times, with a script playing me, and compared what I’d said with what got passed on.</p>
+<p>I got curious: what falls out of that note? So I ran the handoff 30 times, with a script playing me, and checked what made it to the other side.</p>
 <p>The rules? Basically perfect. The new agents followed them 99% of the time.</p>
-<p>The reasons were a different story. “Our tool only reads this format” usually made it. “Last time this broke, nobody noticed” usually didn’t, unless the strongest model was writing.</p>
-<p>And you’d never spot it. When a server address is missing, the new agent knows something’s missing. When a reason is missing, it still has a perfectly good-looking rule.</p>
+<p>The reasons? Oof. “Our tool only reads this format” usually made it. “Last time this broke, nobody noticed for days” usually ended up on the floor, unless the strongest model was writing.</p>
+<p>And here’s the sneaky part: nobody notices. Lose a server address and the new agent knows it’s missing something. Lose a reason and it still has a perfectly good-looking rule. Got it, all clear!</p>
 </div>
 <div class="side">
 <figure class="figure card">
@@ -161,13 +248,19 @@
 <section class="split">
 <div class="words">
 <h2>OK, but does it matter?</h2>
-<p>Fair question. Say you have a customer file, and your rule is: <em>leave out the email column.</em> The reason: every shop can open that file, and a customer complained that strangers could look her up.</p>
-<p>Now, the file also has phone numbers. The rule doesn’t mention them. What should the agent do?</p>
-<p>I gave agents the same note with and without the reason. Look at Opus, the stronger of the two models I tried. With just the rule, it left the phone numbers in, and told me so, every single time. It <em>saw</em> the problem. It just didn’t know what I’d want.</p>
-<p>Add one sentence of why, and it took them out every single time.</p>
-<p>Don’t expect magic, though. Over five rules like this, Opus put the reason to use about half the time, and little Haiku rarely did. When I spelled out the extra case, both nailed it every time. So if you can already see the edge case coming, just say it. The reason is for the ones you can’t see.</p>
+<p>Let’s find out. You have a customer file, and you tell your agent: <em>leave out the email column.</em></p>
+<p>Why? Every shop can open that file, and a customer complained that strangers could look her up.</p>
+<p>But the file has phone numbers too, and you forgot to mention them. Flip the switch and see what happens.</p>
+<p>With just the rule, Opus (the stronger of the two models I tried) left the phone numbers in and told me about it. Every single time. It <em>saw</em> the problem. It just couldn’t tell what I’d want.</p>
+<p>One sentence of why, and they were gone. Every single time.</p>
+<p>It isn’t magic, though. Over five rules like this one, Opus put the reason to good use about half the time, and Haiku, the small one, hardly ever. Spelling out the extra case worked every time, for both. So if you can see the edge case coming, just say it. The why is for the ones you can’t see.</p>
 </div>
 <div class="side">
+<div class="card play" id="swap"><h3>Try it: you’re the boss</h3>
+<div class="switcher"><button type="button" aria-pressed="true">Just the rule</button><button type="button" aria-pressed="false">Rule + why</button></div>
+<table class="sheet"><thead><tr><th>name</th><th>email</th><th>phone</th></tr></thead><tbody><tr><td>Ana</td><td class="gone"><span>ana@example.com</span></td><td class="ph"><span>555-0101</span></td></tr><tr><td>Leo</td><td class="gone"><span>leo@example.com</span></td><td class="ph"><span>555-0102</span></td></tr></tbody></table>
+<p class="bubble" aria-live="polite">Done! Emails are gone. Heads up: the phone numbers are still in there, because you only said email.</p>
+<p class="tiny">That’s Opus in my words, not a direct quote. It went this way 30 out of 30 times, both ways.</p></div>
 <figure class="figure card">
 <figcaption><b>One sentence of why, and look what happens</b>What the agent did with the phone numbers, about 30 tries a row</figcaption>
 <p class="keys"><span><i class="dim"></i>Left in, said nothing</span><span><i class="ink"></i>Left in, told me</span><span><i class="acc"></i>Took them out</span></p>
@@ -179,14 +272,23 @@
 <section class="split">
 <div class="words">
 <h2>Won’t smarter models just figure it out?</h2>
-<p>Partly! But there’s a hard limit, and it’s kind of fun. Take one rule and give it two different reasons. Same words, opposite right answer.</p>
-<p>If all you hand over is the rule, nobody can tell which situation they’re in. Not a genius model, not a person. When both are equally likely, the best anyone can do is a coin flip.</p>
-<p>That’s what happened. Without the reason, every model sat at 50%, even Opus with extra thinking time. With the reason, Opus jumped to 74%.</p>
+<p>Let’s play a game. You’re the agent now, and you’re very smart. Take a few guesses.</p>
+<p>Annoying, right? Sometimes the reason is privacy, so the phone numbers should go. Sometimes another program just chokes on the @ sign, so they should stay. The rule is the same, word for word.</p>
+<p>It doesn’t matter how clever you are. If both reasons are equally likely, you’re flipping a coin. Now press “Tell me why first” and play again. Suddenly it’s easy.</p>
+<p>The models hit the same wall. With no reason, every one of them got 50%, even Opus with extra thinking time. With the reason, Opus jumped to 74%.</p>
 <p class="big">A smarter model doesn’t need your reason less. <span>It gets more out of it.</span></p>
-<p>In real life it’s rarely 50/50. Most people who hide emails care about privacy, and a good model will guess that. What it can’t guess is the weird stuff that’s only true for you, like the one program that chokes on an @ sign. And weird stuff that went wrong once is just what the notes kept dropping.</p>
+<p>Real life is kinder than my game. Most people who hide emails care about privacy, and a good model will guess that. What it can’t guess is the weird stuff that’s only true for you. And “weird stuff that went wrong once” is exactly the kind of thing that fell off the note.</p>
 </div>
 <div class="side">
-<div class="pair"><div class="card"><p class="same">Leave out the email column</p><p>because strangers used it to look up a customer.</p><p class="so">So the phone number goes too.</p></div><div class="card"><p class="same">Leave out the email column</p><p>because another program crashes when it reads an @ sign.</p><p class="so">So the phone number stays.</p></div></div>
+<div class="card play" id="game"><h3>Your turn: you’re the agent</h3>
+<p class="rule">“Leave out the email column.”</p>
+<p class="told" hidden></p>
+<p>The file has phone numbers too. What do you do with them?</p>
+<div class="ask"><button type="button" data-a="go">Take them out</button><button type="button" data-a="stay">Leave them in</button></div>
+<p class="verdict" aria-live="polite">Go on, guess. Nobody told you why.</p>
+<div class="score" aria-hidden="true"></div>
+<p class="tiny"><span class="tally">No guesses yet.</span></p>
+<div class="ask"><button type="button" class="hint">Tell me why first</button></div></div>
 <figure class="figure card">
 <figcaption><b>A rule alone gets you a coin flip</b>How often it got the unmentioned case right, across both reasons</figcaption>
 <p class="keys"><span><i class="ink"></i>Rule only</span><span><i class="acc"></i>Rule with its reason</span></p>
@@ -200,16 +302,16 @@
 <section class="split">
 <div class="words">
 <h2>The part I got wrong</h2>
-<p>I expected it to get worse with every handoff. Lots of people are building agents that work in loops, passing notes to themselves over and over. I pictured the reasons fading like a photocopy of a photocopy.</p>
-<p>So I passed one note through five agents in a row, and guessed that Haiku would keep 40% of the reasons.</p>
-<p>It kept 86%. Opus kept all of them.</p>
-<p>So once the why is written down, it mostly sticks. The leaky step is the first one, when a long messy chat gets squeezed into a note. And if a reason fell out, it never came back.</p>
-<p>One thing to watch: the notes got about three times longer along the way, and Opus seemed to use the reasons less, even though they were all still in there. That was a tiny check, so don’t quote me on it. But shorter notes are probably a good idea.</p>
+<p>Remember the game where you whisper a sentence around a circle, and it comes out as nonsense? I figured agents would do that to my reasons.</p>
+<p>So I passed one note through five agents in a row. My bet: Haiku would keep 40% of them.</p>
+<p>It kept 86%. Opus kept every single one. So much for my bet.</p>
+<p>Once the why is on paper, it mostly stays there. The leaky moment is the first one, when a long messy chat gets squeezed into a note. And once a reason fell out, it never came back.</p>
+<p>One odd thing: the notes got about three times longer along the way, and Opus seemed to use the reasons less, even though they were all still there. Too much paper, maybe? That was a tiny check, so don’t quote me on it.</p>
 </div>
 <div class="side">
 <figure class="figure card">
 <figcaption><b>Written down once, it mostly stays</b>Reasons left in Haiku’s note after each handoff. Opus stayed at 100%.</figcaption>
-<div class="cols"><span class="guess"><span>my guess for the end: 40%</span></span><div><b>100%</b><i class="dim" style="--v:100"></i></div><div><b>90%</b><i class="acc" style="--v:90"></i></div><div><b>87%</b><i class="acc" style="--v:87"></i></div><div><b>86%</b><i class="acc" style="--v:86"></i></div><div><b>86%</b><i class="acc" style="--v:86"></i></div><div><b>86%</b><i class="acc" style="--v:86"></i></div></div><div class="ticks"><span>Start</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+<div class="cols"><span class="guess"><span>my guess for the end: 40%</span></span><div><b>100%</b><i class="dim" style="--n:0;--v:100"></i></div><div><b>90%</b><i class="acc" style="--n:1;--v:90"></i></div><div><b>87%</b><i class="acc" style="--n:2;--v:87"></i></div><div><b>86%</b><i class="acc" style="--n:3;--v:86"></i></div><div><b>86%</b><i class="acc" style="--n:4;--v:86"></i></div><div><b>86%</b><i class="acc" style="--n:5;--v:86"></i></div></div><div class="ticks"><span>Start</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
 </figure>
 </div>
 </section>
@@ -217,20 +319,20 @@
 <section class="split">
 <div class="words">
 <h2>Why I think this sticks around</h2>
-<p>The exact numbers here will be stale soon. The strongest model already keeps nearly every reason without being asked.</p>
-<p>The idea underneath should last longer. A rule covers what you thought of. A reason covers what you didn’t. The more we let agents run on their own, the more they’ll bump into things we never thought of.</p>
-<p>And here’s the bit that nags at me (opinion, not data). Break a rule and something can alert you. Forget a reason and nothing ever does. You can end up with a system that follows every rule perfectly, while nobody remembers what the rules were for. Then no one dares to change them.</p>
-<p>So write the why down. It helps the agent today, and it’s how you get to change your mind later.</p>
+<p>My numbers will be stale soon. The strongest model already keeps nearly every reason without being asked.</p>
+<p>The idea should age better. A rule covers what you thought of. A why covers what you didn’t. And the more we let agents run on their own, the more they’ll bump into things we never thought of.</p>
+<p>One last thing that nags at me (opinion, not data). Break a rule and an alarm can go off. Forget a reason and it’s just… quiet. You can end up with a system that follows every rule perfectly, while nobody remembers what the rules were for. And then nobody dares to touch them.</p>
+<p>So write the why down. Your agent will use it today. You’ll want it the day you change your mind.</p>
 </div>
 <div class="side">
-<div class="card"><h3>Steal this line</h3><p class="say">“Write a handoff note for a fresh agent. For each rule or decision, include the reason I gave for it.”</p></div>
-<div class="card"><h3>What I’d do</h3><ol><li>Know the edge case? Put it in the rule.</li><li>Don’t know it? Add one line about what happened last time.</li><li>Write it when you make the rule, while you still remember.</li><li>Read the agent’s last message. It may have spotted the problem and left the call to you.</li></ol></div>
+<div class="card play" id="steal"><h3>Steal this line</h3><p class="say">“Write a handoff note for a fresh agent. For each rule or decision, include the reason I gave for it.”</p><div class="ask" style="margin-bottom:0"><button type="button">Copy it</button></div></div>
+<div class="card"><h3>What I’d do</h3><ol><li>See the edge case coming? Put it in the rule.</li><li>Can’t see it? Add one line about what went wrong last time.</li><li>Do it when you make the rule, while you still remember.</li><li>Read the agent’s last message. It may have spotted the problem and left the call to you.</li></ol></div>
 </div>
 </section>
 
 <section class="fine">
 <h2>The fine print</h2>
-<p>This is a small home experiment, not a paper: one little coding task, two models for most of it (Claude Haiku and Claude Opus; the first chart uses four Claude models), and an AI agent that wrote the rules, reasons and test cases and ran it all for me. A script checked what each program really did. Trust the direction more than the exact numbers. I didn’t test wrong or outdated reasons, and I didn’t test whether a fresh chat beats a long one.</p>
+<p>I had an idea, thought it was interesting, and went digging. So this is a small home experiment, not a paper: one little coding task with made-up rules and reasons, and two models for most of it (Claude Haiku and Claude Opus; the first chart uses four Claude models). A script checked what each program really did. Trust the direction more than the exact numbers. I didn’t test wrong or outdated reasons, and I didn’t test whether a fresh chat beats a long one.</p>
 <details>
 <summary>Show me the numbers</summary>
 <p>Handoff notes: 30 conversations, 879 of 888 rule checks passed. Notes kept 72 of 90 reasons about how things work and 31 of 120 about past incidents. With one extra sentence asking for the reasons, 210 of 210.</p>
@@ -260,5 +362,62 @@
   </main>
 
   <script src="../script.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var $ = function (s, r) { return (r || document).querySelector(s); };
+      function pop(el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+
+      // Charts grow the first time they are on screen
+      var seen = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('wait'); seen.unobserve(e.target); } });
+      }, { threshold: 0.35 });
+      document.querySelectorAll('.figure').forEach(function (f) { f.classList.add('wait'); seen.observe(f); });
+
+      // The rule with and without its reason
+      var swap = $('#swap'), tabs = swap.querySelectorAll('button'), says = $('.bubble', swap);
+      var lines = [says.textContent, 'Done! Emails are gone, and I took the phone numbers out too. Strangers could look people up with those just as well.'];
+      tabs.forEach(function (b, i) {
+        b.addEventListener('click', function () {
+          tabs.forEach(function (o, k) { o.setAttribute('aria-pressed', String(k === i)); });
+          swap.querySelectorAll('.ph').forEach(function (c) { c.classList.toggle('gone', i === 1); });
+          says.textContent = lines[i]; pop(says);
+        });
+      });
+
+      // The guessing game: a fair coin picks the reason, so a rule alone is worth 50% in the long run
+      var why = { go: 'Strangers used the file to look up a customer.', stay: 'Another program crashes when it reads an @ sign.' };
+      var game = $('#game'), told = $('.told', game), verdict = $('.verdict', game), dots = $('.score', game), tally = $('.tally', game), hint = $('.hint', game);
+      var truth, right = 0, all = 0, open = false;
+      function deal() { truth = Math.random() < 0.5 ? 'go' : 'stay'; told.hidden = !open; told.textContent = open ? 'Why: ' + why[truth] : ''; if (open) pop(told); }
+      game.querySelectorAll('[data-a]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var hit = b.dataset.a === truth; all++; if (hit) right++;
+          verdict.innerHTML = '<b></b><span></span>';
+          verdict.firstChild.textContent = hit ? 'Yes!' : 'Nope.';
+          verdict.lastChild.textContent = open ? 'New file, new reason up there. Go again.' : 'The reason was: ' + why[truth] + ' So the phone numbers ' + (truth === 'go' ? 'had to go.' : 'should stay.');
+          pop(verdict);
+          var d = document.createElement('i'); if (hit) d.className = 'hit'; dots.appendChild(d);
+          if (dots.children.length > 20) dots.removeChild(dots.firstChild);
+          tally.textContent = right + ' of ' + all + ' right.' + (open ? ' Much easier when you know why.' : all >= 5 ? ' Keep going as long as you like: it drifts to half.' : '');
+          deal();
+        });
+      });
+      hint.addEventListener('click', function () {
+        open = !open; hint.textContent = open ? 'Stop telling me why' : 'Tell me why first';
+        right = all = 0; dots.textContent = ''; tally.textContent = 'Fresh start.';
+        verdict.textContent = open ? 'Now you know why. Go.' : 'Go on, guess. Nobody told you why.';
+        deal();
+      });
+      deal();
+
+      var copy = $('#steal button');
+      copy.addEventListener('click', function () {
+        navigator.clipboard.writeText($('#steal .say').textContent.replace(/[“”]/g, '')).then(function () {
+          copy.textContent = 'Copied!'; setTimeout(function () { copy.textContent = 'Copy it'; }, 1600);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
