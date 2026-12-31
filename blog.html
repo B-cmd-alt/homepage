@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script src="theme.js"></script>
+
+  <title>Blog | BB.STYLE</title>
+  <meta name="description" content="Short, casual posts about working with AI agents: things I tried, what happened, and what I’d do next time.">
+  <link rel="canonical" href="https://bb.style/blog.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bb.style/blog.html">
+  <meta property="og:title" content="Blog | BB.STYLE">
+  <meta property="og:description" content="Short, casual posts about working with AI agents: things I tried, what happened, and what I’d do next time.">
+  <meta property="og:image" content="https://bb.style/og.png">
+  <meta property="og:site_name" content="BB.STYLE">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page { max-width: 1100px; }
+    .posts { list-style: none; border-bottom: 1px solid var(--rule); }
+    .posts a { display: grid; grid-template-columns: 9rem 1fr; gap: 0.4rem 2rem; align-items: baseline; padding: 2rem 0; border-top: 1px solid var(--rule); }
+    .posts time { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+    .posts h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.12; margin-bottom: 0.5rem; transition: color 0.2s ease; }
+    .posts a:hover h2 { color: var(--accent-ink); }
+    .posts p { font-family: system-ui, -apple-system, sans-serif; font-size: 1.05rem; line-height: 1.6; color: var(--text-muted); max-width: 40rem; }
+    @media (max-width: 640px) { .posts a { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="bg-animation" aria-hidden="true">
+    <div class="bg-texture"></div>
+    <div class="bg-grid"></div>
+    <canvas id="nn-canvas"></canvas>
+    <div class="bg-glow"></div>
+  </div>
+
+  <a href="index.html" class="back-link">← bb.style</a>
+
+  <main class="page">
+    <div class="kicker">Notes on working with AI</div>
+    <h1 class="page-title">Blog<span class="accent">.</span></h1>
+    <p class="lede">Things I tried, what happened, and what I’d do next time.</p>
+
+    <ul class="posts">
+      <li><a href="blog/tell-your-agent-why.html"><time datetime="2026-12-31">Dec 31, 2026</time><div><h2>Tell your agent why</h2><p>Agents pass your rules along just fine. The reasons get lost, and a smarter model can’t guess them all back.</p></div></a></li>
+    </ul>
+
+    <nav class="links nav-foot" aria-label="Pages">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="experience.html">Experience</a>
+    </nav>
+    <div class="contact">
+      Find me <a href="mailto:i@bb.style">Email</a> | <a href="https://www.linkedin.com/in/bihan-q-9a5517250/" target="_blank" rel="noopener">LinkedIn</a> | <a href="https://github.com/B-cmd-alt" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
