@@ -7,14 +7,14 @@
   <script src="theme.js"></script>
 
   <title>Blog | BB.STYLE</title>
-  <meta name="description" content="Short, casual posts about working with AI agents: things I tried, what happened, and what I’d do next time.">
+  <meta name="description" content="Short posts on working with AI agents: ideas I found interesting, and what happened when I tried them.">
   <link rel="canonical" href="https://bb.style/blog.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bb.style/blog.html">
   <meta property="og:title" content="Blog | BB.STYLE">
-  <meta property="og:description" content="Short, casual posts about working with AI agents: things I tried, what happened, and what I’d do next time.">
+  <meta property="og:description" content="Short posts on working with AI agents: ideas I found interesting, and what happened when I tried them.">
   <meta property="og:image" content="https://bb.style/og.png">
   <meta property="og:site_name" content="BB.STYLE">
   <meta name="twitter:card" content="summary_large_image">
@@ -25,12 +25,11 @@
   <style>
     .page { max-width: 1100px; }
     .posts { list-style: none; border-bottom: 1px solid var(--rule); }
-    .posts a { display: grid; grid-template-columns: 9rem 1fr; gap: 0.4rem 2rem; align-items: baseline; padding: 2rem 0; border-top: 1px solid var(--rule); }
-    .posts time { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
-    .posts h2 { font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.12; margin-bottom: 0.5rem; transition: color 0.2s ease; }
-    .posts a:hover h2 { color: var(--accent-ink); }
-    .posts p { font-family: system-ui, -apple-system, sans-serif; font-size: 1.05rem; line-height: 1.6; color: var(--text-muted); max-width: 40rem; }
-    @media (max-width: 640px) { .posts a { grid-template-columns: 1fr; } }
+    .posts a { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: 0.5rem 1rem; align-items: baseline; padding: 1.5rem 0; border-top: 1px solid var(--rule); font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+    .posts .no { color: var(--accent-ink); font-weight: 500; }
+    .posts h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 700; line-height: 1.12; color: var(--text); transition: color 0.2s ease; }
+    .posts a:hover h2 { color: var(--accent); }
+    @media (max-width: 560px) { .posts a { grid-template-columns: 2.6rem 1fr; } .posts time { grid-column: 2; } }
   </style>
 </head>
 <body>
@@ -47,10 +46,10 @@
   <main class="page">
     <div class="kicker">Notes on working with AI</div>
     <h1 class="page-title">Blog<span class="accent">.</span></h1>
-    <p class="lede">Things I tried, what happened, and what I’d do next time.</p>
+    <p class="lede">Ideas I found interesting, and what happened when I tried them.</p>
 
     <ul class="posts">
-      <li><a href="blog/tell-your-agent-why.html"><time datetime="2026-12-31">Dec 31, 2026</time><div><h2>Tell your agent why</h2><p>Agents pass your rules along just fine. The reasons get lost, and a smarter model can’t guess them all back.</p></div></a></li>
+      <li><a href="blog/tell-your-agent-why.html"><span class="no">01</span><h2>Tell your agent why</h2><time datetime="2026-12-31">Dec 31, 2026</time></a></li>
     </ul>
 
     <nav class="links nav-foot" aria-label="Pages">
