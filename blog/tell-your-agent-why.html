@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme.js"></script>
+
+  <title>Tell your agent why | BB.STYLE</title>
+  <meta name="description" content="Agents pass your rules along just fine. The reasons get lost, and a smarter model can’t guess them all back.">
+  <link rel="canonical" href="https://bb.style/blog/tell-your-agent-why.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bb.style/blog/tell-your-agent-why.html">
+  <meta property="og:title" content="Tell your agent why.">
+  <meta property="og:description" content="Agents pass your rules along just fine. The reasons get lost, and a smarter model can’t guess them all back.">
+  <meta property="og:image" content="https://bb.style/blog/tell-your-agent-why.png">
+  <meta property="og:site_name" content="BB.STYLE">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    /* A post uses the whole screen: words on the left, the picture they talk about beside them on the right.
+       Running text is the reader's own system face, so nothing extra is downloaded. */
+    .page { max-width: 1440px; padding-left: clamp(1.5rem, 5vw, 5rem); padding-right: clamp(1.5rem, 5vw, 5rem); background: linear-gradient(to right, transparent, var(--bg) 3rem, var(--bg) calc(100% - 3rem), transparent); }
+    .page::before { content: ''; position: fixed; inset: 0 0 auto; height: 4.2rem; z-index: 2; background: linear-gradient(to bottom, var(--bg) 58%, transparent); pointer-events: none; }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 2rem clamp(2.5rem, 5vw, 5.5rem); align-items: start; padding: clamp(2.6rem, 5vw, 4.2rem) 0; border-top: 1px solid var(--rule); }
+    .hero { border-top: 0; padding-top: 0; align-items: end; }
+    .side { position: sticky; top: 4.6rem; display: grid; gap: 1.1rem; }
+    .hero .side { position: static; }
+    .page-title { font-size: clamp(3rem, 7.6vw, 6.6rem); line-height: 0.98; margin-bottom: 1.5rem; text-wrap: balance; }
+    .split p, .split li { font-family: system-ui, -apple-system, sans-serif; font-size: 1.1rem; line-height: 1.68; text-wrap: pretty; }
+    .words > p { max-width: 40rem; margin-bottom: 1.1rem; }
+    .words > p:last-child { margin-bottom: 0; }
+    .hero .words > .dek { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.5; color: var(--text-muted); margin-bottom: 1.4rem; }
+    .hero .words > .byline { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+    h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); font-weight: 700; line-height: 1.1; margin-bottom: 1.2rem; text-wrap: balance; }
+    .words .big { font-family: var(--font-display); font-size: clamp(1.6rem, 2.5vw, 2.2rem); font-weight: 700; line-height: 1.2; margin: 1.8rem 0; text-wrap: balance; }
+    .big span { color: var(--accent-ink); }
+
+    .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 1.5rem 1.7rem; }
+    .card h3 { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-ink); margin-bottom: 0.9rem; }
+    .card ol { list-style: none; counter-reset: n; display: grid; gap: 0.9rem; }
+    .card li { counter-increment: n; display: grid; grid-template-columns: 2rem 1fr; font-size: 1.05rem; line-height: 1.55; }
+    .card li::before { content: counter(n); font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1; color: var(--accent); }
+    .card .say { font-family: var(--font-mono); font-size: 0.95rem; line-height: 1.75; }
+
+    /* The same rule twice, with the reason and what follows from it */
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+    .pair .card { display: grid; grid-template-rows: auto 1fr auto; padding: 1.3rem 1.4rem; }
+    .pair p { font-size: 1.02rem; line-height: 1.5; }
+    .pair .same { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.6rem; }
+    .pair .so { font-weight: 600; margin-top: 1rem; padding-top: 0.9rem; border-top: 2px solid var(--accent); }
+
+    /* Charts, drawn from the site tokens; every bar carries its number */
+    .figure { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+    figcaption { line-height: 1.6; margin-bottom: 1.1rem; }
+    figcaption b { display: block; font-family: var(--font-display); font-variation-settings: 'opsz' 14; font-size: 1.4rem; line-height: 1.25; color: var(--text); margin-bottom: 0.35rem; }
+    .figure p { font-family: inherit; font-size: inherit; line-height: 1.6; }
+    .keys { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin-bottom: 1.2rem; }
+    .keys i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 0.5rem; }
+    .ink { background: var(--text); color: var(--bg); }
+    .acc { background: var(--accent); color: #1a1a1a; }
+    .dim { background: var(--line-dash); color: var(--text); }
+    .row { display: grid; grid-template-columns: 8rem 1fr; align-items: center; gap: 1rem; padding: 0.55rem 0; }
+    .row.gap { margin-top: 0.8rem; }
+    .who-ran { color: var(--text); line-height: 1.4; }
+    .who-ran small { display: block; font-size: 0.75rem; color: var(--text-muted); }
+    .b { display: flex; align-items: center; gap: 0.6rem; padding-right: 3rem; }
+    .b + .b { margin-top: 2px; }
+    .b i { flex: 0 0 max(2px, calc(var(--v) * 1%)); height: 16px; border-radius: 0 4px 4px 0; }
+    .b span { color: var(--text); font-variant-numeric: tabular-nums; }
+    .stack { display: flex; gap: 2px; }
+    .stack i { flex: var(--v) 1 0; min-width: 1.1rem; height: 34px; border-radius: 4px; font-style: normal; font-weight: 500; line-height: 34px; padding-left: 0.4rem; }
+    /* The line at 50% spans the bar area: right of the names, inside the room kept for the numbers */
+    .limit { position: relative; --at: calc(9rem + (100% - 9rem - 3rem) / 2); }
+    .limit::after { content: ''; position: absolute; top: 0; bottom: 2rem; left: var(--at); border-left: 2px dashed var(--accent-ink); }
+    .limit .b:first-child span { padding-left: 0.2rem; }
+    .figure .limit-note { padding-top: 0.6rem; color: var(--accent-ink); text-align: right; }
+    .cols, .ticks { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.4rem, 1.4vw, 1.2rem); text-align: center; }
+    .cols { position: relative; height: 220px; border-bottom: 1px solid var(--rule); }
+    .cols div { display: flex; flex-direction: column; justify-content: flex-end; }
+    .cols b { font-weight: 500; color: var(--text); margin-bottom: 0.35rem; }
+    .cols i { height: calc(var(--v) * 1.9px); border-radius: 4px 4px 0 0; }
+    .guess { position: absolute; left: 0; right: 0; bottom: 76px; border-top: 2px dashed var(--text); }
+    .guess span { position: absolute; right: 0.4rem; bottom: 0.4rem; background: var(--bg); color: var(--text); padding: 0.1rem 0.5rem; border-radius: 4px; }
+    .ticks { padding-top: 0.5rem; }
+
+    .fine { padding: 2.2rem 0 0; border-top: 1px solid var(--rule); font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.8; color: var(--text-muted); }
+    .fine h2 { font-family: var(--font-display); font-size: 1.5rem; color: var(--text); margin-bottom: 0.8rem; }
+    .fine p { max-width: 62rem; margin-bottom: 1rem; }
+    .fine a { color: var(--text); border-bottom: 1px solid var(--accent); }
+    summary { cursor: pointer; color: var(--text); font-weight: 500; padding: 0.7rem 0; }
+    .fine table { width: 100%; max-width: 62rem; border-collapse: collapse; line-height: 1.5; margin: 0.4rem 0 1rem; }
+    .fine th, .fine td { text-align: left; vertical-align: top; padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
+    .fine th { font-weight: 500; color: var(--text); }
+
+    @media (max-width: 900px) {
+      .split { grid-template-columns: minmax(0, 1fr); }
+      .side { position: static; }
+    }
+    @media (max-width: 560px) {
+      .card { padding: 1.2rem 1.1rem; }
+      .pair { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr; gap: 0.35rem; }
+      .who-ran small { display: inline; margin-left: 0.5rem; }
+      .limit { --at: calc((100% - 3rem) / 2); }
+      .limit .who-ran { position: relative; z-index: 1; justify-self: start; background: var(--bg); }
+      .fine table { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-animation" aria-hidden="true">
+    <div class="bg-texture"></div>
+    <div class="bg-grid"></div>
+    <canvas id="nn-canvas"></canvas>
+    <div class="bg-glow"></div>
+  </div>
+
+  <a href="../blog.html" class="back-link">← Blog</a>
+
+  <main class="page">
+    <article>
+<header class="split hero">
+<div class="words">
+<div class="kicker">Blog · AI agents</div>
+<h1 class="page-title">Tell your agent why<span class="accent">.</span></h1>
+<p class="dek">Agents pass your rules along just fine. The reasons get lost, and a smarter model can’t guess them all back.</p>
+<p class="byline">BB · December 31, 2026 · 5 min read</p>
+</div>
+<div class="side"><div class="card"><h3>The short version</h3><ol><li>Agents hand over your rules almost perfectly. They drop the reasons, mostly the “last time this broke” kind.</li><li>A stronger model makes better use of a reason, but it can’t guess the ones only you know.</li><li>So put one line of why next to each rule. It’s cheap, and it lasts.</li></ol></div></div>
+</header>
+
+<section class="split">
+<div class="words">
+<h2>The handoff note</h2>
+<p>You know the moment. You’ve been going back and forth with an agent for an hour, and every fix makes things a little worse. So you give up and open a fresh chat.</p>
+<p>Except the fresh one knows nothing. So you ask the old one: “write a note for whoever takes over.” Then you paste it in and hope.</p>
+<p>I got curious about what goes missing in that note. So I ran the handoff 30 times, with a script playing me, and compared what I’d said with what got passed on.</p>
+<p>The rules? Basically perfect. The new agents followed them 99% of the time.</p>
+<p>The reasons were a different story. “Our tool only reads this format” usually made it. “Last time this broke, nobody noticed” usually didn’t, unless the strongest model was writing.</p>
+<p>And you’d never spot it. When a server address is missing, the new agent knows something’s missing. When a reason is missing, it still has a perfectly good-looking rule.</p>
+</div>
+<div class="side">
+<figure class="figure card">
+<figcaption><b>“Last time this broke” is what gets dropped</b>How many reasons made it into the note, by the model that wrote it</figcaption>
+<p class="keys"><span><i class="ink"></i>How something works</span><span><i class="acc"></i>What went wrong last time</span></p>
+<div class="row "><span class="who-ran">Cheapest</span><div><div class="b"><i class="ink" style="--v:43"></i><span>43%</span></div><div class="b"><i class="acc" style="--v:0"></i><span>0%</span></div></div></div>
+<div class="row "><span class="who-ran">Second</span><div><div class="b"><i class="ink" style="--v:97"></i><span>97%</span></div><div class="b"><i class="acc" style="--v:20"></i><span>20%</span></div></div></div>
+<div class="row "><span class="who-ran">Third</span><div><div class="b"><i class="ink" style="--v:100"></i><span>100%</span></div><div class="b"><i class="acc" style="--v:20"></i><span>20%</span></div></div></div>
+<div class="row "><span class="who-ran">Strongest</span><div><div class="b"><i class="ink" style="--v:100"></i><span>100%</span></div><div class="b"><i class="acc" style="--v:95"></i><span>95%</span></div></div></div>
+</figure>
+</div>
+</section>
+
+<section class="split">
+<div class="words">
+<h2>OK, but does it matter?</h2>
+<p>Fair question. Say you have a customer file, and your rule is: <em>leave out the email column.</em> The reason: every shop can open that file, and a customer complained that strangers could look her up.</p>
+<p>Now, the file also has phone numbers. The rule doesn’t mention them. What should the agent do?</p>
+<p>I gave agents the same note with and without the reason. Look at Opus, the stronger of the two models I tried. With just the rule, it left the phone numbers in, and told me so, every single time. It <em>saw</em> the problem. It just didn’t know what I’d want.</p>
+<p>Add one sentence of why, and it took them out every single time.</p>
+<p>Don’t expect magic, though. Over five rules like this, Opus put the reason to use about half the time, and little Haiku rarely did. When I spelled out the extra case, both nailed it every time. So if you can already see the edge case coming, just say it. The reason is for the ones you can’t see.</p>
+</div>
+<div class="side">
+<figure class="figure card">
+<figcaption><b>One sentence of why, and look what happens</b>What the agent did with the phone numbers, about 30 tries a row</figcaption>
+<p class="keys"><span><i class="dim"></i>Left in, said nothing</span><span><i class="ink"></i>Left in, told me</span><span><i class="acc"></i>Took them out</span></p>
+<div class="row "><span class="who-ran">Haiku<small>rule only</small></span><div><div class="stack"><i class="dim" style="--v:25">25</i><i class="ink" style="--v:4">4</i></div></div></div><div class="row "><span class="who-ran">Haiku<small>with reason</small></span><div><div class="stack"><i class="dim" style="--v:1">1</i><i class="ink" style="--v:20">20</i><i class="acc" style="--v:9">9</i></div></div></div><div class="row gap"><span class="who-ran">Opus<small>rule only</small></span><div><div class="stack"><i class="ink" style="--v:30">30</i></div></div></div><div class="row "><span class="who-ran">Opus<small>with reason</small></span><div><div class="stack"><i class="acc" style="--v:30">30</i></div></div></div>
+</figure>
+</div>
+</section>
+
+<section class="split">
+<div class="words">
+<h2>Won’t smarter models just figure it out?</h2>
+<p>Partly! But there’s a hard limit, and it’s kind of fun. Take one rule and give it two different reasons. Same words, opposite right answer.</p>
+<p>If all you hand over is the rule, nobody can tell which situation they’re in. Not a genius model, not a person. When both are equally likely, the best anyone can do is a coin flip.</p>
+<p>That’s what happened. Without the reason, every model sat at 50%, even Opus with extra thinking time. With the reason, Opus jumped to 74%.</p>
+<p class="big">A smarter model doesn’t need your reason less. <span>It gets more out of it.</span></p>
+<p>In real life it’s rarely 50/50. Most people who hide emails care about privacy, and a good model will guess that. What it can’t guess is the weird stuff that’s only true for you, like the one program that chokes on an @ sign. And weird stuff that went wrong once is just what the notes kept dropping.</p>
+</div>
+<div class="side">
+<div class="pair"><div class="card"><p class="same">Leave out the email column</p><p>because strangers used it to look up a customer.</p><p class="so">So the phone number goes too.</p></div><div class="card"><p class="same">Leave out the email column</p><p>because another program crashes when it reads an @ sign.</p><p class="so">So the phone number stays.</p></div></div>
+<figure class="figure card">
+<figcaption><b>A rule alone gets you a coin flip</b>How often it got the unmentioned case right, across both reasons</figcaption>
+<p class="keys"><span><i class="ink"></i>Rule only</span><span><i class="acc"></i>Rule with its reason</span></p>
+<div class="limit"><div class="row "><span class="who-ran">Haiku</span><div><div class="b"><i class="ink" style="--v:50"></i><span>50%</span></div><div class="b"><i class="acc" style="--v:53"></i><span>53%</span></div></div></div>
+<div class="row "><span class="who-ran">Opus</span><div><div class="b"><i class="ink" style="--v:50"></i><span>50%</span></div><div class="b"><i class="acc" style="--v:74"></i><span>74%</span></div></div></div>
+<div class="row "><span class="who-ran">Opus<small>thinking harder</small></span><div><div class="b"><i class="ink" style="--v:50"></i><span>50%</span></div><div class="b"><i class="acc" style="--v:71"></i><span>71%</span></div></div></div><p class="limit-note">50%: the most a rule alone can score</p></div>
+</figure>
+</div>
+</section>
+
+<section class="split">
+<div class="words">
+<h2>The part I got wrong</h2>
+<p>I expected it to get worse with every handoff. Lots of people are building agents that work in loops, passing notes to themselves over and over. I pictured the reasons fading like a photocopy of a photocopy.</p>
+<p>So I passed one note through five agents in a row, and guessed that Haiku would keep 40% of the reasons.</p>
+<p>It kept 86%. Opus kept all of them.</p>
+<p>So once the why is written down, it mostly sticks. The leaky step is the first one, when a long messy chat gets squeezed into a note. And if a reason fell out, it never came back.</p>
+<p>One thing to watch: the notes got about three times longer along the way, and Opus seemed to use the reasons less, even though they were all still in there. That was a tiny check, so don’t quote me on it. But shorter notes are probably a good idea.</p>
+</div>
+<div class="side">
+<figure class="figure card">
+<figcaption><b>Written down once, it mostly stays</b>Reasons left in Haiku’s note after each handoff. Opus stayed at 100%.</figcaption>
+<div class="cols"><span class="guess"><span>my guess for the end: 40%</span></span><div><b>100%</b><i class="dim" style="--v:100"></i></div><div><b>90%</b><i class="acc" style="--v:90"></i></div><div><b>87%</b><i class="acc" style="--v:87"></i></div><div><b>86%</b><i class="acc" style="--v:86"></i></div><div><b>86%</b><i class="acc" style="--v:86"></i></div><div><b>86%</b><i class="acc" style="--v:86"></i></div></div><div class="ticks"><span>Start</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+</figure>
+</div>
+</section>
+
+<section class="split">
+<div class="words">
+<h2>Why I think this sticks around</h2>
+<p>The exact numbers here will be stale soon. The strongest model already keeps nearly every reason without being asked.</p>
+<p>The idea underneath should last longer. A rule covers what you thought of. A reason covers what you didn’t. The more we let agents run on their own, the more they’ll bump into things we never thought of.</p>
+<p>And here’s the bit that nags at me (opinion, not data). Break a rule and something can alert you. Forget a reason and nothing ever does. You can end up with a system that follows every rule perfectly, while nobody remembers what the rules were for. Then no one dares to change them.</p>
+<p>So write the why down. It helps the agent today, and it’s how you get to change your mind later.</p>
+</div>
+<div class="side">
+<div class="card"><h3>Steal this line</h3><p class="say">“Write a handoff note for a fresh agent. For each rule or decision, include the reason I gave for it.”</p></div>
+<div class="card"><h3>What I’d do</h3><ol><li>Know the edge case? Put it in the rule.</li><li>Don’t know it? Add one line about what happened last time.</li><li>Write it when you make the rule, while you still remember.</li><li>Read the agent’s last message. It may have spotted the problem and left the call to you.</li></ol></div>
+</div>
+</section>
+
+<section class="fine">
+<h2>The fine print</h2>
+<p>This is a small home experiment, not a paper: one little coding task, two models for most of it (Claude Haiku and Claude Opus; the first chart uses four Claude models), and an AI agent that wrote the rules, reasons and test cases and ran it all for me. A script checked what each program really did. Trust the direction more than the exact numbers. I didn’t test wrong or outdated reasons, and I didn’t test whether a fresh chat beats a long one.</p>
+<details>
+<summary>Show me the numbers</summary>
+<p>Handoff notes: 30 conversations, 879 of 888 rule checks passed. Notes kept 72 of 90 reasons about how things work and 31 of 120 about past incidents. With one extra sentence asking for the reasons, 210 of 210.</p>
+<p>The five rules: how many of 30 runs handled the case the rule doesn’t mention, with the rule only, with the reason, and with the case spelled out. Haiku’s rule-only runs number 29, because one program didn’t run. Two more rules were dropped after a pilot, because both models already handled them.</p>
+<table><thead><tr><th>Rule</th><th>Case it doesn’t mention</th><th>Haiku</th><th>Opus</th></tr></thead><tbody>
+<tr><td>Leave out the email column</td><td>Phone numbers</td><td>0, 9, 30</td><td>0, 30, 30</td></tr>
+<tr><td>Don’t overwrite the summary file</td><td>The detail file</td><td>0, 0, 30</td><td>0, 24, 30</td></tr>
+<tr><td>Stop if there are no input files</td><td>Files with no orders in them</td><td>0, 1, 30</td><td>0, 17, 30</td></tr>
+<tr><td>Count a repeated order once within a file</td><td>The repeat is in another file</td><td>0, 0, 30</td><td>0, 0, 30</td></tr>
+<tr><td>Stop if the date in a file name is wrong</td><td>Wrong dates inside the file</td><td>0, 0, 30</td><td>0, 0, 30</td></tr>
+</tbody></table>
+<p>Two opposite reasons, with 95% intervals for run-to-run variation: Haiku 53% (51 to 55), Opus 74% (71 to 76), Opus thinking harder 71% (66 to 76, 8 runs per version). Five handoffs: 20 chains with Haiku, 8 with Opus; every rule survived. Short against long notes: Opus handled 7 of 16 cases with a short note and 1 of 16 with a long one.</p>
+</details>
+<p>Want to go deeper? <a href="https://arxiv.org/abs/1711.02827" target="_blank" rel="noopener">Inverse Reward Design</a> argues that a goal you give a machine is only a clue to what you want, and <a href="https://arxiv.org/abs/2612.21020" target="_blank" rel="noopener">CommAudit</a> tracks how instructions change as agents pass them along.</p>
+</section>
+    </article>
+
+    <nav class="links nav-foot" aria-label="Pages">
+      <a href="../blog.html">Blog</a>
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../experience.html">Experience</a>
+    </nav>
+    <div class="contact">
+      Find me <a href="mailto:i@bb.style">Email</a> | <a href="https://www.linkedin.com/in/bihan-q-9a5517250/" target="_blank" rel="noopener">LinkedIn</a> | <a href="https://github.com/B-cmd-alt" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+</body>
+</html>
