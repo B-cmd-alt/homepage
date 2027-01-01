@@ -1,0 +1,68 @@
+/* Every post is built from these. Calm and short: modest titles, one point and one picture
+   per section, nothing moving behind the words. A post's own <style> holds only its pictures. */
+.page { max-width: 1240px; padding: 5.5rem clamp(1.5rem, 5vw, 4rem) 4rem; }
+.page::before { content: ''; position: fixed; inset: 0 0 auto; height: 4.2rem; z-index: 2; background: linear-gradient(to bottom, var(--bg) 60%, transparent); pointer-events: none; }
+/* The sparks keep to the outer margins, so they never pass behind the text */
+#nn-canvas { opacity: 0.55; -webkit-mask-image: linear-gradient(to right, #000, transparent max(0px, calc(50% - 600px)), transparent min(100%, calc(50% + 600px)), #000); mask-image: linear-gradient(to right, #000, transparent max(0px, calc(50% - 600px)), transparent min(100%, calc(50% + 600px)), #000); }
+@media (max-width: 1300px) { #nn-canvas { display: none; } }
+article p, article li, article button, article table { font-family: var(--font-mono); }
+
+/* The opening: a small drawing, the date, the title, one sentence */
+.open { text-align: center; padding: 1rem 0 4rem; }
+.open .page-title { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; margin: 0.3rem 0 1rem; }
+.open .desc { max-width: 600px; margin: 0 auto; }
+.open .desc p { font-size: 1rem; line-height: 1.75; color: var(--text); }
+.pass { width: min(100%, 560px); height: auto; overflow: visible; margin-bottom: 1rem; font-family: var(--font-mono); }
+.pass text { font-size: 20px; fill: var(--text-muted); text-anchor: middle; }
+.pass .wire { stroke: var(--rule); stroke-width: 1.5; }
+.pass .ring { fill: none; stroke: var(--accent); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; opacity: 0; }
+
+/* A section: the words on one side, one picture or one thing to play with on the other */
+.idea { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(3rem, 7vw, 6rem); align-items: center; padding: 4rem 0; border-top: 1px solid var(--rule); }
+.idea h2 { font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 700; line-height: 1.2; margin-bottom: 1rem; text-wrap: balance; }
+.words p { font-size: 1rem; line-height: 1.8; color: var(--text); max-width: 34rem; margin-bottom: 1rem; }
+.words p:last-child { margin-bottom: 0; }
+.words .cta { margin-top: 0.4rem; }
+
+/* Bars: every number is also written out beside its bar */
+.cap { font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 1rem; }
+.row { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: center; padding: 0.6rem 0; font-family: var(--font-mono); font-size: 0.9rem; }
+.b { display: flex; align-items: center; gap: 0.7rem; padding-right: 3.2rem; font-variant-numeric: tabular-nums; }
+.b i { flex: 0 0 max(2px, calc(var(--v) * 1%)); height: 10px; border-radius: 0 4px 4px 0; background: var(--accent); transition: flex-basis 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.wait .b i { flex-basis: 0; }
+.grp { font-size: 0.9rem; font-weight: 500; margin: 1.2rem 0 0.1rem; }
+.cap + .grp { margin-top: 0; }
+
+/* Things to play with */
+.play button { font-size: 0.95rem; font-weight: 500; color: var(--text); background: none; border: 0; border-bottom: 2px solid var(--accent); padding: 0.5rem 0; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+.play button:hover { color: var(--accent); }
+.play button[aria-pressed="false"] { color: var(--text-muted); border-bottom-color: transparent; }
+.ask { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-bottom: 1.2rem; }
+.reply { font-size: 0.95rem; line-height: 1.75; padding-top: 1rem; border-top: 1px solid var(--rule); min-height: 6.2rem; }
+.play .quiet { font-size: 0.8rem; line-height: 1.7; color: var(--text-muted); }
+
+.todo { padding-left: 1.6rem; }
+.todo li { font-size: 1rem; line-height: 1.7; padding: 0.35rem 0 0.35rem 0.4rem; }
+.todo li::marker { color: var(--accent-ink); }
+.take { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+.take .line { font-size: 1rem; line-height: 1.75; margin-bottom: 0.4rem; }
+
+.fine { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.75; color: var(--text-muted); }
+.fine h2 { font-size: 1.2rem; color: var(--text); font-family: var(--font-display); margin-bottom: 0.6rem; }
+.fine p { max-width: 62rem; margin-bottom: 1rem; }
+.fine a { color: var(--text); border-bottom: 1px solid var(--accent); }
+summary { cursor: pointer; color: var(--text); font-weight: 500; padding: 0.5rem 0; }
+.fine table { width: 100%; max-width: 62rem; border-collapse: collapse; line-height: 1.5; margin: 0.4rem 0 1rem; }
+.fine th, .fine td { text-align: left; vertical-align: top; padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
+.fine th { font-weight: 500; color: var(--text); }
+
+@media (max-width: 900px) {
+  .idea { grid-template-columns: minmax(0, 1fr); padding: 3rem 0; }
+  .open { padding-bottom: 3rem; }
+  .pass text { font-size: 28px; }
+  .fine table { font-size: 0.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { .b i, .play button { transition: none; } }
+@media (prefers-reduced-motion: no-preference) { .flash { animation: flash 0.35s ease; } }
+@keyframes flash { from { opacity: 0; } }

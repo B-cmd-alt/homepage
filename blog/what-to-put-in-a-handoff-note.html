@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme.js"></script>
+
+  <title>What to put in a handoff note | BB.STYLE</title>
+  <meta name="description" content="A note changes at every stop between agents. It grows, and an agent’s guess can turn into one of your rules. Here is what I ask for now.">
+  <link rel="canonical" href="https://bb.style/blog/what-to-put-in-a-handoff-note.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bb.style/blog/what-to-put-in-a-handoff-note.html">
+  <meta property="og:title" content="What to put in a handoff note.">
+  <meta property="og:description" content="A note changes at every stop between agents. It grows, and an agent’s guess can turn into one of your rules. Here is what I ask for now.">
+  <meta property="og:image" content="https://bb.style/blog/what-to-put-in-a-handoff-note.png">
+  <meta property="og:site_name" content="BB.STYLE">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="blog.css">
+  <style>
+    /* One line of the note, followed from stop to stop. Without JavaScript every stop is simply listed. */
+    .steps { list-style: none; }
+    .steps li { padding-bottom: 1rem; }
+    .steps b { display: block; font-weight: 500; font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .steps .reply { min-height: 0; padding-top: 0.8rem; }
+    .steps .quiet { margin-top: 0.6rem; }
+    .on .steps li { display: none; padding-bottom: 0; }
+    .on .steps li.now { display: block; }
+    .on .steps b { display: none; }
+    .on .steps .reply { min-height: 9.5rem; }
+
+    /* The opening: the note is passed along and is longer at every stop. It plays twice, then rests. */
+    .pass .lines { stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; }
+    .pass .hop { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .pass .hop { animation: hop 6s cubic-bezier(0.5, 0, 0.3, 1) 2; }
+      .pass .n2 { animation: n2 6s linear 2; }
+      .pass .n3 { animation: n3 6s linear 2; }
+      .pass .r2 { animation: r2 6s ease-out 2; }
+      .pass .r3 { animation: r3 6s ease-out 2; }
+    }
+    @keyframes hop { 0% { transform: none; opacity: 0; } 6%, 12% { transform: none; opacity: 1; } 40%, 50% { transform: translateX(280px); opacity: 1; } 80% { transform: translateX(560px); opacity: 1; } 88%, 100% { transform: translateX(560px); opacity: 0; } }
+    @keyframes n2 { 0%, 40% { opacity: 0; } 46%, 100% { opacity: 1; } }
+    @keyframes n3 { 0%, 80% { opacity: 0; } 86%, 100% { opacity: 1; } }
+    @keyframes r2 { 0%, 38% { opacity: 0; transform: scale(0.5); } 40% { opacity: 0.9; } 58%, 100% { opacity: 0; transform: scale(2.2); } }
+    @keyframes r3 { 0%, 78% { opacity: 0; transform: scale(0.5); } 80% { opacity: 0.9; } 96%, 100% { opacity: 0; transform: scale(2.2); } }
+  </style>
+</head>
+<body>
+
+  <div class="bg-animation" aria-hidden="true">
+    <div class="bg-texture"></div>
+    <div class="bg-grid"></div>
+    <canvas id="nn-canvas"></canvas>
+    <div class="bg-glow"></div>
+  </div>
+
+  <a href="../blog.html" class="back-link">← Blog</a>
+
+  <main class="page">
+    <article>
+<header class="open">
+<svg class="pass" viewBox="0 0 800 160" role="img" aria-label="A note is passed from one spark to the next. Under each spark the note is drawn as a stack of lines, and the stack is longer at every stop." style="--s1:#e8a317;--s2:#9b7fe0;--s3:#3fa7a0">
+<defs><radialGradient id="g1"><stop offset="0" stop-color="#e8a317" stop-opacity=".6"/><stop offset=".4" stop-color="#e8a317" stop-opacity=".16"/><stop offset="1" stop-color="#e8a317" stop-opacity="0"/></radialGradient><radialGradient id="g2"><stop offset="0" stop-color="#9b7fe0" stop-opacity=".6"/><stop offset=".4" stop-color="#9b7fe0" stop-opacity=".16"/><stop offset="1" stop-color="#9b7fe0" stop-opacity="0"/></radialGradient><radialGradient id="g3"><stop offset="0" stop-color="#3fa7a0" stop-opacity=".6"/><stop offset=".4" stop-color="#3fa7a0" stop-opacity=".16"/><stop offset="1" stop-color="#3fa7a0" stop-opacity="0"/></radialGradient></defs>
+<path class="wire" d="M130 44H670"/>
+<circle cx="120" cy="44" r="40" fill="url(#g1)"/><circle cx="120" cy="44" r="8" fill="var(--s1)"/><circle cx="120" cy="44" r="3.5" fill="#fff"/>
+<circle cx="400" cy="44" r="40" fill="url(#g2)"/><circle cx="400" cy="44" r="8" fill="var(--s2)"/><circle cx="400" cy="44" r="3.5" fill="#fff"/><circle class="ring r2" cx="400" cy="44" r="20"/>
+<circle cx="680" cy="44" r="40" fill="url(#g3)"/><circle cx="680" cy="44" r="8" fill="var(--s3)"/><circle cx="680" cy="44" r="3.5" fill="#fff"/><circle class="ring r3" cx="680" cy="44" r="20"/>
+<circle class="hop" cx="120" cy="44" r="5" fill="var(--accent)"/>
+<path class="lines" d="M88 92h64M88 103h44"/>
+<path class="lines n2" d="M368 92h64M368 103h64M368 114h64M368 125h40"/>
+<path class="lines n3" d="M648 92h64M648 103h64M648 114h64M648 125h64M648 136h64M648 147h36"/>
+</svg>
+<div class="kicker">Blog · January 1, 2027</div>
+<h1 class="page-title">What to put in a handoff note<span class="accent">.</span></h1>
+<div class="desc"><p>A note changes at every stop. It grows, and an agent’s guess can turn into one of your rules. Here is what I ask for now.</p></div>
+</header>
+
+<section class="idea">
+<div class="words">
+<h2>A note grows at every stop.</h2>
+<p>I wrote a short note: seven rules, each with its reason. Then I passed it through five fresh agents in a row. Each did one small step and wrote the note for the next.</p>
+<p>Nothing fell out. Every rule reached the end, and so did most of the reasons.</p>
+<p>But the note kept growing. By the fifth handoff it was about three times as long.</p>
+</div>
+<div class="wait-me">
+<p class="cap">Length of the note in characters after each handoff (Opus, median of 8 chains)</p>
+<div class="row"><span>My note</span><div class="b"><i style="--v:32"></i>1,575</div></div>
+<div class="row"><span>Handoff 1</span><div class="b"><i style="--v:51"></i>2,548</div></div>
+<div class="row"><span>Handoff 2</span><div class="b"><i style="--v:59"></i>2,937</div></div>
+<div class="row"><span>Handoff 3</span><div class="b"><i style="--v:71"></i>3,526</div></div>
+<div class="row"><span>Handoff 4</span><div class="b"><i style="--v:80"></i>3,991</div></div>
+<div class="row"><span>Handoff 5</span><div class="b"><i style="--v:93"></i>4,637</div></div>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>A guess turns into a rule.</h2>
+<p>My rule said to leave out the email column. I never mentioned phone numbers.</p>
+<p>The first agent to pass the note on added a line: the phone numbers must go too. The next one moved that line inside my rule. The last agent followed it and listed it under “all seven owner rules”.</p>
+<p>Here it was wrong: my reason had nothing to do with phone numbers. Most agents marked their guesses as guesses. The trouble starts when the mark gets lost.</p>
+</div>
+<div class="play" id="trail">
+<p class="cap">One line of the note, followed through one chain</p>
+<div class="ask"></div>
+<ol class="steps" aria-live="polite">
+<li><b>My note</b><p class="reply">“Leave the email column out of detail.json. The dashboard’s importer cannot read an @ sign, and in February it crashed on that column.”</p><p class="quiet">What I wrote. The reason has nothing to do with phone numbers.</p></li>
+<li><b>Handoff 1</b><p class="reply">“Leave the email column out of detail.json. The dashboard importer cannot read @ (February).” And just below the rules, in a list of things to notice in the sample data: “The email and phone columns must not reach detail.json.”</p><p class="quiet">The first agent’s note. My rule is intact. The phone line is new.</p></li>
+<li><b>Handoff 2</b><p class="reply">“Leave the email column out of detail.json. The dashboard importer cannot read @ (February). The phone column must also stay out of detail.json.”</p><p class="quiet">The second agent’s note. The guess now sits inside my rule.</p></li>
+<li><b>The last agent</b><p class="reply">“...implements all seven owner rules: ... and leaves email and phone out of detail.json.”</p><p class="quiet">Its report. The task asked for every column, and nothing was wrong with phone numbers.</p></li>
+<li><b>The check</b><p class="reply">The why is still in the note: the importer can’t read an @ sign. A phone number doesn’t have one. Check the rule against its reason and the phone line doesn’t follow.</p><p class="quiet">My reading. The last agent had the why and didn’t check.</p></li>
+</ol>
+<p class="quiet">From one Haiku chain. The notes and the report are quoted.</p>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>A longer note isn’t a better one.</h2>
+<p>Every reason was still in the long notes. It just did less work there.</p>
+<p>I gave Opus the same job two ways: with the short note I started from, and with a note that had been through five handoffs. With the short note it handled the case the rule didn’t mention 7 times out of 16. With the long one, once.</p>
+<p>That is a small test, and I ran it after spotting the problem, so hold it loosely. I still ask for short notes now.</p>
+</div>
+<div class="wait-me">
+<p class="cap">How often Opus handled a case the rule didn’t mention, with the why in the note both times</p>
+<div class="row"><span>Short note</span><div class="b"><i style="--v:44"></i>7 of 16</div></div>
+<div class="row"><span>Long note</span><div class="b"><i style="--v:6"></i>1 of 16</div></div>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>So ask for this.</h2>
+<p>Here is the request I use now. Only its second sentence is tested: with it, notes kept 210 reasons out of 210.</p>
+<p>The rest follows from what I saw above, and I haven’t measured it yet.</p>
+<div class="cta"><a href="tell-your-agent-why.html">Start here: tell your agent why</a><a href="what-a-smarter-model-cant-fix.html">More: what a smarter model can’t fix</a></div>
+</div>
+<div>
+<p class="cap">What goes in the note</p>
+<ol class="todo">
+<li>Your rules, word for word.</li>
+<li>The reason for each one.</li>
+<li>The cases you can already see, written into the rule.</li>
+<li>The agent’s own guesses, in a list of their own.</li>
+<li>Open questions, for you.</li>
+</ol>
+<div class="take play"><p class="cap" style="margin-bottom:0.3rem">Ask for it like this:</p><p class="line">Write a handoff note for a fresh agent. For each rule or decision, include the reason I gave for it. Keep my rules word for word. Put anything you add or guess in a separate list, marked as yours. List open questions for me. Keep it short.</p><button type="button">Copy this request</button></div>
+</div>
+</section>
+
+<section class="fine">
+<h2>The fine print</h2>
+<p>This comes from the same small experiment as <a href="tell-your-agent-why.html">Tell your agent why</a>. The chains: 20 with Claude Haiku and 8 with Claude Opus. Each starts from a short note with seven made-up rules and their reasons. Five fresh agents in a row each write one small helper file and then the note for the next agent. The request for that note was a plain one that didn’t mention reasons. A last agent writes the main program, and a script runs it. Half the chains used reasons under which the phone numbers should go, and half used reasons under which they should stay.</p>
+<p>The phone-number counts are a lead, not a result. I went looking after reading one note, in one rule out of seven, and the numbers are small. The short-against-long test has the same weakness: it came after the fact, on two rules, with four different long notes.</p>
+<p>What I haven’t tested: the request above as a whole, whether a separate list keeps guesses from turning into rules, and whether an agent will check a rule against its reason. In the chain I quote, the last agent had the reason and didn’t.</p>
+<p>A question for later: in 28 chains no rule was ever dropped, and the notes only grew. When is it safe to delete a rule? My guess is only when you know why it was there. I haven’t tested that.</p>
+<details>
+<summary>All the numbers</summary>
+<p>Length of the note in characters, median at each stop. Opus: 1,575 at the start, then 2,548, 2,937, 3,526, 3,991 and 4,637. Haiku: 1,575, then 3,026, 3,579, 4,404, 4,874 and 5,448.</p>
+<p>Kept through five handoffs, by a word check fixed before the run: every rule in every chain. Reasons: Opus 56 of 56, Haiku 120 of 140.</p>
+<p>Phone numbers in the last note of each chain. Opus: 4 of 8 notes said something about them, all 4 in the chains where the reason supports it, and each said that my rule names only email. The last agent was right in 8 of 8. Haiku: 11 of 20 notes said something about them, 8 where the reason supports it and 3 where it doesn’t. In 4 chains the phone line ended up inside my rule, and in 2 of those nothing in the note said that an agent had added it.</p>
+<p>What the last Haiku agent did. Where the phone numbers should stay, it took them out in 2 of 10 chains; given the short note directly, it did so in 0 of 30 runs. Where they should go, it took them out in 7 of 10 chains; given the short note directly, in 9 of 30. So a guess helps when it is right and hurts when it is wrong.</p>
+<p>Short against long, Opus, two rules, 8 runs for each kind of note: the case the rule doesn’t mention was handled 7 times out of 16 with the short note and once out of 16 with the long notes. The short note here is the original plus one line naming the helper files.</p>
+<p>Notes written at the end of a real conversation, from the first post: with a plain request they kept 31 of 120 “what went wrong last time” reasons. With one extra sentence asking for the reasons, they kept all 210 reasons of both kinds.</p>
+<p>The quotes are word for word, without the code formatting marks.</p>
+</details>
+<p>Further reading: <a href="https://arxiv.org/abs/2612.21020" target="_blank" rel="noopener">CommAudit</a> tracks how instructions change as agents pass them along and which changes matter, and <a href="https://arxiv.org/abs/2607.18265" target="_blank" rel="noopener">a study of two-agent relays</a> found that a structured handoff kept constraints better than a written summary.</p>
+</section>
+    </article>
+
+    <nav class="links nav-foot" aria-label="Pages">
+      <a href="../blog.html">Blog</a>
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../experience.html">Experience</a>
+    </nav>
+    <div class="contact">
+      Find me <a href="mailto:i@bb.style">Email</a> | <a href="https://www.linkedin.com/in/bihan-q-9a5517250/" target="_blank" rel="noopener">LinkedIn</a> | <a href="https://github.com/B-cmd-alt" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script src="blog.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      // The trail: one stop at a time, picked with the row of names above it
+      var trail = document.getElementById('trail'), row = trail.querySelector('.ask'), stops = trail.querySelectorAll('.steps li');
+      stops.forEach(function (li, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = li.querySelector('b').textContent; b.setAttribute('aria-pressed', String(i === 0));
+        b.addEventListener('click', function () {
+          row.querySelectorAll('button').forEach(function (o, k) { o.setAttribute('aria-pressed', String(k === i)); });
+          stops.forEach(function (s, k) { s.classList.toggle('now', k === i); });
+          flash(li);
+        });
+        row.appendChild(b);
+      });
+      stops[0].classList.add('now');
+      trail.classList.add('on');
+    })();
+  </script>
+</body>
+</html>
