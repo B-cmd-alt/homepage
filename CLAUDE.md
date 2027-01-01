@@ -68,6 +68,12 @@ Static site served by GitHub Pages from `main`. Plain HTML, CSS and JS: no build
 
 - `blog.html` is a numbered list, like the cooking index. A post lives in `blog/` with its share image (1200 x 630)
   beside it, and its back link goes to the blog. Papers are not blog posts; they get a section of their own.
+- What every post shares is written once, in `blog/blog.css` and `blog/blog.js` (loaded after `script.js`): the wide
+  page, the opening, a section, the bars, the buttons, the list, the line to copy, the fine print. A post's own
+  `<style>` and script hold only its own pictures and toys.
+- To add a post: copy an existing one, make its share image in the same look (dark, kicker, title with the orange
+  full stop, one italic line), then add a row to `blog.html` and an entry to `sitemap.xml`. Posts that belong
+  together link to each other with a `.cta` link at the end of the section the link is about.
 - **Calm and easy to read.** The post title tops out at 3rem and section titles at 2rem. Text is 1rem JetBrains Mono in
   the full text colour. Each section makes one point in two or three short paragraphs, with one picture or one thing to
   play with beside it (up to 1240px wide; one column under 900px). Extra charts and results go in the fine print.

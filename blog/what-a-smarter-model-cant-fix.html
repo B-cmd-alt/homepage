@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme.js"></script>
+
+  <title>What a smarter model can’t fix | BB.STYLE</title>
+  <meta name="description" content="Some answers aren’t in the note you gave the agent. There, the cheapest model and the strongest one score the same: half.">
+  <link rel="canonical" href="https://bb.style/blog/what-a-smarter-model-cant-fix.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bb.style/blog/what-a-smarter-model-cant-fix.html">
+  <meta property="og:title" content="What a smarter model can’t fix.">
+  <meta property="og:description" content="Some answers aren’t in the note you gave the agent. There, the cheapest model and the strongest one score the same: half.">
+  <meta property="og:image" content="https://bb.style/blog/what-a-smarter-model-cant-fix.png">
+  <meta property="og:site_name" content="BB.STYLE">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="blog.css">
+  <style>
+    /* One rule, two stories */
+    .one { font-size: 1.1rem; font-weight: 500; line-height: 1.5; padding-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+    .two { display: grid; grid-template-columns: 1fr 1fr; }
+    .two div { padding: 1rem 1.2rem 0 0; }
+    .two div + div { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
+    .two p { font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.6rem; }
+    .two .cap { margin-bottom: 0.4rem; }
+    .two .ans { color: var(--accent-ink); font-weight: 500; margin-bottom: 0; }
+
+    /* The slider: a hairline and one orange dot */
+    #dial input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 2.75rem; margin: 0 0 0.4rem; background: none; cursor: pointer; }
+    #dial input::-webkit-slider-runnable-track { height: 2px; background: var(--line-dash); }
+    #dial input::-moz-range-track { height: 2px; background: var(--line-dash); }
+    #dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -8px; border: 0; border-radius: 50%; background: var(--accent); }
+    #dial input::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--accent); }
+    #dial .b i { transition-duration: 0.15s; }
+    #dial .live { font-size: 0.95rem; line-height: 1.75; min-height: 3.4rem; margin-top: 0.8rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+
+    /* The dotted line is the most any reader could get */
+    .top .b { position: relative; }
+    .top .b::after { content: ''; position: absolute; top: -5px; bottom: -5px; left: calc((100% - 3.2rem) * var(--top) / 100); border-left: 2px dotted var(--text-muted); }
+
+    /* The opening: two sparks rise and stop at the same line. It plays twice, then rests. */
+    .pass .m1 { transform: translateY(-82px); }
+    .pass .m2 { transform: translateY(-79px); }
+    @media (prefers-reduced-motion: reduce) { #dial .b i { transition: none; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .pass .m1 { animation: m1 6s cubic-bezier(0.3, 0, 0.2, 1) 2; }
+      .pass .m2 { animation: m2 6s cubic-bezier(0.3, 0, 0.2, 1) 2; }
+      .pass .r1 { animation: r1 6s ease-out 2; }
+      .pass .r2 { animation: r2 6s ease-out 2; }
+    }
+    @keyframes m1 { 0% { transform: none; opacity: 0; } 8%, 16% { transform: none; opacity: 1; } 56%, 100% { transform: translateY(-82px); opacity: 1; } }
+    @keyframes m2 { 0% { transform: none; opacity: 0; } 8%, 16% { transform: none; opacity: 1; } 40%, 100% { transform: translateY(-79px); opacity: 1; } }
+    @keyframes r1 { 0%, 54% { opacity: 0; transform: scale(0.5); } 56% { opacity: 0.9; } 74%, 100% { opacity: 0; transform: scale(2.2); } }
+    @keyframes r2 { 0%, 38% { opacity: 0; transform: scale(0.5); } 40% { opacity: 0.9; } 58%, 100% { opacity: 0; transform: scale(2.2); } }
+  </style>
+</head>
+<body>
+
+  <div class="bg-animation" aria-hidden="true">
+    <div class="bg-texture"></div>
+    <div class="bg-grid"></div>
+    <canvas id="nn-canvas"></canvas>
+    <div class="bg-glow"></div>
+  </div>
+
+  <a href="../blog.html" class="back-link">← Blog</a>
+
+  <main class="page">
+    <article>
+<header class="open">
+<svg class="pass" viewBox="0 0 800 160" role="img" aria-label="Two sparks, a model and a stronger model, rise and stop at the same line: what you told it. The stronger one gets there sooner." style="--s1:#e8a317;--s2:#9b7fe0">
+<defs><radialGradient id="g1"><stop offset="0" stop-color="#e8a317" stop-opacity=".6"/><stop offset=".4" stop-color="#e8a317" stop-opacity=".16"/><stop offset="1" stop-color="#e8a317" stop-opacity="0"/></radialGradient><radialGradient id="g2"><stop offset="0" stop-color="#9b7fe0" stop-opacity=".6"/><stop offset=".4" stop-color="#9b7fe0" stop-opacity=".16"/><stop offset="1" stop-color="#9b7fe0" stop-opacity="0"/></radialGradient></defs>
+<path class="wire" d="M150 34H650"/>
+<text x="400" y="20">what you told it</text>
+<circle class="ring r1" cx="250" cy="34" r="14"/><circle class="ring r2" cx="550" cy="34" r="14"/>
+<g class="m1"><circle cx="250" cy="126" r="30" fill="url(#g1)"/><circle cx="250" cy="126" r="6" fill="var(--s1)"/><circle cx="250" cy="126" r="2.5" fill="#fff"/></g>
+<g class="m2"><circle cx="550" cy="126" r="46" fill="url(#g2)"/><circle cx="550" cy="126" r="9" fill="var(--s2)"/><circle cx="550" cy="126" r="4" fill="#fff"/></g>
+<text x="250" y="156">a model</text><text x="550" y="156">a stronger model</text>
+</svg>
+<div class="kicker">Blog · January 1, 2027</div>
+<h1 class="page-title">What a smarter model can’t fix<span class="accent">.</span></h1>
+<div class="desc"><p>Some answers aren’t in the note you gave the agent. There, the cheapest model and the strongest one score the same.</p></div>
+</header>
+
+<section class="idea">
+<div class="words">
+<h2>Some answers aren’t in the note.</h2>
+<p>I gave an agent one rule: leave out the email column. The file had phone numbers too. Should they go?</p>
+<p>It depends on why the rule is there. If strangers used the file to look up a customer, yes. If another program crashes on the @ sign, no.</p>
+<p>Both stories fit the rule, word for word. So the answer isn’t in the note.</p>
+</div>
+<div>
+<p class="cap">One rule. Two stories that fit it.</p>
+<p class="one">Leave out the email column.</p>
+<div class="two">
+<div><p class="cap">Story one</p><p>Strangers used the file to look up a customer.</p><p class="ans">The phone numbers should go.</p></div>
+<div><p class="cap">Story two</p><p>Another program crashes on the @ sign.</p><p class="ans">The phone numbers should stay.</p></div>
+</div>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>So every model gets half.</h2>
+<p>I ran the job in both stories and gave the agent only the rule.</p>
+<p>Every program took the rule at its word and left the phone numbers in. That is right in one story and wrong in the other. Across five rules like this one, Haiku scored 50%. So did Opus. So did Opus thinking harder.</p>
+<p>It can’t come out any other way. Move the slider: what you win in one story, you lose in the other.</p>
+</div>
+<div class="play wait-me" id="dial">
+<p class="cap">You are the agent. You have the rule and nothing else. How often do you take the phone numbers out?</p>
+<input type="range" min="0" max="100" step="5" value="0" aria-label="How often you take the phone numbers out, in percent" hidden>
+<div class="row"><span>Story one</span><div class="b"><i style="--v:0"></i>0%</div></div>
+<div class="row"><span>Story two</span><div class="b"><i style="--v:100"></i>100%</div></div>
+<div class="row"><span>Your score</span><div class="b"><i style="--v:50"></i>50%</div></div>
+<p class="live" aria-live="polite">Never: right in story two, wrong in story one. That is what every program did.</p>
+<p class="quiet">Half the files come from each story.</p>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>A smart model needs something to read.</h2>
+<p>Then I added one sentence of why. Now the answer is in the note, and a perfect reader would get 100%.</p>
+<p>Haiku got 53%. Opus got 74%. The stronger model pulled ahead, but only once there was something to be smart about.</p>
+<p>And when I wrote the case into the rule itself, both models got it right 30 times out of 30, on every rule.</p>
+</div>
+<div class="wait-me top">
+<p class="cap">Right answers across both stories. The dotted line is the most any reader could get.</p>
+<p class="grp">The rule</p>
+<div class="row"><span>Haiku</span><div class="b" style="--top:50"><i style="--v:50"></i>50%</div></div>
+<div class="row"><span>Opus</span><div class="b" style="--top:50"><i style="--v:50"></i>50%</div></div>
+<p class="grp">The rule + why</p>
+<div class="row"><span>Haiku</span><div class="b" style="--top:100"><i style="--v:53"></i>53%</div></div>
+<div class="row"><span>Opus</span><div class="b" style="--top:100"><i style="--v:74"></i>74%</div></div>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>Before you blame the model, try a second story.</h2>
+<p>When an agent gets something wrong, I now ask one thing first. Can I make up a second story that fits everything I wrote, in which the agent’s answer would be right?</p>
+<p>If I can, the answer was never in the note, and a better model won’t find it. I have to put it there.</p>
+<p>If I can’t, the note was enough and the model missed it. That is the part a better model fixes.</p>
+<div class="cta"><a href="tell-your-agent-why.html">Start here: tell your agent why</a><a href="what-to-put-in-a-handoff-note.html">Next: what to put in a handoff note</a></div>
+</div>
+<div>
+<p class="cap">Three ways to get the answer to the agent</p>
+<ol class="todo">
+<li>Write the why next to the rule.</li>
+<li>If you can see the case coming, write the case.</li>
+<li>Let the agent ask. In my test it wasn’t allowed to.</li>
+</ol>
+</div>
+</section>
+
+<section class="fine">
+<h2>The fine print</h2>
+<p>This comes from the same small experiment as <a href="tell-your-agent-why.html">Tell your agent why</a>: one small coding task, five made-up rules, and for each rule two made-up reasons that pull one case the rule doesn’t mention in opposite directions. A script ran every program to see what it did. Two models, Claude Haiku and Claude Opus. Trust the direction more than the exact numbers.</p>
+<p>The 50% is logic, not luck, and it holds because I made the two stories equally likely: half the runs used each. If one story is likelier, the ceiling is that story’s share, say 80%, and a model with good sense can reach it by always betting on the likelier story. It still can’t pass it. In my runs no model bet at all: with the rule only, every program read the rule the plain way.</p>
+<p>What this doesn’t show: other tasks, other model families, reasons that are wrong or out of date, and what happens when the agent is allowed to ask. I wrote each reason so that it settles the case. Real reasons are often vaguer.</p>
+<details>
+<summary>All the numbers</summary>
+<p>The rule only, right answers in story one and in story two: 0% and 100% for Haiku (29 programs that ran), for Opus (30) and for Opus thinking harder (8). That averages to 50% each time.</p>
+<p>The rule and the why, right answers in story one and in story two, counted over five rules: Haiku 10 of 150 and 149 of 150, which averages to 53% (95% interval for run-to-run variation: 51 to 55). Opus 71 of 150 and 150 of 150, which averages to 74% (71 to 76). Opus thinking harder 17 of 40 and 40 of 40, which averages to 71% (66 to 76, 8 runs per version). More thinking didn’t help here.</p>
+<p>The case written into the rule: 30 of 30 on all five rules, for both models. I ran this only in story one, where the plain reading is wrong. The numbers for each rule are in the first post.</p>
+</details>
+<p>Further reading: <a href="https://arxiv.org/abs/2212.10711" target="_blank" rel="noopener">Task Ambiguity in Humans and Language Models</a> tests people and models on tasks whose instructions fit more than one reading, and <a href="https://arxiv.org/abs/2602.10525" target="_blank" rel="noopener">LHAW</a> takes pieces of information out of long agent tasks and watches whether the agent asks.</p>
+<p>What I’d like to build next: the two-story check as a ruler for anything that carries instructions, like a memory file, a summary of a long chat, or the brief one agent writes for another. Run the job in both stories and see how much of what I meant got through. A smarter model can’t raise that score by guessing.</p>
+</section>
+    </article>
+
+    <nav class="links nav-foot" aria-label="Pages">
+      <a href="../blog.html">Blog</a>
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../experience.html">Experience</a>
+    </nav>
+    <div class="contact">
+      Find me <a href="mailto:i@bb.style">Email</a> | <a href="https://www.linkedin.com/in/bihan-q-9a5517250/" target="_blank" rel="noopener">LinkedIn</a> | <a href="https://github.com/B-cmd-alt" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script src="blog.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      // The slider: the two stories move in opposite directions, so the score never does
+      var dial = document.getElementById('dial'), range = dial.querySelector('input'), bars = dial.querySelectorAll('.b'), live = dial.querySelector('.live');
+      function put(b, v) { b.firstElementChild.style.setProperty('--v', v); b.lastChild.textContent = v + '%'; }
+      range.hidden = false;
+      range.addEventListener('input', function () {
+        var x = +range.value;
+        put(bars[0], x); put(bars[1], 100 - x);
+        live.textContent = x === 0 ? 'Never: right in story two, wrong in story one. That is what every program did.'
+          : x === 100 ? 'Always: right in story one, wrong in story two. Still 50%.'
+          : x + '% of the time: right ' + x + '% in story one, ' + (100 - x) + '% in story two. Still 50%.';
+      });
+    })();
+  </script>
+</body>
+</html>

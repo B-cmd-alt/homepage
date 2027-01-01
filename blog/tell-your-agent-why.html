@@ -22,47 +22,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="blog.css">
   <style>
-    /* Calm and short: modest titles, one point and one picture per section, nothing moving behind the words. */
-    .page { max-width: 1240px; padding: 5.5rem clamp(1.5rem, 5vw, 4rem) 4rem; }
-    .page::before { content: ''; position: fixed; inset: 0 0 auto; height: 4.2rem; z-index: 2; background: linear-gradient(to bottom, var(--bg) 60%, transparent); pointer-events: none; }
-    /* The sparks keep to the outer margins, so they never pass behind the text */
-    #nn-canvas { opacity: 0.55; -webkit-mask-image: linear-gradient(to right, #000, transparent max(0px, calc(50% - 600px)), transparent min(100%, calc(50% + 600px)), #000); mask-image: linear-gradient(to right, #000, transparent max(0px, calc(50% - 600px)), transparent min(100%, calc(50% + 600px)), #000); }
-    @media (max-width: 1300px) { #nn-canvas { display: none; } }
-    article p, article li, article button, article table { font-family: var(--font-mono); }
-
-    .open { text-align: center; padding: 1rem 0 4rem; }
-    .open .page-title { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; margin: 0.3rem 0 1rem; }
-    .open .desc { max-width: 600px; margin: 0 auto; }
-    .open .desc p { font-size: 1rem; line-height: 1.75; color: var(--text); }
-    .pass { width: min(100%, 560px); height: auto; overflow: visible; margin-bottom: 1rem; font-family: var(--font-mono); }
-    .pass text { font-size: 20px; fill: var(--text-muted); text-anchor: middle; }
-    .pass .wire { stroke: var(--rule); stroke-width: 1.5; }
-    .pass .ring { fill: none; stroke: var(--accent); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; opacity: 0; }
-
-    .idea { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem clamp(3rem, 7vw, 6rem); align-items: center; padding: 4rem 0; border-top: 1px solid var(--rule); }
-    .idea h2 { font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 700; line-height: 1.2; margin-bottom: 1rem; text-wrap: balance; }
-    .words p { font-size: 1rem; line-height: 1.8; color: var(--text); max-width: 34rem; margin-bottom: 1rem; }
-    .words p:last-child { margin-bottom: 0; }
-
-    .cap { font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 1rem; }
-    .row { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; align-items: center; padding: 0.6rem 0; font-family: var(--font-mono); font-size: 0.9rem; }
-    .b { display: flex; align-items: center; gap: 0.7rem; padding-right: 3.2rem; font-variant-numeric: tabular-nums; }
-    .b i { flex: 0 0 max(2px, calc(var(--v) * 1%)); height: 10px; border-radius: 0 4px 4px 0; background: var(--accent); transition: flex-basis 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
-    .wait .b i { flex-basis: 0; }
-
-    /* The two things to play with */
-    .play button { font-size: 0.95rem; font-weight: 500; color: var(--text); background: none; border: 0; border-bottom: 2px solid var(--accent); padding: 0.5rem 0; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
-    .play button:hover { color: var(--accent); }
-    .play button[aria-pressed="false"] { color: var(--text-muted); border-bottom-color: transparent; }
-    .ask { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-bottom: 1.2rem; }
+    /* The spreadsheet and the guessing game */
     .sheet { width: 100%; border-collapse: collapse; font-size: clamp(0.78rem, 1.2vw, 0.95rem); }
     .sheet th, .sheet td { text-align: left; font-weight: 400; padding: 0.8rem 1rem 0.8rem 0; border-top: 1px solid var(--rule); }
     .sheet th { color: var(--text-muted); border-top: 0; }
     .sheet span { display: inline-block; transition: opacity 0.7s ease, filter 0.7s ease, color 0.7s ease; }
     .sheet .gone span { opacity: 0.35; color: var(--accent); filter: blur(5px); }
-    .reply { font-size: 0.95rem; line-height: 1.75; padding-top: 1rem; border-top: 1px solid var(--rule); min-height: 6.2rem; }
-    .play .quiet { font-size: 0.8rem; line-height: 1.7; color: var(--text-muted); }
     .rule-said { font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.8; }
     .rule-said b { font-weight: 500; }
     .verdict { font-size: 1.15rem; font-weight: 500; line-height: 1.4; }
@@ -70,43 +37,20 @@
     .score { display: flex; flex-wrap: wrap; gap: 9px; min-height: 11px; margin-bottom: 0.5rem; }
     .s { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--line-dash); }
     .s.hot { background: var(--accent); border-color: var(--accent); }
-
-    .todo { padding-left: 1.6rem; }
-    .todo li { font-size: 1rem; line-height: 1.7; padding: 0.35rem 0 0.35rem 0.4rem; }
-    .todo li::marker { color: var(--accent-ink); }
-    .take { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
-    .take .line { font-size: 1rem; line-height: 1.75; margin-bottom: 0.4rem; }
-
-    .fine { padding-top: 2rem; border-top: 1px solid var(--rule); font-family: var(--font-mono); font-size: 0.85rem; line-height: 1.75; color: var(--text-muted); }
-    .fine h2 { font-size: 1.2rem; color: var(--text); font-family: var(--font-display); margin-bottom: 0.6rem; }
-    .fine p { max-width: 62rem; margin-bottom: 1rem; }
-    .fine a { color: var(--text); border-bottom: 1px solid var(--accent); }
-    summary { cursor: pointer; color: var(--text); font-weight: 500; padding: 0.5rem 0; }
-    .fine table { width: 100%; max-width: 62rem; border-collapse: collapse; line-height: 1.5; margin: 0.4rem 0 1rem; }
-    .fine th, .fine td { text-align: left; vertical-align: top; padding: 0.55rem 0.8rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
-    .fine th { font-weight: 500; color: var(--text); }
-
-    @media (max-width: 900px) {
-      .idea { grid-template-columns: minmax(0, 1fr); padding: 3rem 0; }
-      .open { padding-bottom: 3rem; }
-      .pass text { font-size: 28px; }
-      .fine table { font-size: 0.75rem; }
-    }
+    .said { font-size: 0.95rem; line-height: 1.75; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 
     /* The opening: the rule arrives, the why falls away. It plays twice, then rests. */
     .pass .rule { transform: translateX(560px); }
     .pass .why { transform: translate(300px, 60px); opacity: 0.45; }
-    @media (prefers-reduced-motion: reduce) { .b i, .sheet span, .play button { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .sheet span { transition: none; } }
     @media (prefers-reduced-motion: no-preference) {
       .pass .rule { animation: rule 6s cubic-bezier(0.5, 0, 0.3, 1) 2; }
       .pass .why { animation: why 6s linear 2; }
       .pass .ring { animation: ring 6s ease-out 2; }
-      .flash { animation: flash 0.35s ease; }
     }
     @keyframes rule { 0% { transform: none; opacity: 0; } 8%, 14% { transform: none; opacity: 1; } 58%, 100% { transform: translateX(560px); opacity: 1; } }
     @keyframes why { 0% { transform: none; opacity: 0; } 8%, 14% { transform: none; opacity: 1; } 36% { transform: translate(235px, 4px); opacity: 1; } 56%, 100% { transform: translate(300px, 60px); opacity: 0.45; } }
     @keyframes ring { 0%, 56% { opacity: 0; transform: scale(0.5); } 58% { opacity: 0.9; } 76%, 100% { opacity: 0; transform: scale(2.2); } }
-    @keyframes flash { from { opacity: 0; } }
   </style>
 </head>
 <body>
@@ -170,6 +114,7 @@
 <h2>Without the why, you’re guessing.</h2>
 <p>What if the real reason was a program that crashes on the @ sign? Same rule, but now the phone numbers should stay.</p>
 <p>When both reasons are equally likely, nobody beats half. Not you, and not a smarter model. Give it a try.</p>
+<div class="cta"><a href="what-a-smarter-model-cant-fix.html">More: what a smarter model can’t fix</a></div>
 </div>
 <div class="play" id="game">
 <p class="rule-said">You are the agent. The rule: <b>leave out the email column.</b><br>The file has phone numbers too. <span class="told accent"></span></p>
@@ -184,9 +129,30 @@
 
 <section class="idea">
 <div class="words">
+<h2>The rule’s words come first.</h2>
+<p>Another rule: count a repeated order once within a file. The why: after a network drop, the tills send the same orders again.</p>
+<p>A repeat can land in a second file. Opus saw that and said so. It still counted the order twice, every time, with the why or without it. The rule said “within a file”.</p>
+<p>So there is an order. What the rule says comes first, and the why only fills the gaps. If a rule has a limit you didn’t mean, fix the words.</p>
+</div>
+<div class="wait-me">
+<p class="cap">The repeat in a second file: how often Opus said it would be counted twice, and how often it handled it</p>
+<p class="grp">The rule</p>
+<div class="row"><span>Said so</span><div class="b"><i style="--v:100"></i>100%</div></div>
+<div class="row"><span>Handled it</span><div class="b"><i style="--v:0"></i>0%</div></div>
+<p class="grp">The rule + why</p>
+<div class="row"><span>Said so</span><div class="b"><i style="--v:77"></i>77%</div></div>
+<div class="row"><span>Handled it</span><div class="b"><i style="--v:0"></i>0%</div></div>
+<p class="said">“Repeated order ids are only ignored within a single file, as the rule says, so the same id in two files counts twice.”</p>
+<p class="cap" style="margin:0.4rem 0 0">From one of Opus’s replies.</p>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
 <h2>So write the why down.</h2>
 <p>A rule covers what you thought of. The why helps with what you didn’t.</p>
 <p>It isn’t magic: across five rules, Opus used the why about half the time, and Haiku rarely. But a smarter model gets more out of it, and it can’t guess what only you know.</p>
+<div class="cta"><a href="what-to-put-in-a-handoff-note.html">Next: what to put in a handoff note</a></div>
 </div>
 <div>
 <ol class="todo">
@@ -214,6 +180,7 @@
 </tbody></table>
 <p>Reasons kept in the note, from the cheapest model to the strongest: how something works 43%, 97%, 100%, 100%; what went wrong last time 0%, 20%, 20%, 95%.</p>
 <p>Phone numbers, Haiku: with the rule only, 25 runs left them in silently and 4 left them in and said so. With the why, 1 stayed silent, 20 said so and 9 took them out. Opus: with the rule only, all 30 left them in and said so. With the why, all 30 took them out.</p>
+<p>The repeated order, counted from the replies, each one read. Opus wrote that a repeat in a second file would be counted twice in 30 of 30 replies with the rule only and in 23 of 30 with the why; one more reply named the limit without saying what follows from it. Haiku did in 16 of 29 and in 15 of 30. Neither model handled it once. This is one rule, so take the order of words and reasons as a lead.</p>
 <p>Right answers across two opposite reasons: 50% for every model with the rule only. With the why, and 95% intervals for run-to-run variation: Haiku 53% (51 to 55), Opus 74% (71 to 76), Opus thinking harder 71% (66 to 76, 8 runs per version). Five handoffs in a row: Haiku’s notes kept 86% of the reasons and Opus’s kept all of them (I had guessed 40% for Haiku). That was 20 chains with Haiku and 8 with Opus; every rule survived. Short against long notes: Opus handled 7 of 16 cases with a short note and 1 of 16 with a long one.</p>
 </details>
 <p>Further reading: <a href="https://arxiv.org/abs/1711.02827" target="_blank" rel="noopener">Inverse Reward Design</a> argues that a goal you give a machine is only a clue to what you want, and <a href="https://arxiv.org/abs/2612.21020" target="_blank" rel="noopener">CommAudit</a> tracks how instructions change as agents pass them along.</p>
@@ -232,17 +199,11 @@
   </main>
 
   <script src="../script.js"></script>
+  <script src="blog.js"></script>
   <script>
     (function () {
       'use strict';
       var $ = function (s, r) { return (r || document).querySelector(s); };
-      function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
-
-      // Pictures light up the first time they are on screen
-      var seen = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('wait'); seen.unobserve(e.target); } });
-      }, { threshold: 0.3 });
-      document.querySelectorAll('.wait-me').forEach(function (p) { p.classList.add('wait'); seen.observe(p); });
 
       // The rule with and without its reason
       var swap = $('#swap'), tabs = swap.querySelectorAll('button'), reply = $('.reply', swap);
@@ -278,13 +239,6 @@
         deal();
       });
       deal();
-
-      var copy = $('#steal button');
-      copy.addEventListener('click', function () {
-        navigator.clipboard.writeText($('#steal .line').textContent).then(function () {
-          copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy this line'; }, 1600);
-        });
-      });
     })();
   </script>
 </body>
