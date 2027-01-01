@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme.js"></script>
+
+  <title>People are positive by nature | BB.STYLE</title>
+  <meta name="description" content="If someone is unhappy every day, I think they are heading the wrong way. I checked that idea against the research.">
+  <link rel="canonical" href="https://bb.style/blog/positive-by-nature.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bb.style/blog/positive-by-nature.html">
+  <meta property="og:title" content="People are positive by nature.">
+  <meta property="og:description" content="If someone is unhappy every day, I think they are heading the wrong way. I checked that idea against the research.">
+  <meta property="og:image" content="https://bb.style/blog/positive-by-nature.png">
+  <meta property="og:site_name" content="BB.STYLE">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="blog.css">
+  <style>
+    /* Everyday mood: a little above neutral, with dips */
+    .mood { display: block; width: 100%; max-width: 520px; height: auto; font-family: var(--font-mono); }
+    .mood text { font-size: 15px; fill: var(--text-muted); }
+    .mood path { fill: none; stroke: var(--line-dash); stroke-width: 1.5; }
+    .mood .usual { stroke-dasharray: 2 6; }
+    .mood .day { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; transition: stroke-dashoffset 2s ease; }
+    .wait .day { stroke-dashoffset: 1; }
+    @media (max-width: 900px) { .mood text { font-size: 20px; } }
+
+    /* Two columns: the same thing, seen twice */
+    .two { display: grid; grid-template-columns: 1fr 1fr; }
+    .two div { padding-right: 1.2rem; }
+    .two div + div { padding: 0 0 0 1.2rem; border-left: 1px solid var(--rule); }
+    .two h3 { font-size: 1.3rem; margin-bottom: 0.8rem; }
+    .two p { font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.7rem; }
+
+    /* Two questions, four answers. Without scripts all four are listed. */
+    #ask .ask { margin-bottom: 0.8rem; }
+    #ask .reply { margin-bottom: 1rem; }
+    #ask .reply p + p { margin-top: 1rem; }
+    #ask .reply b { display: block; font-size: 1.15rem; font-weight: 500; margin-bottom: 0.3rem; }
+
+    /* The opening: a spark rides over the bumps to where it wants to go. It plays twice, then rests. */
+    .pass .go { offset-path: path('M60 110C130 110 150 100 200 100S250 124 290 124S350 84 420 84S480 104 520 104S600 50 740 50'); offset-rotate: 0deg; offset-distance: 100%; }
+    @media (prefers-reduced-motion: reduce) { .mood .day { transition: none; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .pass .go { animation: go 6s cubic-bezier(0.4, 0, 0.3, 1) 2; }
+      .pass .ring { animation: ring 6s ease-out 2; }
+    }
+    @keyframes go { 0% { offset-distance: 0%; opacity: 0; } 8%, 12% { offset-distance: 0%; opacity: 1; } 62%, 100% { offset-distance: 100%; opacity: 1; } }
+    @keyframes ring { 0%, 60% { opacity: 0; transform: scale(0.5); } 62% { opacity: 0.9; } 80%, 100% { opacity: 0; transform: scale(2.2); } }
+  </style>
+</head>
+<body>
+
+  <div class="bg-animation" aria-hidden="true">
+    <div class="bg-texture"></div>
+    <div class="bg-grid"></div>
+    <canvas id="nn-canvas"></canvas>
+    <div class="bg-glow"></div>
+  </div>
+
+  <a href="../blog.html" class="back-link">← Blog</a>
+
+  <main class="page">
+    <article>
+<header class="open">
+<svg class="pass" viewBox="0 0 800 160" role="img" aria-label="A spark travels a road with two dips in it and arrives where it wants to go.">
+<defs><radialGradient id="g1"><stop offset="0" stop-color="#e8a317" stop-opacity=".6"/><stop offset=".4" stop-color="#e8a317" stop-opacity=".16"/><stop offset="1" stop-color="#e8a317" stop-opacity="0"/></radialGradient></defs>
+<path class="wire" fill="none" d="M60 110C130 110 150 100 200 100S250 124 290 124S350 84 420 84S480 104 520 104S600 50 740 50"/>
+<text x="290" y="156">a bump</text><text x="640" y="24">what you want</text>
+<circle class="ring" cx="740" cy="50" r="24"/>
+<g class="go"><circle r="46" fill="url(#g1)"/><circle r="9" fill="#e8a317"/><circle r="4" fill="#fff"/></g>
+</svg>
+<div class="kicker">Blog · January 1, 2027</div>
+<h1 class="page-title">People are positive by nature<span class="accent">.</span></h1>
+<div class="desc"><p>If someone is unhappy every day, I think they are heading the wrong way. I checked that idea against the research.</p></div>
+</header>
+
+<section class="idea">
+<div class="words">
+<h2>We start a little above zero.</h2>
+<p>Here is something I noticed lately. Underneath, people are positive. When someone near me is negative and unhappy every day, I don’t think that is who they are. I think they are going the wrong way.</p>
+<p>By the right way I mean only one thing: toward a goal they truly want and would call their own.</p>
+<p>Psychologists have a name for the first half. When nothing much is happening, people tend to feel mildly good, not neutral. It shows up in nearly every country, even where life is very hard.</p>
+</div>
+<div class="wait-me">
+<p class="cap">The idea, drawn by hand. Not data.</p>
+<svg class="mood" viewBox="0 0 520 220" role="img" aria-label="A line for everyday mood. It runs a little above neutral, dips below it twice, and comes back up each time.">
+<path d="M0 150H520"/><path class="usual" d="M0 100H520"/>
+<path class="day" pathLength="1" d="M0 102C30 92 50 108 80 98S120 180 150 180S190 96 225 98S290 84 320 100S350 168 375 168S415 92 445 96S495 106 520 94"/>
+<text x="0" y="74">where we usually are</text><text x="0" y="174">neutral</text><text x="150" y="208" text-anchor="middle">a bad day</text>
+</svg>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>When the goal is yours, the bumps get smaller.</h2>
+<p>Researchers split goals by the reason behind them. Some you want to do. Some you feel you have to do. The difference runs through everything after that.</p>
+<p>People with goals of their own keep trying longer, get there more often, and gain more from it when they do. They also report fewer obstacles on the way.</p>
+<p>The hard part is knowing which is which. We often can’t see our own motives, so we pick goals that don’t fit us. Someone on the wrong road may be the last to know.</p>
+</div>
+<div>
+<p class="cap">What the studies found</p>
+<div class="two">
+<div><h3>I want to</h3><p>More progress.</p><p>Temptations pull less.</p><p>Fewer moments of “should I quit?”</p></div>
+<div><h3>I have to</h3><p>No link to progress.</p><p>More obstacles in sight.</p><p>More moments of “should I quit?”, and with them more signs of depression.</p></div>
+</div>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>Bad feelings are fuel. Fuel has no direction.</h2>
+<p>I put it this way at first: on the right road, bad feelings turn into drive. There is a theory for that. A bad feeling says you are moving slower than you hoped, and it pushes you to try harder.</p>
+<p>So feeling bad doesn’t prove the road is wrong. It can mean you care and you are behind.</p>
+<p>But look at what anger did in the lab. It helped people solve hard puzzles. It also made them cheat more for prizes. The push is real. Where it takes you depends on where you were pointed.</p>
+</div>
+<div>
+<p class="cap">Angry people, compared with people in a neutral mood</p>
+<div class="two">
+<div><h3>Hard puzzles</h3><p>They solved more of them.</p></div>
+<div><h3>A game with prizes</h3><p>They cheated more, and took more prizes they hadn’t earned.</p></div>
+</div>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>Two questions, not one.</h2>
+<p>That changed my idea. I was asking only about direction. There is a second question: is it moving?</p>
+<p>Across 85 studies, doing well at a goal and feeling well go together, and the link is stronger for making progress than for arriving. The good part is the moving.</p>
+<p>And a goal can be truly yours and still be closed. Then holding on can hurt. People who are able to let go do a little better. People who find the next thing they want do better still.</p>
+</div>
+<div class="play" id="ask">
+<p class="cap">Think of one goal you are working on.</p>
+<div class="controls" hidden>
+<div class="ask" role="group" aria-label="Whose goal is it?"><button type="button" aria-pressed="true">It’s mine</button><button type="button" aria-pressed="false">It’s someone else’s</button></div>
+<div class="ask" role="group" aria-label="Is it moving?"><button type="button" aria-pressed="true">It’s moving</button><button type="button" aria-pressed="false">It’s stuck</button></div>
+</div>
+<div class="reply" aria-live="polite">
+<p><b>Yours, and moving.</b>Bad days will still come. They should pass. Keep going.</p>
+<p><b>Yours, but stuck.</b>It hurts because you care. Try another route first. If the road is closed for good, look for the next thing you want.</p>
+<p><b>Not yours, but moving.</b>The hard one to spot. It looks like success from outside. Ask what you would do if nobody were watching.</p>
+<p><b>Not yours, and stuck.</b>Pushing harder won’t fix this one. Ask whose goal it was to begin with.</p>
+</div>
+<p class="quiet">The four answers are my reading, not a test.</p>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>So I ask. I don’t judge.</h2>
+<p>I can’t tell from outside that someone is going the wrong way. In one small study, people with depression had as many goals as anyone, and the goals mattered to them just as much. What they had less of was the belief that they would get there.</p>
+<p>Sometimes the road is right and the hope is missing. Sometimes it is an illness, a loss, or a hard year, and has nothing to do with goals.</p>
+<p>I still believe people are positive underneath. That is why a long unhappy stretch is worth a question, and not a label.</p>
+</div>
+<div>
+<p class="cap">What I would ask a friend, or myself</p>
+<ol class="todo">
+<li>Whose goal is this?</li>
+<li>Is any part of it moving?</li>
+<li>Do you still believe you can get there?</li>
+<li>If this road is closed, what else do you want?</li>
+</ol>
+</div>
+</section>
+
+<section class="fine">
+<h2>The fine print</h2>
+<p>This is a personal idea held up against published papers, found through PubMed and web search. For most of them only the abstract or a summary was read, not the full paper. The links are below, so you can check.</p>
+<p>What this doesn’t show: that a wrong goal is what makes a given person unhappy. Most of these studies find things that go together. It can also run the other way: a low mood makes any goal look worse. “Positive by nature” here means a mild everyday good mood, on average. It does not mean that everyone has it, or that people are good.</p>
+<p>Depression is an illness, not a wrong turn. Twin studies put about 37% of the differences in risk down to genes. If a low mood lasts for weeks, talk to a doctor, not to a blog post.</p>
+<p>A happy life and a meaningful one are not quite the same either. In a survey of 397 adults, people with more meaning in their lives also reported more worry and stress. The right road may not always feel good.</p>
+<details>
+<summary>The papers, one by one</summary>
+<table>
+<tr><th>Point</th><th>Paper</th><th>What it found</th></tr>
+<tr><td>A little above zero</td><td><a href="https://doi.org/10.1177/1088868314544467" target="_blank" rel="noopener">Diener and others, 2015</a></td><td>A review. Mild good mood is the usual state in nearly all nations. That it evolved is their hypothesis, not yet shown.</td></tr>
+<tr><td>Goals of your own</td><td><a href="https://doi.org/10.1037/0022-3514.76.3.482" target="_blank" rel="noopener">Sheldon and Elliot, 1999</a></td><td>More lasting effort, more success, and more well-being from success, in three sets of data followed over time.</td></tr>
+<tr><td>Want to, have to</td><td><a href="https://doi.org/10.1111/j.1467-6494.2008.00519.x" target="_blank" rel="noopener">Koestner and others, 2008</a></td><td>Three studies and a meta-analysis: wanting to goes with progress, having to does not.</td></tr>
+<tr><td>Smaller bumps</td><td><a href="https://doi.org/10.1037/pspp0000045" target="_blank" rel="noopener">Milyavskaya and others, 2015</a></td><td>Want-to goals: less pull from temptation, fewer obstacles. Have-to goals: more of both noticed.</td></tr>
+<tr><td>“Should I quit?”</td><td><a href="https://doi.org/10.1111/jopy.12296" target="_blank" rel="noopener">Holding and others, 2017</a></td><td>425 students over a semester. Have-to goals went with more of these crises, and the crises with symptoms of depression.</td></tr>
+<tr><td>Not knowing your own goals</td><td><a href="https://doi.org/10.1177/1088868314538549" target="_blank" rel="noopener">Sheldon, 2014</a></td><td>A review. Picking goals that fit you is a skill, and a hard one.</td></tr>
+<tr><td>Feelings as a speed reading</td><td><a href="https://doi.org/10.1037/0033-295X.97.1.19" target="_blank" rel="noopener">Carver and Scheier, 1990</a></td><td>A theory: feeling bad means slower than expected, feeling good means faster.</td></tr>
+<tr><td>Anger as fuel</td><td><a href="https://doi.org/10.1037/pspa0000350" target="_blank" rel="noopener">Lench and others, 2024</a></td><td>Anger helped on tasks with a challenge, and raised cheating. One of its studies was later corrected.</td></tr>
+<tr><td>Moving and arriving</td><td><a href="https://doi.org/10.1007/s10902-013-9493-0" target="_blank" rel="noopener">Klug and Maier, 2015</a></td><td>108 samples from 85 studies, overall correlation 0.43. Stronger for progress than for arriving.</td></tr>
+<tr><td>Letting go</td><td><a href="https://doi.org/10.1111/jopy.12492" target="_blank" rel="noopener">Barlow and others, 2020</a></td><td>31 samples. Links to quality of life are small: 0.08 for letting go, 0.19 for taking up a new goal. In people at risk of depression, letting go went with slightly more symptoms, not fewer.</td></tr>
+<tr><td>Goals in depression</td><td><a href="https://doi.org/10.1037/a0023665" target="_blank" rel="noopener">Dickson and others, 2011</a></td><td>23 people with depression, 26 without. Same number of goals, same importance, less hope of reaching them.</td></tr>
+<tr><td>Genes and depression</td><td><a href="https://doi.org/10.1176/appi.ajp.157.10.1552" target="_blank" rel="noopener">Sullivan and others, 2000</a></td><td>Meta-analysis of five twin studies: 37% (95% interval 31 to 42).</td></tr>
+<tr><td>Happy and meaningful</td><td><a href="https://doi.org/10.1080/17439760.2013.830764" target="_blank" rel="noopener">Baumeister and others, 2013</a></td><td>Worry and stress went with more meaning and less happiness.</td></tr>
+</table>
+</details>
+<p>What I’d like to look at next: one study followed teenage girls for 19 months, and those who started out lower became better at letting go of goals they couldn’t reach, and then felt better (<a href="https://doi.org/10.1037/a0015172" target="_blank" rel="noopener">Wrosch and Miller, 2009</a>). Maybe a low mood is not only a sign of the wrong road. Maybe it is part of how we turn.</p>
+</section>
+    </article>
+
+    <nav class="links nav-foot" aria-label="Pages">
+      <a href="../blog.html">Blog</a>
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../experience.html">Experience</a>
+    </nav>
+    <div class="contact">
+      Find me <a href="mailto:i@bb.style">Email</a> | <a href="https://www.linkedin.com/in/bihan-q-9a5517250/" target="_blank" rel="noopener">LinkedIn</a> | <a href="https://github.com/B-cmd-alt" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script src="blog.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      // Two questions: each answer picked, one of the four readings stays
+      var box = document.getElementById('ask'), groups = box.querySelectorAll('.ask'), reply = box.querySelector('.reply'), lines = reply.children, pick = [0, 0];
+      function show() { for (var i = 0; i < 4; i++) lines[i].hidden = i !== pick[0] * 2 + pick[1]; }
+      groups.forEach(function (g, q) {
+        g.querySelectorAll('button').forEach(function (b, n, all) {
+          b.addEventListener('click', function () {
+            pick[q] = n;
+            all.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+            show(); flash(reply);
+          });
+        });
+      });
+      box.querySelector('.controls').hidden = false;
+      show();
+    })();
+  </script>
+</body>
+</html>
