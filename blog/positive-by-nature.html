@@ -24,21 +24,25 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="blog.css">
   <style>
-    /* Everyday mood: a little above neutral, with dips */
-    .mood { display: block; width: 100%; max-width: 520px; height: auto; font-family: var(--font-mono); }
-    .mood text { font-size: 15px; fill: var(--text-muted); }
-    .mood path { fill: none; stroke: var(--line-dash); stroke-width: 1.5; }
-    .mood .usual { stroke-dasharray: 2 6; }
-    .mood .day { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; transition: stroke-dashoffset 2s ease; }
-    .wait .day { stroke-dashoffset: 1; }
-    @media (max-width: 900px) { .mood text { font-size: 20px; } }
+    /* Drawings: text at 15px beside the words, larger where the page is one column */
+    .draw { display: block; width: 100%; max-width: 520px; height: auto; font-family: var(--font-mono); }
+    .draw text { font-size: 15px; fill: var(--text-muted); }
+    .draw .on { fill: var(--text); }
+    .draw path { fill: none; stroke: var(--line-dash); stroke-width: 1.5; }
+    .draw .hot { stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; transition: stroke-dashoffset 1.2s ease; }
+    .wait .hot { stroke-dashoffset: 1; }
+    .draw .dash { stroke-dasharray: 5 6; }
+    .draw .dot { fill: var(--accent); }
+    .draw .out { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+    @media (max-width: 900px) { .draw text { font-size: 20px; } }
 
-    /* Two columns: the same thing, seen twice */
-    .two { display: grid; grid-template-columns: 1fr 1fr; }
-    .two div { padding-right: 1.2rem; }
-    .two div + div { padding: 0 0 0 1.2rem; border-left: 1px solid var(--rule); }
-    .two h3 { font-size: 1.3rem; margin-bottom: 0.8rem; }
-    .two p { font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.7rem; }
+    /* Links between two things: to the right of the middle line is more of it, to the left is less */
+    .lk { display: grid; grid-template-columns: 7rem 1fr 3.4rem; gap: 1rem; align-items: center; padding: 0.35rem 0; font-family: var(--font-mono); font-size: 0.9rem; }
+    .lk div { position: relative; height: 1.5rem; background: linear-gradient(var(--line-dash), var(--line-dash)) center / 1px 100% no-repeat; }
+    .lk i { position: absolute; top: 7px; height: 10px; background: var(--accent); transition: scale 0.9s ease; }
+    .lk.q i { background: var(--text-muted); }
+    .lk b { font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
+    .wait .lk i { scale: 0 1; }
 
     /* Two questions, four answers. Without scripts all four are listed. */
     #ask .ask { margin-bottom: 0.8rem; }
@@ -48,7 +52,7 @@
 
     /* The opening: a spark rides over the bumps to where it wants to go. It plays twice, then rests. */
     .pass .go { offset-path: path('M60 110C130 110 150 100 200 100S250 124 290 124S350 84 420 84S480 104 520 104S600 50 740 50'); offset-rotate: 0deg; offset-distance: 100%; }
-    @media (prefers-reduced-motion: reduce) { .mood .day { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .draw .hot, .lk i { transition: none; } }
     @media (prefers-reduced-motion: no-preference) {
       .pass .go { animation: go 6s cubic-bezier(0.4, 0, 0.3, 1) 2; }
       .pass .ring { animation: ring 6s ease-out 2; }
@@ -88,31 +92,89 @@
 <h2>We start a little above zero.</h2>
 <p>Here is something I noticed lately. Underneath, people are positive. When someone near me is negative and unhappy every day, I don’t think that is who they are. I think they are going the wrong way.</p>
 <p>By the right way I mean only one thing: toward a goal they truly want and would call their own.</p>
-<p>Psychologists have a name for the first half. When nothing much is happening, people tend to feel mildly good, not neutral. It shows up in nearly every country, even where life is very hard.</p>
+<p>The first half shows up in the numbers. Ask people all over the world about yesterday, and good feelings come up about twice as often as bad ones.</p>
 </div>
 <div class="wait-me">
-<p class="cap">The idea, drawn by hand. Not data.</p>
-<svg class="mood" viewBox="0 0 520 220" role="img" aria-label="A line for everyday mood. It runs a little above neutral, dips below it twice, and comes back up each time.">
-<path d="M0 150H520"/><path class="usual" d="M0 100H520"/>
-<path class="day" pathLength="1" d="M0 102C30 92 50 108 80 98S120 180 150 180S190 96 225 98S290 84 320 100S350 168 375 168S415 92 445 96S495 106 520 94"/>
-<text x="0" y="74">where we usually are</text><text x="0" y="174">neutral</text><text x="150" y="208" text-anchor="middle">a bad day</text>
-</svg>
+<p class="cap">Adults worldwide who felt this during a lot of the day before, 2025</p>
+<p class="grp">Good</p>
+<div class="row"><span>Smiled</span><div class="b"><i style="--v:72"></i>72%</div></div>
+<div class="row"><span>Enjoyment</span><div class="b"><i style="--v:70"></i>70%</div></div>
+<p class="grp">Bad</p>
+<div class="row"><span>Worry</span><div class="b"><i style="--v:38"></i>38%</div></div>
+<div class="row"><span>Stress</span><div class="b"><i style="--v:36"></i>36%</div></div>
+<div class="row"><span>Sadness</span><div class="b"><i style="--v:26"></i>26%</div></div>
+<div class="row"><span>Anger</span><div class="b"><i style="--v:23"></i>23%</div></div>
 </div>
 </section>
 
 <section class="idea">
 <div class="words">
-<h2>When the goal is yours, the bumps get smaller.</h2>
-<p>Researchers split goals by the reason behind them. Some you want to do. Some you feel you have to do. The difference runs through everything after that.</p>
-<p>People with goals of their own keep trying longer, get there more often, and gain more from it when they do. They also report fewer obstacles on the way.</p>
-<p>The hard part is knowing which is which. We often can’t see our own motives, so we pick goals that don’t fit us. Someone on the wrong road may be the last to know.</p>
+<h2>People with a direction feel less low.</h2>
+<p>Psychologists measure this with plain statements like “I have a sense of direction and purpose in my life.”</p>
+<p>In 2026 a team put together 72 groups of people from 39 countries, 531,038 people in all. In 71 of the 72, those with more sense of purpose had fewer signs of depression.</p>
+<p>It doesn’t say which comes first. But the pattern holds nearly everywhere they looked, in richer and poorer countries alike.</p>
 </div>
-<div>
-<p class="cap">What the studies found</p>
-<div class="two">
-<div><h3>I want to</h3><p>More progress.</p><p>Temptations pull less.</p><p>Fewer moments of “should I quit?”</p></div>
-<div><h3>I have to</h3><p>No link to progress.</p><p>More obstacles in sight.</p><p>More moments of “should I quit?”, and with them more signs of depression.</p></div>
+<div class="wait-me">
+<p class="cap">Each dot is one group of people. Filled: more purpose went with fewer signs of depression.</p>
+<svg class="draw" viewBox="0 0 520 250" role="img" aria-label="72 dots in six rows of twelve. 71 are filled and one is hollow.">
+<defs><pattern id="d" width="42" height="40" patternUnits="userSpaceOnUse"><circle class="dot" cx="16" cy="20" r="11"/></pattern></defs>
+<rect width="504" height="200" fill="url(#d)"/><rect y="200" width="462" height="40" fill="url(#d)"/><circle class="out" cx="478" cy="220" r="10"/>
+</svg>
+<p class="cap">71 of 72. The hollow one, from cities in India, leaned the same way but too weakly to be sure.</p>
 </div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>But it has to be your own goal.</h2>
+<p>Researchers split goals by the reason behind them. Some you want to do. Some you feel you have to do. A 2025 review pulled together 77 studies.</p>
+<p>Wanting to goes with progress and with feeling well. Having to doesn’t go with progress. It goes with feeling bad.</p>
+<p>The hard part is knowing which is which. We often can’t see our own motives, so we pick goals that don’t fit. Someone on the wrong road may be the last to know.</p>
+</div>
+<div class="wait-me">
+<p class="cap">How strongly each reason goes with three things. Right means more of it, left means less. 1 would be a perfect match.</p>
+<p class="grp">Progress</p>
+<div class="lk"><span>I want to</span><div><i style="left:50%;width:40.0%"></i></div><b>+0.28</b></div>
+<div class="lk q"><span>I have to</span><div><i style="left:47.1%;width:2.9%"></i></div><b>−0.02</b></div>
+<p class="grp">Feeling well</p>
+<div class="lk"><span>I want to</span><div><i style="left:50%;width:45.7%"></i></div><b>+0.32</b></div>
+<div class="lk q"><span>I have to</span><div><i style="left:32.9%;width:17.1%"></i></div><b>−0.12</b></div>
+<p class="grp">Feeling bad</p>
+<div class="lk"><span>I want to</span><div><i style="left:35.7%;width:14.3%"></i></div><b>−0.10</b></div>
+<div class="lk q"><span>I have to</span><div><i style="left:50%;width:40.0%"></i></div><b>+0.28</b></div>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>A better goal that isn’t yours still loses.</h2>
+<p>This one is an experiment. In 2026, researchers asked 470 people to reflect on their year. Half then wrote their own goals. For the other half, an AI wrote the goals from the same kind of reflection.</p>
+<p>The AI’s goals were better written: clearer, easier to measure. But people felt less that the goals were theirs. Two weeks later they had done less about them.</p>
+<p>How well the goal was written didn’t explain that. Whose it was did, in part.</p>
+</div>
+<div class="wait-me">
+<p class="cap">People who had acted on at least two of their three goals, two weeks later</p>
+<div class="row"><span>My own</span><div class="b"><i style="--v:73"></i>73%</div></div>
+<div class="row"><span>From AI</span><div class="b"><i style="--v:47"></i>47%</div></div>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>The right road still has bumps.</h2>
+<p>I said that on the right road the bad moments are small and they pass. A 2024 study asked 303 people how they felt, three times a day for eight days.</p>
+<p>People with more purpose were less stressed overall. Yet in the very moments they felt most driven, they were slightly more stressed than usual.</p>
+<p>Both are true at once. Doing what matters to you is a bit stressful while you do it, and a life full of it is calmer.</p>
+</div>
+<div class="wait-me">
+<p class="cap">The idea, drawn by hand, with the slopes made steeper so you can see them</p>
+<svg class="draw" viewBox="0 0 520 320" role="img" aria-label="Five short lines, one per person. Each rises a little: more purpose in the moment, more stress. Together they step down from left to right: people with more purpose have less stress.">
+<path d="M30 20V270H510"/><path class="dash" d="M50 70L500 236"/>
+<path class="hot" pathLength="1" d="M50 90L120 66"/><path class="hot" pathLength="1" d="M140 124L210 100"/><path class="hot" pathLength="1" d="M230 158L300 134"/><path class="hot" pathLength="1" d="M320 192L390 168"/><path class="hot" pathLength="1" d="M410 226L480 202"/>
+<text x="42" y="30">more stress</text><text x="510" y="300" text-anchor="end">more purpose →</text>
+<text class="on" x="510" y="92" text-anchor="end">each line: one person,</text><text class="on" x="510" y="116" text-anchor="end">moment to moment</text>
+<text x="50" y="222">dashed: from one</text><text x="50" y="246">person to the next</text>
+</svg>
 </div>
 </section>
 
@@ -120,24 +182,62 @@
 <div class="words">
 <h2>Bad feelings are fuel. Fuel has no direction.</h2>
 <p>I put it this way at first: on the right road, bad feelings turn into drive. There is a theory for that. A bad feeling says you are moving slower than you hoped, and it pushes you to try harder.</p>
-<p>So feeling bad doesn’t prove the road is wrong. It can mean you care and you are behind.</p>
-<p>But look at what anger did in the lab. It helped people solve hard puzzles. It also made them cheat more for prizes. The push is real. Where it takes you depends on where you were pointed.</p>
+<p>But look at what anger did in the lab. It helped people solve hard puzzles. It also made them cheat more for prizes.</p>
+<p>The push is real. Where it takes you depends on where you were pointed.</p>
 </div>
-<div>
-<p class="cap">Angry people, compared with people in a neutral mood</p>
-<div class="two">
-<div><h3>Hard puzzles</h3><p>They solved more of them.</p></div>
-<div><h3>A game with prizes</h3><p>They cheated more, and took more prizes they hadn’t earned.</p></div>
-</div>
+<div class="wait-me">
+<p class="cap">What people did when angry, compared with a neutral mood</p>
+<svg class="draw" viewBox="0 0 520 250" role="img" aria-label="Anger splits two ways. Given a hard puzzle, people solved more. Given a game with prizes, they cheated more.">
+<path class="hot" pathLength="1" d="M90 125C170 125 170 55 250 55"/><path class="hot" pathLength="1" d="M90 125C170 125 170 195 250 195"/>
+<circle class="dot" cx="80" cy="125" r="11"/><text class="on" x="80" y="164" text-anchor="middle">anger</text>
+<circle class="out" cx="258" cy="55" r="7"/><circle class="out" cx="258" cy="195" r="7"/>
+<text x="280" y="48">a hard puzzle</text><text class="on" x="280" y="74">they solved more</text>
+<text x="280" y="188">a game with prizes</text><text class="on" x="280" y="214">they cheated more</text>
+</svg>
 </div>
 </section>
 
 <section class="idea">
 <div class="words">
-<h2>Two questions, not one.</h2>
-<p>That changed my idea. I was asking only about direction. There is a second question: is it moving?</p>
-<p>Across 85 studies, doing well at a goal and feeling well go together, and the link is stronger for making progress than for arriving. The good part is the moving.</p>
-<p>And a goal can be truly yours and still be closed. Then holding on can hurt. People who are able to let go do a little better. People who find the next thing they want do better still.</p>
+<h2>Moving feels good, and keeps you moving.</h2>
+<p>So direction is not the only question. The other one is: is it moving?</p>
+<p>A 2026 study followed 123 people with a long-term illness and their own health goals for six months. Feeling good came before more progress, and progress came before feeling good again. Wanting the goal fed the good feeling too.</p>
+<p>That may be why the right road lifts people. The good part isn’t only the arriving. It is a loop you get into on the way.</p>
+</div>
+<div class="wait-me">
+<p class="cap">What came before what, over six months</p>
+<svg class="draw" viewBox="0 0 520 250" role="img" aria-label="A loop. Wanting the goal and feeling good feed each other. Feeling good leads to progress, and progress leads to feeling good.">
+<defs><marker id="h" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L6 4L1 7" style="stroke:var(--accent)"/></marker></defs>
+<g marker-end="url(#h)"><path class="hot" pathLength="1" d="M84 96C120 52 200 52 236 96"/><path class="hot" pathLength="1" d="M236 154C200 198 120 198 84 154"/><path class="hot" pathLength="1" d="M284 96C320 52 400 52 436 96"/><path class="hot" pathLength="1" d="M436 154C400 198 320 198 284 154"/></g>
+<text class="on" x="70" y="130" text-anchor="middle">I want it</text><text class="on" x="260" y="130" text-anchor="middle">I feel good</text><text class="on" x="450" y="130" text-anchor="middle">it moves</text>
+</svg>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>Some roads close.</h2>
+<p>A goal can be truly yours and still be out of reach. Those are harder to let go of, because they are part of who you are.</p>
+<p>A 2025 review of 235 studies looked at what helps. People who can let go feel less bad, but not better. People who find a new goal feel both less bad and better.</p>
+<p>So letting go is only half of the turn. The other half is the next thing you want.</p>
+</div>
+<div class="wait-me">
+<p class="cap">How strongly each one goes with feeling well and feeling bad. Same scale as above.</p>
+<p class="grp">Feeling well</p>
+<div class="lk"><span>New goal</span><div><i style="left:50%;width:36.4%"></i></div><b>+0.26</b></div>
+<div class="lk q"><span>Letting go</span><div><i style="left:46.4%;width:3.6%"></i></div><b>−0.03</b></div>
+<p class="grp">Feeling bad</p>
+<div class="lk"><span>New goal</span><div><i style="left:20.6%;width:29.4%"></i></div><b>−0.21</b></div>
+<div class="lk q"><span>Letting go</span><div><i style="left:33.1%;width:16.9%"></i></div><b>−0.12</b></div>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>So I ask. I don’t judge.</h2>
+<p>I can’t tell from outside that someone is going the wrong way. In one small study, people with depression had as many goals as anyone, and the goals mattered to them just as much. What they had less of was the belief that they would get there.</p>
+<p>Sometimes it is an illness, a loss, or a hard year, and has nothing to do with goals.</p>
+<p>I still believe people are positive underneath. That is why a long unhappy stretch is worth two questions, and not a label: is it yours, and is it moving?</p>
 </div>
 <div class="play" id="ask">
 <p class="cap">Think of one goal you are working on.</p>
@@ -155,50 +255,33 @@
 </div>
 </section>
 
-<section class="idea">
-<div class="words">
-<h2>So I ask. I don’t judge.</h2>
-<p>I can’t tell from outside that someone is going the wrong way. In one small study, people with depression had as many goals as anyone, and the goals mattered to them just as much. What they had less of was the belief that they would get there.</p>
-<p>Sometimes the road is right and the hope is missing. Sometimes it is an illness, a loss, or a hard year, and has nothing to do with goals.</p>
-<p>I still believe people are positive underneath. That is why a long unhappy stretch is worth a question, and not a label.</p>
-</div>
-<div>
-<p class="cap">What I would ask a friend, or myself</p>
-<ol class="todo">
-<li>Whose goal is this?</li>
-<li>Is any part of it moving?</li>
-<li>Do you still believe you can get there?</li>
-<li>If this road is closed, what else do you want?</li>
-</ol>
-</div>
-</section>
-
 <section class="fine">
 <h2>The fine print</h2>
-<p>This is a personal idea held up against published papers, found through PubMed and web search. For most of them only the abstract or a summary was read, not the full paper. The links are below, so you can check.</p>
-<p>What this doesn’t show: that a wrong goal is what makes a given person unhappy. Most of these studies find things that go together. It can also run the other way: a low mood makes any goal look worse. “Positive by nature” here means a mild everyday good mood, on average. It does not mean that everyone has it, or that people are good.</p>
+<p>This is a personal idea held up against published papers, found through PubMed and web search, the newest first. The numbers in the charts come from the papers’ and Gallup’s own tables and pages. Most of the other papers were read only as abstracts. The links are below, so you can check.</p>
+<p>What this doesn’t show: that a wrong goal is what makes a given person unhappy. Apart from the anger and AI experiments, these studies find things that go together. It can also run the other way: a low mood can make any goal look worse. Most of the links are small to medium, which means plenty of people don’t fit them. “Positive by nature” here means more good feelings than bad, on average. It does not mean that everyone has that, or that people are good.</p>
 <p>Depression is an illness, not a wrong turn. Twin studies put about 37% of the differences in risk down to genes. If a low mood lasts for weeks, talk to a doctor, not to a blog post.</p>
-<p>A happy life and a meaningful one are not quite the same either. In a survey of 397 adults, people with more meaning in their lives also reported more worry and stress. The right road may not always feel good.</p>
 <details>
 <summary>The papers, one by one</summary>
 <table>
-<tr><th>Point</th><th>Paper</th><th>What it found</th></tr>
-<tr><td>A little above zero</td><td><a href="https://doi.org/10.1177/1088868314544467" target="_blank" rel="noopener">Diener and others, 2015</a></td><td>A review. Mild good mood is the usual state in nearly all nations. That it evolved is their hypothesis, not yet shown.</td></tr>
-<tr><td>Goals of your own</td><td><a href="https://doi.org/10.1037/0022-3514.76.3.482" target="_blank" rel="noopener">Sheldon and Elliot, 1999</a></td><td>More lasting effort, more success, and more well-being from success, in three sets of data followed over time.</td></tr>
-<tr><td>Want to, have to</td><td><a href="https://doi.org/10.1111/j.1467-6494.2008.00519.x" target="_blank" rel="noopener">Koestner and others, 2008</a></td><td>Three studies and a meta-analysis: wanting to goes with progress, having to does not.</td></tr>
-<tr><td>Smaller bumps</td><td><a href="https://doi.org/10.1037/pspp0000045" target="_blank" rel="noopener">Milyavskaya and others, 2015</a></td><td>Want-to goals: less pull from temptation, fewer obstacles. Have-to goals: more of both noticed.</td></tr>
-<tr><td>“Should I quit?”</td><td><a href="https://doi.org/10.1111/jopy.12296" target="_blank" rel="noopener">Holding and others, 2017</a></td><td>425 students over a semester. Have-to goals went with more of these crises, and the crises with symptoms of depression.</td></tr>
-<tr><td>Not knowing your own goals</td><td><a href="https://doi.org/10.1177/1088868314538549" target="_blank" rel="noopener">Sheldon, 2014</a></td><td>A review. Picking goals that fit you is a skill, and a hard one.</td></tr>
-<tr><td>Feelings as a speed reading</td><td><a href="https://doi.org/10.1037/0033-295X.97.1.19" target="_blank" rel="noopener">Carver and Scheier, 1990</a></td><td>A theory: feeling bad means slower than expected, feeling good means faster.</td></tr>
-<tr><td>Anger as fuel</td><td><a href="https://doi.org/10.1037/pspa0000350" target="_blank" rel="noopener">Lench and others, 2024</a></td><td>Anger helped on tasks with a challenge, and raised cheating. One of its studies was later corrected.</td></tr>
-<tr><td>Moving and arriving</td><td><a href="https://doi.org/10.1007/s10902-013-9493-0" target="_blank" rel="noopener">Klug and Maier, 2015</a></td><td>108 samples from 85 studies, overall correlation 0.43. Stronger for progress than for arriving.</td></tr>
-<tr><td>Letting go</td><td><a href="https://doi.org/10.1111/jopy.12492" target="_blank" rel="noopener">Barlow and others, 2020</a></td><td>31 samples. Links to quality of life are small: 0.08 for letting go, 0.19 for taking up a new goal. In people at risk of depression, letting go went with slightly more symptoms, not fewer.</td></tr>
-<tr><td>Goals in depression</td><td><a href="https://doi.org/10.1037/a0023665" target="_blank" rel="noopener">Dickson and others, 2011</a></td><td>23 people with depression, 26 without. Same number of goals, same importance, less hope of reaching them.</td></tr>
-<tr><td>Genes and depression</td><td><a href="https://doi.org/10.1176/appi.ajp.157.10.1552" target="_blank" rel="noopener">Sullivan and others, 2000</a></td><td>Meta-analysis of five twin studies: 37% (95% interval 31 to 42).</td></tr>
-<tr><td>Happy and meaningful</td><td><a href="https://doi.org/10.1080/17439760.2013.830764" target="_blank" rel="noopener">Baumeister and others, 2013</a></td><td>Worry and stress went with more meaning and less happiness.</td></tr>
+<tr><th>Point</th><th>Source</th><th>What it found, and its limits</th></tr>
+<tr><td>Above zero</td><td><a href="https://www.gallup.com/405494/indicator-global-emotional-wellbeing.aspx" target="_blank" rel="noopener">Gallup, 2025 data</a>; <a href="https://files.worldhappiness.report/WHR26_Ch02.pdf" target="_blank" rel="noopener">World Happiness Report, 2026</a></td><td>The bars are Gallup’s. “About twice as often” is the report’s. It also finds bad feelings becoming more common in every region.</td></tr>
+<tr><td>Above zero</td><td><a href="https://doi.org/10.1177/1088868314544467" target="_blank" rel="noopener">Diener and others, 2015</a></td><td>A review: when nothing much happens, people feel mildly good in nearly all nations. That this evolved is a hypothesis.</td></tr>
+<tr><td>A direction</td><td><a href="https://doi.org/10.1016/j.jad.2025.120881" target="_blank" rel="noopener">Sutin and others, 2026</a></td><td>72 samples, 531,038 people, overall link −0.32. One moment in time, mostly richer countries, self-reports.</td></tr>
+<tr><td>A direction</td><td><a href="https://doi.org/10.1017/S0033291726104863" target="_blank" rel="noopener">Sutin and others, 2026 (second paper)</a></td><td>25 samples, 488,765 people, up to 32 years. More purpose went with a lower risk of dying early (hazard ratio 0.76, or 0.91 once depression is counted).</td></tr>
+<tr><td>Your own goal</td><td><a href="https://doi.org/10.1037/mot0000366" target="_blank" rel="noopener">Sezer and others, 2025</a></td><td>77 studies. The chart shows the simple correlations in its Table 5. The −0.02 and −0.10 can’t be told apart from zero.</td></tr>
+<tr><td>Your own goal</td><td><a href="https://doi.org/10.1037/pspp0000522" target="_blank" rel="noopener">Sosin and Neubauer, 2024</a></td><td>Three studies, 1,627 people, 21 days. When people pursued goals for their own reasons, their needs were better met, and with that they felt better that day.</td></tr>
+<tr><td>Not knowing your goals</td><td><a href="https://doi.org/10.1177/1088868314538549" target="_blank" rel="noopener">Sheldon, 2014</a></td><td>A review. Picking goals that fit you is a skill, and a hard one.</td></tr>
+<tr><td>AI and goals</td><td><a href="https://arxiv.org/abs/2605.12344" target="_blank" rel="noopener">Chi and others, 2026</a></td><td>A preregistered experiment, 470 people, 332 at follow-up. A preprint, not yet peer reviewed. 72.8% against 46.6%, by people’s own report. Feeling that the goal was theirs explained about a third of that gap.</td></tr>
+<tr><td>Bumps</td><td><a href="https://doi.org/10.1002/smi.3464" target="_blank" rel="noopener">Sutin and others, 2024</a></td><td>303 people, 6,575 check-ins. Between people −0.29. Within a person the effect is tiny (0.04 to 0.07), surprised the authors, and needs repeating.</td></tr>
+<tr><td>Fuel</td><td><a href="https://doi.org/10.1037/pspa0000350" target="_blank" rel="noopener">Lench and others, 2024</a></td><td>Anger helped on tasks with a challenge, and raised cheating. One of its studies was later corrected.</td></tr>
+<tr><td>Fuel</td><td><a href="https://doi.org/10.1037/0033-295X.97.1.19" target="_blank" rel="noopener">Carver and Scheier, 1990</a></td><td>The theory: feeling bad means slower than expected, feeling good means faster.</td></tr>
+<tr><td>The loop</td><td><a href="https://doi.org/10.3389/fpsyt.2026.1864283" target="_blank" rel="noopener">Horvát and others, 2026</a></td><td>123 adults with bowel disease, asked three times. Small effects (0.14 to 0.22), many dropped out, and the progress half of the model fits poorly.</td></tr>
+<tr><td>Closed roads</td><td><a href="https://doi.org/10.1038/s41562-025-02312-4" target="_blank" rel="noopener">Riddell and others, 2025</a></td><td>235 studies. The chart is from its Table 2. The −0.03 can’t be told apart from zero. The authors rate the evidence low to moderate.</td></tr>
+<tr><td>Depression</td><td><a href="https://doi.org/10.1037/a0023665" target="_blank" rel="noopener">Dickson and others, 2011</a></td><td>23 people with depression, 26 without. Same number of goals, same importance, less hope of reaching them.</td></tr>
+<tr><td>Depression</td><td><a href="https://doi.org/10.1176/appi.ajp.157.10.1552" target="_blank" rel="noopener">Sullivan and others, 2000</a></td><td>Five twin studies: 37% (95% interval 31 to 42).</td></tr>
 </table>
 </details>
-<p>What I’d like to look at next: one study followed teenage girls for 19 months, and those who started out lower became better at letting go of goals they couldn’t reach, and then felt better (<a href="https://doi.org/10.1037/a0015172" target="_blank" rel="noopener">Wrosch and Miller, 2009</a>). Maybe a low mood is not only a sign of the wrong road. Maybe it is part of how we turn.</p>
+<p>What I’d like to look at next: one study followed teenage girls for 19 months. Those who started out lower became better at letting go of goals they couldn’t reach, and those who got better at it then had fewer signs of depression (<a href="https://doi.org/10.1037/a0015172" target="_blank" rel="noopener">Wrosch and Miller, 2009</a>). Maybe a low mood is not only a sign of the wrong road. Maybe it is part of how we turn.</p>
 </section>
     </article>
 
