@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script src="../theme.js"></script>
+
+  <title>What a pedigree tells you | BB.STYLE</title>
+  <meta name="description" content="Purebred or mixed, calm parents or nervous ones: what the newest studies say about the health and temperament of dogs and cats.">
+  <link rel="canonical" href="https://bb.style/blog/what-a-pedigree-tells-you.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://bb.style/blog/what-a-pedigree-tells-you.html">
+  <meta property="og:title" content="What a pedigree tells you.">
+  <meta property="og:description" content="Purebred or mixed, calm parents or nervous ones: what the newest studies say about the health and temperament of dogs and cats.">
+  <meta property="og:image" content="https://bb.style/blog/what-a-pedigree-tells-you.png">
+  <meta property="og:site_name" content="BB.STYLE">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="blog.css">
+  <style>
+    .row { grid-template-columns: 8rem 1fr; }
+    .ask[hidden] { display: none; }
+    .ref i { background: var(--text-muted); }
+    .row + .cap, .row + .quiet { margin: 0.8rem 0 0; }
+
+    /* Dots: one dot is one part in a hundred, or one father cat */
+    .dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.7rem; max-width: 21rem; }
+    .dots i, .toms i { width: 1rem; height: 1rem; border-radius: 50%; background: var(--line-dash); }
+    .dots .on, .toms i { background: var(--accent); }
+    .toms { display: flex; gap: 0.7rem; }
+
+    /* The opening: four sparks leave together at the same speed, and each stops at the age its group
+       reached. It plays twice, then rests. */
+    .pass .start { text-anchor: start; }
+    .pass .end { text-anchor: end; }
+    @media (max-width: 900px) { .pass text { font-size: 24px; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .pass .run { animation: 6s linear 2; }
+      .pass .p1 { animation-name: p1; } .pass .p2 { animation-name: p2; }
+      .pass .p3 { animation-name: p3; } .pass .p4 { animation-name: p4; }
+    }
+    @keyframes p1 { 0% { transform: translateX(-559px); opacity: 0; } 5% { transform: translateX(-559px); opacity: 1; } 72%, 100% { transform: none; } }
+    @keyframes p2 { 0% { transform: translateX(-592px); opacity: 0; } 5% { transform: translateX(-592px); opacity: 1; } 76%, 100% { transform: none; } }
+    @keyframes p3 { 0% { transform: translateX(-374px); opacity: 0; } 5% { transform: translateX(-374px); opacity: 1; } 50%, 100% { transform: none; } }
+    @keyframes p4 { 0% { transform: translateX(-441px); opacity: 0; } 5% { transform: translateX(-441px); opacity: 1; } 58%, 100% { transform: none; } }
+  </style>
+</head>
+<body>
+
+  <div class="bg-animation" aria-hidden="true">
+    <div class="bg-texture"></div>
+    <div class="bg-grid"></div>
+    <canvas id="nn-canvas"></canvas>
+    <div class="bg-glow"></div>
+  </div>
+
+  <a href="../blog.html" class="back-link">← Blog</a>
+
+  <main class="page">
+    <article>
+<header class="open">
+<svg class="pass" viewBox="0 0 800 160" role="img" aria-label="How long male dogs lived, at the median. Small dogs: purebred 13.3 years, mixed 14.1. Giant dogs: purebred 8.9 years, mixed 10.5." style="--s1:#e8a317;--s2:#9b7fe0">
+<defs><radialGradient id="g1"><stop offset="0" stop-color="#e8a317" stop-opacity=".6"/><stop offset=".4" stop-color="#e8a317" stop-opacity=".16"/><stop offset="1" stop-color="#e8a317" stop-opacity="0"/></radialGradient><radialGradient id="g2"><stop offset="0" stop-color="#9b7fe0" stop-opacity=".6"/><stop offset=".4" stop-color="#9b7fe0" stop-opacity=".16"/><stop offset="1" stop-color="#9b7fe0" stop-opacity="0"/></radialGradient></defs>
+<path class="wire" d="M60 50H740M60 130H740"/>
+<text class="start" x="60" y="26">small dogs</text><text class="end" x="628" y="26">purebred</text><text class="start" x="644" y="26">mixed</text>
+<text class="start" x="60" y="106">giant dogs</text>
+<g class="run p1"><circle cx="619" cy="50" r="24" fill="url(#g1)"/><circle cx="619" cy="50" r="6" fill="var(--s1)"/><circle cx="619" cy="50" r="2.5" fill="#fff"/></g><g class="run p2"><circle cx="652" cy="50" r="24" fill="url(#g2)"/><circle cx="652" cy="50" r="6" fill="var(--s2)"/><circle cx="652" cy="50" r="2.5" fill="#fff"/></g>
+<g class="run p3"><circle cx="434" cy="130" r="24" fill="url(#g1)"/><circle cx="434" cy="130" r="6" fill="var(--s1)"/><circle cx="434" cy="130" r="2.5" fill="#fff"/></g><g class="run p4"><circle cx="501" cy="130" r="24" fill="url(#g2)"/><circle cx="501" cy="130" r="6" fill="var(--s2)"/><circle cx="501" cy="130" r="2.5" fill="#fff"/></g>
+</svg>
+<div class="kicker">Blog · January 1, 2027</div>
+<h1 class="page-title">What a pedigree tells you<span class="accent">.</span></h1>
+<div class="desc"><p>Purebred or mixed, calm parents or nervous ones: what the newest studies say about the body and the temperament of dogs and cats.</p></div>
+</header>
+
+<section class="idea">
+<div class="words">
+<h2>For dogs, size matters more than pedigree.</h2>
+<p>A 2026 study followed 41,047 American dogs. At the same size, dogs of a recognised breed died a little earlier than the rest, by 0.3 to 1.6 years.</p>
+<p>Going from the smallest dogs to the biggest costs about four years, purebred or not.</p>
+<p>Shape matters too. In a 2026 breathing test, no Pug got a normal grade. Every Jug, a Pug crossed with a Jack Russell, did.</p>
+</div>
+<div class="play wait-me" id="size">
+<p class="cap">Years lived by dogs under 10 kg, at the median.</p>
+<div class="ask" hidden></div>
+<p class="grp">Females</p>
+<div class="row"><span>Mixed</span><div class="b ref"><i style="--v:94"></i>14.1</div></div>
+<div class="row"><span>Purebred</span><div class="b"><i style="--v:91"></i>13.6</div></div>
+<p class="grp">Males</p>
+<div class="row"><span>Mixed</span><div class="b ref"><i style="--v:94"></i>14.1</div></div>
+<div class="row"><span>Purebred</span><div class="b"><i style="--v:89"></i>13.3</div></div>
+<p class="quiet" aria-live="polite">Purebred: 0.5 years less for females, 0.8 for males.</p>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>For cats, the studies disagree.</h2>
+<p>In British vet records, purebred cats die about a year and a half earlier than other cats. In the records of 2.4 million American cats, they live five months longer.</p>
+<p>Neither study could account for which cats live indoors. The American authors suspect that more purebred cats do, which would keep them safer. They didn’t test it.</p>
+<p>The breed tells you more than the word purebred. In the British records the longest-lived and the shortest-lived breed are almost eight years apart.</p>
+</div>
+<div class="play wait-me" id="cats">
+<p class="cap">Life expectancy at birth, in years.</p>
+<div class="ask" hidden><button type="button" aria-pressed="true">By country</button><button type="button" aria-pressed="false">By breed</button></div>
+<div>
+<p class="grp">Britain</p>
+<div class="row"><span>Purebred</span><div class="b"><i style="--v:69"></i>10.4</div></div>
+<div class="row"><span>Other cats</span><div class="b ref"><i style="--v:79"></i>11.9</div></div>
+<p class="grp">United States</p>
+<div class="row"><span>Purebred</span><div class="b"><i style="--v:77"></i>11.5</div></div>
+<div class="row"><span>Other cats</span><div class="b ref"><i style="--v:74"></i>11.1</div></div>
+</div>
+<div>
+<p class="grp">Britain, by breed</p>
+<div class="row"><span>Burmese</span><div class="b"><i style="--v:96"></i>14.4</div></div>
+<div class="row"><span>Birman</span><div class="b"><i style="--v:96"></i>14.4</div></div>
+<div class="row"><span>Ordinary cats</span><div class="b ref"><i style="--v:79"></i>11.9</div></div>
+<div class="row"><span>Siamese</span><div class="b"><i style="--v:78"></i>11.7</div></div>
+<div class="row"><span>Persian</span><div class="b"><i style="--v:73"></i>10.9</div></div>
+<div class="row"><span>Ragdoll</span><div class="b"><i style="--v:69"></i>10.3</div></div>
+<div class="row"><span>Maine Coon</span><div class="b"><i style="--v:65"></i>9.7</div></div>
+<div class="row"><span>British</span><div class="b"><i style="--v:64"></i>9.6</div></div>
+<div class="row"><span>Bengal</span><div class="b"><i style="--v:57"></i>8.5</div></div>
+<div class="row"><span>Sphynx</span><div class="b"><i style="--v:45"></i>6.7</div></div>
+</div>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>For temperament, neither side wins.</h2>
+<p>Owners of 47,444 American dogs scored mixed dogs a little higher on fear and aggression. In Finland, house cats were among the most fearful, along with Russian Blues.</p>
+<p>But mixed dogs more often come from shelters, and rescue cats are more fearful than other cats. These surveys can’t tell the pedigree from the start in life.</p>
+<p>Breeds do differ on average. Still, among purebred dogs, breed accounts for only 9% of the difference in behaviour between one dog and another.</p>
+</div>
+<div>
+<p class="cap">All the difference in behaviour between purebred dogs, as 100 dots. The orange ones go with breed.</p>
+<div class="dots" role="img" aria-label="100 dots, 9 of them orange"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>The parents matter a little. The father is a blank.</h2>
+<p>Temperament is inherited, but only modestly. In a 2025 study of 90 mothers and 390 puppies, how a mother took to a stranger didn’t predict how her pups did.</p>
+<p>The litter as a whole counts for more. At two months it explained about twice as much as breed. That is the genes, the womb, the mother’s care and the first home together, and nobody has pulled them apart.</p>
+<p>In a 2026 survey, 68% of Swedish cat breeders said the father’s temperament shapes how a kitten reacts to new things. The evidence for that is nine tomcats.</p>
+</div>
+<div>
+<p class="cap">Every father cat in the studies behind that belief</p>
+<div class="row"><span>Cambridge</span><div class="toms" role="img" aria-label="2 cats"><i></i><i></i></div></div>
+<div class="row"><span>Zurich</span><div class="toms" role="img" aria-label="2 cats"><i></i><i></i></div></div>
+<div class="row"><span>Cornell</span><div class="toms" role="img" aria-label="5 cats"><i></i><i></i><i></i><i></i><i></i></div></div>
+<p class="cap">Three studies, 1986 to 1995. The third used the Cambridge pair again. No newer test turned up.</p>
+</div>
+</section>
+
+<section class="idea">
+<div class="words">
+<h2>The fair test hasn’t been done.</h2>
+<p>To see what a pedigree does, you’d take purebred and mixed puppies from the same kind of home and follow them from birth. No such study turned up, for puppies or for kittens.</p>
+<p>Until there is one, purebred on its own tells you little. The breed, the size, the shape of the face and the litter it grew up in tell you more.</p>
+</div>
+<div>
+<p class="cap">What nobody seems to have measured</p>
+<ol class="todo">
+<li>Purebred and mixed young with the same start in life.</li>
+<li>Genes or care, by swapping newborns between mothers.</li>
+<li>The father’s temperament, in any recent study.</li>
+<li>Whether calmer parents have healthier young.</li>
+</ol>
+</div>
+</section>
+
+<section class="fine">
+<h2>The fine print</h2>
+<p>Studies from 2024 to 2026 come first here. Older ones are used only where nothing newer answers the question: the American cat records (2023), the 9% (2022), the Finnish cats (2021 and 2022), the litter (2017) and the tomcats.</p>
+<p>Purebred means something a little different each time. In the American dog study it is a breed the American Kennel Club recognises, as told by the owner, and the mixed group also holds breeds the club doesn’t recognise. In the British and American cat studies it is the breed on the vet’s record, not papers or DNA.</p>
+<p>Most of these animals were adults, so this says less about the first weeks of life than I’d like. Temperament here mostly means what owners answered in a survey. And none of these studies assigned animals to groups, so they show what goes together, not what causes it.</p>
+<p>Not every dog study agrees. Among 584,734 British dogs, purebreds lived longer, 12.7 years against 12.0. That study had no sizes for its mixed dogs, so it couldn’t compare like with like. Dogs also vary a lot: within one size, the middle half of lifespans spans about four years.</p>
+<p>The British cat figures count only cats that died, which makes a breed that is getting popular look shorter-lived than it is. The Sphynx figure rests on 18 cats. A smaller British study that followed 209 cats also saw pedigree cats die sooner. In Seoul it was the mixed cats.</p>
+<p>Crossing isn’t a cure. Three popular Poodle crosses showed no clear difference in illness from their parent breeds in 87% of comparisons, and the rest split evenly. On behaviour they scored worse than a parent breed in 44% of comparisons, better in 10%, and no different in the rest.</p>
+<p>Who paid: the US National Institute on Aging and others (American dogs), the Kennel Club’s charity and a pet insurer (British cats). Royal Canin, a pet-food maker, paid for both the American cat study and the one that followed 209 cats. Most authors of the American study worked for Royal Canin or for the clinics, both owned by Mars. One says purebred cats live longer, the other that they die sooner.</p>
+<details>
+<summary>All the numbers</summary>
+<table id="sizes">
+<thead><tr><th>Years lived, median</th><th>Females, mixed</th><th>Females, purebred</th><th>Males, mixed</th><th>Males, purebred</th></tr></thead>
+<tbody>
+<tr><td>Under 10 kg</td><td>14.1</td><td>13.6</td><td>14.1</td><td>13.3</td></tr>
+<tr><td>10 to 20 kg</td><td>13.8</td><td>13.2</td><td>13.8</td><td>13.1</td></tr>
+<tr><td>20 to 30 kg</td><td>13.0</td><td>12.7</td><td>12.9</td><td>12.0</td></tr>
+<tr><td>30 to 40 kg</td><td>12.2</td><td>11.7</td><td>12.1</td><td>11.1</td></tr>
+<tr><td>Over 40 kg</td><td>10.5</td><td>9.8</td><td>10.5</td><td>8.9</td></tr>
+</tbody>
+</table>
+<p>The gap for females of 20 to 30 kg is too small to rule out chance. The others are not.</p>
+<p>British cats: 10.41 years purebred, 11.89 other. After allowing for sex, neutering and weight, the gap is 1.27 years (95% interval 0.80 to 1.74). American cats: 11.54 and 11.12, not adjusted.</p>
+<p>Puppies at two months: the litter explained 18 to 27% of the differences, the breed 6 to 12%. Inherited share of temperament in guide-dog Labradors: 8 to 21%.</p>
+</details>
+<details>
+<summary>The studies</summary>
+<p>Dogs, body: <a href="https://doi.org/10.1007/s11357-026-02448-9" target="_blank" rel="noopener">lifespan in the Dog Aging Project, 2026</a>, <a href="https://doi.org/10.1038/s41598-023-50458-w" target="_blank" rel="noopener">lifespan of British dogs, 2024</a>, <a href="https://doi.org/10.1017/awf.2026.10095" target="_blank" rel="noopener">Pugs and Pug crosses, 2026</a>, <a href="https://doi.org/10.1371/journal.pone.0306350" target="_blank" rel="noopener">health of Poodle crosses, 2024</a>.</p>
+<p>Cats, body: <a href="https://doi.org/10.1177/1098612x241234556" target="_blank" rel="noopener">British life tables, 2024</a>, <a href="https://doi.org/10.3389/fvets.2023.1082102" target="_blank" rel="noopener">American life expectancy, 2023</a>, <a href="https://doi.org/10.3389/fvets.2026.1813450" target="_blank" rel="noopener">209 cats followed, 2026</a>, <a href="https://doi.org/10.3389/fvets.2025.1532422" target="_blank" rel="noopener">Seoul, 2025</a>, <a href="https://doi.org/10.1186/s40575-025-00148-9" target="_blank" rel="noopener">why popular breeds look shorter-lived, 2025</a>.</p>
+<p>Temperament: <a href="https://doi.org/10.1371/journal.pone.0330257" target="_blank" rel="noopener">47,444 American dogs, 2025</a>, <a href="https://doi.org/10.1371/journal.pone.0342847" target="_blank" rel="noopener">behaviour of Poodle crosses, 2026</a>, <a href="https://doi.org/10.1126/science.abk0639" target="_blank" rel="noopener">breed and behaviour, 2022</a>, <a href="https://doi.org/10.3390/ani11071991" target="_blank" rel="noopener">Finnish cats by breed, 2021</a>, <a href="https://doi.org/10.1016/j.isci.2022.105265" target="_blank" rel="noopener">Finnish cats and their homes, 2022</a>.</p>
+<p>Parents: <a href="https://doi.org/10.1038/s41598-025-85936-w" target="_blank" rel="noopener">90 mothers and their pups, 2025</a>, <a href="https://doi.org/10.1186/s12711-026-01033-0" target="_blank" rel="noopener">guide-dog Labradors, 2026</a>, <a href="https://doi.org/10.1038/s41598-017-01992-x" target="_blank" rel="noopener">litter and breed at two months, 2017</a>, <a href="https://doi.org/10.1017/awf.2026.10062" target="_blank" rel="noopener">Swedish cat breeders, 2026</a>, and the tomcats: <a href="https://doi.org/10.1016/S0003-3472(86)80275-5" target="_blank" rel="noopener">1986</a>, <a href="https://doi.org/10.1016/0031-9384(94)90396-4" target="_blank" rel="noopener">1994</a>, <a href="https://doi.org/10.1016/0168-1591(95)00603-P" target="_blank" rel="noopener">1995</a>.</p>
+</details>
+</section>
+    </article>
+
+    <nav class="links nav-foot" aria-label="Pages">
+      <a href="../blog.html">Blog</a>
+      <a href="../index.html">Home</a>
+      <a href="../projects.html">Projects</a>
+      <a href="../experience.html">Experience</a>
+    </nav>
+    <div class="contact">
+      Find me <a href="mailto:i@bb.style">Email</a> | <a href="https://www.linkedin.com/in/bihan-q-9a5517250/" target="_blank" rel="noopener">LinkedIn</a> | <a href="https://github.com/B-cmd-alt" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </main>
+
+  <script src="../script.js"></script>
+  <script src="blog.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      function pick(box, names, show) {
+        names.forEach(function (n, k) {
+          var b = box.children[k];
+          if (!b) { b = document.createElement('button'); b.type = 'button'; b.textContent = n; box.appendChild(b); }
+          b.addEventListener('click', function () { press(k); show(k); });
+        });
+        function press(k) { Array.prototype.forEach.call(box.children, function (b, j) { b.setAttribute('aria-pressed', j === k); }); }
+        press(0); box.hidden = false;
+      }
+
+      // The sizes: the numbers come from the table in the fine print
+      var size = document.getElementById('size'), bars = size.querySelectorAll('.b'), note = size.querySelector('.quiet');
+      var rows = Array.prototype.map.call(document.querySelectorAll('#sizes tbody tr'), function (r) {
+        return Array.prototype.map.call(r.cells, function (c) { return c.textContent; });
+      });
+      size.querySelector('.cap').textContent = 'Pick a size. Years lived, at the median.';
+      pick(size.querySelector('.ask'), rows.map(function (r) { return r[0]; }), function (k) {
+        bars.forEach(function (b, j) { var v = rows[k][j + 1]; b.firstElementChild.style.setProperty('--v', v / 15 * 100); b.lastChild.textContent = v; });
+        var v = rows[k]; note.textContent = 'Purebred: ' + (v[1] - v[2]).toFixed(1) + ' years less for females, ' + (v[3] - v[4]).toFixed(1) + ' for males.';
+      });
+
+      // The cats: one picture at a time
+      var cats = document.getElementById('cats'), ask = cats.querySelector('.ask'), views = cats.querySelectorAll(':scope > div:not(.ask)');
+      function view(k) { views.forEach(function (v, j) { v.hidden = j !== k; }); flash(views[k]); }
+      pick(ask, ['By country', 'By breed'], view);
+      views[1].hidden = true;
+    })();
+  </script>
+</body>
+</html>
